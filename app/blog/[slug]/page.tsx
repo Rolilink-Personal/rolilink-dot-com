@@ -3,13 +3,44 @@
 import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Calendar, Clock, ArrowLeft, Twitter, Linkedin, Facebook, X } from "lucide-react"
+import { Calendar, Clock, ArrowLeft, X, Linkedin, Link as LinkIcon } from "lucide-react"
+import { siX, siFacebook } from "simple-icons"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import ReactMarkdown from "react-markdown"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
-import { tomorrow } from "react-syntax-highlighter/dist/esm/styles/prism"
-import { useState } from "react"
+import { useState, use } from "react"
+
+// Simple Icons Components
+function XIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siX.path} />
+    </svg>
+  )
+}
+
+
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siFacebook.path} />
+    </svg>
+  )
+}
 
 // Image Modal Component
 function ImageModal({ src, alt, isOpen, onClose }: { src: string; alt: string; isOpen: boolean; onClose: () => void }) {
@@ -397,10 +428,13 @@ const getCategoryColor = (category: string) => {
   return colors[category] || "bg-gray-100 text-gray-800"
 }
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
+export default function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null)
-
-  const article = articles[params.slug as keyof typeof articles]
+  const [copySuccess, setCopySuccess] = useState(false)
+  
+  // Unwrap params Promise using React.use()
+  const { slug } = use(params)
+  const article = articles[slug as keyof typeof articles]
 
   if (!article) {
     notFound()
@@ -416,6 +450,25 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   }
 
   const shareUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/blog/${article.slug}`
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      setCopySuccess(true)
+      setTimeout(() => setCopySuccess(false), 2000) // Reset after 2 seconds
+    } catch (err) {
+      console.error('Failed to copy: ', err)
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea')
+      textArea.value = shareUrl
+      document.body.appendChild(textArea)
+      textArea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textArea)
+      setCopySuccess(true)
+      setTimeout(() => setCopySuccess(false), 2000)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -463,12 +516,12 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               <div className="flex items-center justify-center space-x-4 pt-2">
                 <Button
                   size="lg"
-                  className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-3"
+                  className="bg-black hover:bg-gray-800 text-white px-4 py-3"
                   onClick={() =>
                     window.open(`https://twitter.com/intent/tweet?url=${shareUrl}&text=${article.title}`, "_blank")
                   }
                 >
-                  <Twitter className="w-5 h-5" />
+                  <XIcon className="w-5 h-5" />
                 </Button>
                 <Button
                   size="lg"
@@ -484,7 +537,18 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                   className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3"
                   onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, "_blank")}
                 >
-                  <Facebook className="w-5 h-5" />
+                  <FacebookIcon className="w-5 h-5" />
+                </Button>
+                <Button
+                  size="lg"
+                  className={`transition-colors px-4 py-3 ${
+                    copySuccess 
+                      ? "bg-green-600 hover:bg-green-700 text-white" 
+                      : "bg-gray-600 hover:bg-gray-700 text-white"
+                  }`}
+                  onClick={copyToClipboard}
+                >
+                  <LinkIcon className="w-5 h-5" />
                 </Button>
               </div>
             </div>
@@ -509,12 +573,12 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               <div className="flex items-center space-x-3">
                 <Button
                   size="sm"
-                  className="bg-blue-500 hover:bg-blue-600 text-white"
+                  className="bg-black hover:bg-gray-800 text-white"
                   onClick={() =>
                     window.open(`https://twitter.com/intent/tweet?url=${shareUrl}&text=${article.title}`, "_blank")
                   }
                 >
-                  <Twitter className="w-4 h-4" />
+                  <XIcon className="w-4 h-4" />
                 </Button>
                 <Button
                   size="sm"
@@ -530,7 +594,18 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                   className="bg-blue-600 hover:bg-blue-700 text-white"
                   onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, "_blank")}
                 >
-                  <Facebook className="w-4 h-4" />
+                  <FacebookIcon className="w-4 h-4" />
+                </Button>
+                <Button
+                  size="sm"
+                  className={`transition-colors ${
+                    copySuccess 
+                      ? "bg-green-600 hover:bg-green-700 text-white" 
+                      : "bg-gray-600 hover:bg-gray-700 text-white"
+                  }`}
+                  onClick={copyToClipboard}
+                >
+                  <LinkIcon className="w-4 h-4" />
                 </Button>
               </div>
             </div>
@@ -554,7 +629,6 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         <div className="max-w-4xl mx-auto">
           <div className="prose prose-lg max-w-none">
             <ReactMarkdown
-              className="text-gray-800 leading-relaxed"
               components={{
                 h1: ({ children }) => (
                   <h1 className="text-3xl font-bold text-gray-900 mt-12 mb-6 first:mt-0">{children}</h1>
@@ -563,11 +637,19 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                 h3: ({ children }) => <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">{children}</h3>,
                 p: ({ children, node }) => {
                   // Check if paragraph contains only an image
-                  const hasOnlyImage = node?.children?.length === 1 && node.children[0].tagName === "img"
+                  const hasOnlyImage = node?.children?.length === 1 && node.children[0]?.tagName === "img"
 
                   if (hasOnlyImage) {
                     // Return the image directly without wrapping in p tag
                     return <>{children}</>
+                  }
+
+                  // Check if paragraph contains an image among other content
+                  const hasImage = node?.children?.some((child: any) => child.tagName === "img")
+                  
+                  if (hasImage) {
+                    // For paragraphs with images, use a div instead of p to avoid nesting issues
+                    return <div className="mb-4 text-gray-800 leading-relaxed">{children}</div>
                   }
 
                   return <p className="mb-4 text-gray-800 leading-relaxed">{children}</p>
@@ -590,7 +672,6 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                   const match = /language-(\w+)/.exec(className || "")
                   return !inline && match ? (
                     <SyntaxHighlighter
-                      style={tomorrow}
                       language={match[1]}
                       PreTag="div"
                       className="rounded-lg my-6"

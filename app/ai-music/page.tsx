@@ -218,7 +218,7 @@ export default function AIMusicPage() {
               placeholder="Search songs..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-4 py-3 w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+              className="pl-10 pr-4 py-3 w-full border-gray-300 rounded-lg md:focus:ring-2 md:focus:ring-blue-500 md:focus:border-transparent bg-white"
             />
           </div>
         </div>

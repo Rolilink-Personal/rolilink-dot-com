@@ -134,6 +134,7 @@ export default function LandingPage() {
   ]
 
   const [isMobile, setIsMobile] = useState(false)
+  const [activeJobIndex, setActiveJobIndex] = useState(0)
 
   // Check if we're on mobile
   useEffect(() => {
@@ -146,6 +147,19 @@ export default function LandingPage() {
 
     return () => {
       window.removeEventListener("resize", checkIfMobile)
+    }
+  }, [])
+
+  // Track which job is currently visible to highlight its card
+  useEffect(() => {
+    const handleJobVisible = (e) => {
+      setActiveJobIndex(Number.parseInt(e.detail))
+    }
+
+    window.addEventListener("job-visible", handleJobVisible)
+
+    return () => {
+      window.removeEventListener("job-visible", handleJobVisible)
     }
   }, [])
 
@@ -619,6 +633,7 @@ export default function LandingPage() {
               <div className="space-y-8">
                 <ExperienceCard
                   jobIndex={0}
+                  activeJobIndex={activeJobIndex}
                   title="Senior Frontend Software Engineer"
                   company="Capital Markets Gateway"
                   period="November 2022 - Present"
@@ -638,6 +653,7 @@ export default function LandingPage() {
 
                 <ExperienceCard
                   jobIndex={1}
+                  activeJobIndex={activeJobIndex}
                   title="Senior Frontend Software Engineer"
                   company="WordPress.com - Automattic"
                   period="October 2021 - August 2022"
@@ -671,6 +687,7 @@ export default function LandingPage() {
 
                 <ExperienceCard
                   jobIndex={2}
+                  activeJobIndex={activeJobIndex}
                   title="Manager of Software Development"
                   company="Nimbus9, Inc. - Cloud Team"
                   period="November 2018 - April 2021"
@@ -702,6 +719,7 @@ export default function LandingPage() {
 
                 <ExperienceCard
                   jobIndex={3}
+                  activeJobIndex={activeJobIndex}
                   title="Senior Full-Stack Software Engineer"
                   company="Nimbus9, Inc."
                   period="May 2018 - November 2018"
@@ -719,6 +737,7 @@ export default function LandingPage() {
 
                 <ExperienceCard
                   jobIndex={4}
+                  activeJobIndex={activeJobIndex}
                   title="Full Stack Engineer - Consultant"
                   company="Various Clients"
                   period="May 2017 - May 2018"
@@ -736,6 +755,7 @@ export default function LandingPage() {
 
                 <ExperienceCard
                   jobIndex={5}
+                  activeJobIndex={activeJobIndex}
                   title="Full Stack Engineer"
                   company="Revelry Labs"
                   period="March 2016 - March 2017"
@@ -904,6 +924,7 @@ function ExperienceCard({
   skills,
   links,
   isMobile,
+  activeJobIndex,
 }) {
   const cardRef = useRef(null)
   const [isExpanded, setIsExpanded] = useState(false)
@@ -950,10 +971,12 @@ function ExperienceCard({
     }
   }, [jobIndex, isMobile])
 
+  const isActive = activeJobIndex === jobIndex
+
   return (
     <Card
       ref={cardRef}
-      className={`hover:shadow-lg transition-shadow ${isMobile ? "cursor-pointer" : ""}`}
+      className={`hover:shadow-lg transition-shadow ${isMobile ? "cursor-pointer" : ""} ${isActive ? "ring-2 ring-blue-500" : ""}`}
       onClick={() => isMobile && setIsExpanded(!isExpanded)}
     >
       <CardContent className="p-6">

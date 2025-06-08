@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Calendar, Clock, ArrowLeft, X, Linkedin } from "lucide-react"
+import { Calendar, Clock, ArrowLeft, X, Linkedin, Link as LinkIcon } from "lucide-react"
 import { siX, siFacebook } from "simple-icons"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -430,6 +430,7 @@ const getCategoryColor = (category: string) => {
 
 export default function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null)
+  const [copySuccess, setCopySuccess] = useState(false)
   
   // Unwrap params Promise using React.use()
   const { slug } = use(params)
@@ -449,6 +450,25 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
   }
 
   const shareUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/blog/${article.slug}`
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      setCopySuccess(true)
+      setTimeout(() => setCopySuccess(false), 2000) // Reset after 2 seconds
+    } catch (err) {
+      console.error('Failed to copy: ', err)
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea')
+      textArea.value = shareUrl
+      document.body.appendChild(textArea)
+      textArea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textArea)
+      setCopySuccess(true)
+      setTimeout(() => setCopySuccess(false), 2000)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -519,6 +539,17 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
                 >
                   <FacebookIcon className="w-5 h-5" />
                 </Button>
+                <Button
+                  size="lg"
+                  className={`transition-colors px-4 py-3 ${
+                    copySuccess 
+                      ? "bg-green-600 hover:bg-green-700 text-white" 
+                      : "bg-gray-600 hover:bg-gray-700 text-white"
+                  }`}
+                  onClick={copyToClipboard}
+                >
+                  <LinkIcon className="w-5 h-5" />
+                </Button>
               </div>
             </div>
 
@@ -564,6 +595,17 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
                   onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, "_blank")}
                 >
                   <FacebookIcon className="w-4 h-4" />
+                </Button>
+                <Button
+                  size="sm"
+                  className={`transition-colors ${
+                    copySuccess 
+                      ? "bg-green-600 hover:bg-green-700 text-white" 
+                      : "bg-gray-600 hover:bg-gray-700 text-white"
+                  }`}
+                  onClick={copyToClipboard}
+                >
+                  <LinkIcon className="w-4 h-4" />
                 </Button>
               </div>
             </div>

@@ -8,12 +8,9 @@ import {
   Mail,
   Calendar,
   ExternalLink,
-  Github,
   Linkedin,
   FileText,
   Presentation,
-  Youtube,
-  Instagram,
   BriefcaseBusiness,
   Languages,
   GraduationCap,
@@ -25,8 +22,54 @@ import {
   Globe,
   Link,
 } from "lucide-react"
+import { siGithub, siInstagram, siYoutube } from "simple-icons"
 import { useState, useRef, useEffect } from "react"
 import NextLink from "next/link"
+
+// Simple Icons Components
+function GitHubIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siGithub.path} />
+    </svg>
+  )
+}
+
+
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siInstagram.path} />
+    </svg>
+  )
+}
+
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siYoutube.path} />
+    </svg>
+  )
+}
 
 export default function LandingPage() {
   const experiences = [
@@ -221,7 +264,7 @@ export default function LandingPage() {
                         )}
                         {content.type === "video" && (
                           <span className="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full flex items-center">
-                            <Youtube className="w-3 h-3 mr-1" />
+                            <YouTubeIcon className="w-3 h-3 mr-1" />
                             Talk
                           </span>
                         )}
@@ -251,7 +294,7 @@ export default function LandingPage() {
       </section>
 
       {/* About Me Section - Mobile Centered with consistent padding */}
-      <section id="about" className={`px-6 ${isMobile ? "py-20" : "pt-40 pb-0"} bg-blue-50`}>
+      <section id="about" className={`px-6 ${isMobile ? "py-20" : "pt-20 pb-0"} bg-blue-50`}>
         <div className="max-w-6xl mx-auto">
           {/* Mobile: Title first, then content */}
           {isMobile ? (
@@ -336,7 +379,7 @@ export default function LandingPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <Github className="w-5 h-5" />
+                      <GitHubIcon className="w-5 h-5" />
                     </a>
                     <a
                       href="https://instagram.com/sobrevivi.ia"
@@ -344,7 +387,7 @@ export default function LandingPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <Instagram className="w-5 h-5" />
+                      <InstagramIcon className="w-5 h-5" />
                     </a>
                   </div>
                 </div>
@@ -369,34 +412,34 @@ export default function LandingPage() {
                 <InfoCard
                   icon={<Languages className="w-4 h-4 text-green-500" />}
                   title="Speaks"
-                  position="top-10 -left-4"
+                  position="top-40 -left-12"
                   zIndex="z-10"
                 >
-                  Spanish, English
+                  🇵🇦 Spanish, 🇺🇸 English
                 </InfoCard>
 
                 <InfoCard
                   icon={<GraduationCap className="w-4 h-4 text-purple-500" />}
                   title="Geeking About"
-                  position="top-10 right-0"
+                  position="top-32 right-0"
                   zIndex="z-20"
                 >
-                  AI Engineering
+                  🤖 AI Engineering
                 </InfoCard>
 
                 <InfoCard
                   icon={<Trophy className="w-4 h-4 text-blue-600" />}
-                  title="Soccer Fan"
+                  title="Favorite Soccer Team"
                   position="bottom-10 -left-4"
                   zIndex="z-30"
                 >
-                  ⚽ Barcelona FC
+                  ⚽ FC Barcelona 
                 </InfoCard>
 
                 <InfoCard
                   icon={<Flag className="w-4 h-4 text-red-500" />}
                   title="Proud To Be"
-                  position="bottom-32 right-0"
+                  position="bottom-16 right-10"
                   zIndex="z-40"
                 >
                   🇵🇦 Panamanian
@@ -476,7 +519,7 @@ export default function LandingPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <Github className="w-5 h-5" />
+                        <GitHubIcon className="w-5 h-5" />
                       </a>
                       <a
                         href="https://instagram.com/sobrevivi.ia"
@@ -484,7 +527,7 @@ export default function LandingPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <Instagram className="w-5 h-5" />
+                        <InstagramIcon className="w-5 h-5" />
                       </a>
                     </div>
                   </div>
@@ -733,7 +776,7 @@ export default function LandingPage() {
                 <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                   Hey, in my free time, I also create AI music
                 </h2>
-                <p className="text-lg text-gray-600 max-w-lg mx-auto">
+                <p className="text-lg text-gray-600 max-w-lg">
                   I like to explore creating music with Suno, sometimes creating the lyrics myself, sometimes ChatGPT.
                   Check out my latest tracks!
                 </p>
@@ -995,8 +1038,8 @@ function ExperienceCard({
                       rel="noopener noreferrer"
                       className="text-blue-500 hover:text-blue-600 text-sm flex items-center"
                     >
-                      {link.type === "github" ? (
-                        <Github className="w-3 h-3 mr-1" />
+                                              {link.type === "github" ? (
+                          <GitHubIcon className="w-3 h-3 mr-1" />
                       ) : (
                         <Globe className="w-3 h-3 mr-1" />
                       )}

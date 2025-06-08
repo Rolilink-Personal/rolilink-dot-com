@@ -1,7 +1,39 @@
 "use client"
 
-import { Github, Linkedin, Instagram, Heart } from "lucide-react"
+import { Heart, Linkedin } from "lucide-react"
+import { siGithub, siInstagram } from "simple-icons"
 import Link from "next/link"
+
+// Simple Icons Components
+function GitHubIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siGithub.path} />
+    </svg>
+  )
+}
+
+
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siInstagram.path} />
+    </svg>
+  )
+}
 
 export function Footer() {
   return (
@@ -54,7 +86,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Github className="w-5 h-5" />
+                  <GitHubIcon className="w-5 h-5" />
                 </a>
                 <a
                   href="https://instagram.com/sobrevivi.ia"
@@ -62,7 +94,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Instagram className="w-5 h-5" />
+                  <InstagramIcon className="w-5 h-5" />
                 </a>
               </div>
             </div>

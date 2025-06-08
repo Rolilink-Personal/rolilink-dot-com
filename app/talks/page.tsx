@@ -7,8 +7,24 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Search, Calendar, Clock, Youtube, Presentation, Play, Star } from "lucide-react"
+import { Search, Calendar, Clock, Presentation, Play, Star } from "lucide-react"
+import { siYoutube } from "simple-icons"
 import { useState } from "react"
+
+// Simple Icons Components
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="currentColor"
+    >
+      <path d={siYoutube.path} />
+    </svg>
+  )
+}
 
 // Tooltip component for disabled buttons
 function Tooltip({ children, content, disabled }: { children: React.ReactNode; content: string; disabled: boolean }) {
@@ -336,7 +352,7 @@ export default function TalksPage() {
                           onClick={() => featuredContent.videoUrl && window.open(featuredContent.videoUrl, "_blank")}
                           disabled={!featuredContent.videoUrl}
                         >
-                          <Youtube className="w-4 h-4 mr-2" />
+                          <YouTubeIcon className="w-4 h-4 mr-2" />
                           Watch
                         </Button>
                       </Tooltip>
@@ -402,7 +418,7 @@ export default function TalksPage() {
                           onClick={() => featuredContent.videoUrl && window.open(featuredContent.videoUrl, "_blank")}
                           disabled={!featuredContent.videoUrl}
                         >
-                          <Youtube className="w-4 h-4 mr-2" />
+                          <YouTubeIcon className="w-4 h-4 mr-2" />
                           Watch
                         </Button>
                       </Tooltip>
@@ -484,7 +500,7 @@ export default function TalksPage() {
                                 : "text-gray-400 border-gray-300 cursor-not-allowed"
                             }`}
                           >
-                            <Youtube className="w-4 h-4 mr-1" />
+                            <YouTubeIcon className="w-4 h-4 mr-1" />
                             Watch
                           </Button>
                         </Tooltip>

@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Search, Calendar, Clock, Presentation, Play, Star } from "lucide-react"
+import { Search, Calendar, Presentation, Play, Star } from "lucide-react"
 import { siYoutube } from "simple-icons"
 import { useState } from "react"
 
@@ -64,7 +64,6 @@ export default function TalksPage() {
       excerpt:
         "A comprehensive presentation about transitioning from traditional web development to AI engineering, covering practical examples and real-world applications.",
       date: "2024-12-10",
-      duration: "45 min",
       category: "AI Engineering",
       featured: true,
       videoUrl: "https://youtube.com/watch?v=example1",
@@ -77,7 +76,6 @@ export default function TalksPage() {
       excerpt:
         "Insights and strategies for building successful remote teams, based on over a decade of experience working with distributed teams across different time zones.",
       date: "2024-11-25",
-      duration: "35 min",
       category: "Remote Work",
       featured: false,
       videoUrl: "https://youtube.com/watch?v=example2",
@@ -90,7 +88,6 @@ export default function TalksPage() {
       excerpt:
         "A visual presentation exploring upcoming trends in frontend development, including AI-assisted coding, edge computing, and new frameworks.",
       date: "2024-11-20",
-      duration: "25 slides",
       category: "Frontend Engineering",
       featured: false,
       videoUrl: null, // No video available
@@ -103,7 +100,6 @@ export default function TalksPage() {
       excerpt:
         "Live coding session demonstrating advanced TypeScript patterns and techniques for maintaining type safety in enterprise applications.",
       date: "2024-11-15",
-      duration: "60 min",
       category: "Frontend Engineering",
       featured: false,
       videoUrl: "https://youtube.com/watch?v=example3",
@@ -116,7 +112,6 @@ export default function TalksPage() {
       excerpt:
         "A presentation covering the transition from individual contributor to technical leadership, including common challenges and solutions.",
       date: "2024-10-30",
-      duration: "30 slides",
       category: "Leadership",
       featured: false,
       videoUrl: null, // No video available
@@ -129,7 +124,6 @@ export default function TalksPage() {
       excerpt:
         "Deep dive into architectural decisions and patterns that make React applications maintainable and scalable at enterprise level.",
       date: "2024-10-20",
-      duration: "50 min",
       category: "Frontend Engineering",
       featured: false,
       videoUrl: "https://youtube.com/watch?v=example4",
@@ -142,7 +136,6 @@ export default function TalksPage() {
       excerpt:
         "Visual storytelling of career progression in technology, from junior developer to senior engineer, including lessons learned and advice.",
       date: "2024-10-10",
-      duration: "40 slides",
       category: "Career Development",
       featured: false,
       videoUrl: "https://youtube.com/watch?v=example5",
@@ -155,7 +148,6 @@ export default function TalksPage() {
       excerpt:
         "Exploring the latest AI tools and technologies that are transforming how developers work, with live demonstrations and practical examples.",
       date: "2024-09-25",
-      duration: "40 min",
       category: "AI Engineering",
       featured: false,
       videoUrl: "https://youtube.com/watch?v=example6",
@@ -168,7 +160,6 @@ export default function TalksPage() {
       excerpt:
         "Comprehensive overview of the most important technology trends shaping the industry, from AI to edge computing and beyond.",
       date: "2024-09-15",
-      duration: "35 slides",
       category: "Technology Trends",
       featured: false,
       videoUrl: null, // No video available
@@ -181,7 +172,6 @@ export default function TalksPage() {
       excerpt:
         "Practical workshop on implementing component-driven development workflows using Storybook to improve development velocity and design consistency.",
       date: "2024-08-30",
-      duration: "55 min",
       category: "Frontend Engineering",
       featured: false,
       videoUrl: "https://youtube.com/watch?v=example7",
@@ -335,12 +325,7 @@ export default function TalksPage() {
                     </div>
                     <h2 className="text-2xl font-bold text-gray-900 mb-4 leading-tight">{featuredContent.title}</h2>
                     <p className="text-gray-600 mb-6 leading-relaxed text-base">{featuredContent.excerpt}</p>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center text-gray-500 text-sm">
-                        <Clock className="w-4 h-4 mr-1" />
-                        {featuredContent.duration}
-                      </div>
-                    </div>
+                    <div className="mb-4" />
                     <div className="flex space-x-3">
                       <Tooltip content="Video not available" disabled={!featuredContent.videoUrl}>
                         <Button
@@ -399,10 +384,6 @@ export default function TalksPage() {
                       <div className="flex items-center text-gray-500 text-sm">
                         <Calendar className="w-4 h-4 mr-1" />
                         {formatDate(featuredContent.date)}
-                      </div>
-                      <div className="flex items-center text-gray-500 text-sm">
-                        <Clock className="w-4 h-4 mr-1" />
-                        {featuredContent.duration}
                       </div>
                     </div>
                     <h2 className="text-3xl font-bold text-gray-900 mb-4 leading-tight">{featuredContent.title}</h2>
@@ -473,8 +454,8 @@ export default function TalksPage() {
                           {item.category}
                         </span>
                         <div className="flex items-center text-gray-500 text-sm">
-                          <Clock className="w-4 h-4 mr-1" />
-                          {item.duration}
+                          <Calendar className="w-4 h-4 mr-1" />
+                          {formatDate(item.date)}
                         </div>
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight hover:text-blue-600 transition-colors line-clamp-2">
@@ -482,11 +463,7 @@ export default function TalksPage() {
                       </h3>
                       <p className="text-gray-600 leading-relaxed mb-4 line-clamp-3">{item.excerpt}</p>
                     </div>
-                    <div className="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
-                      <div className="flex items-center text-gray-500 text-sm">
-                        <Calendar className="w-4 h-4 mr-1" />
-                        {formatDate(item.date)}
-                      </div>
+                    <div className="mt-auto pt-4 border-t border-gray-100 flex items-center justify-end">
                       <div className="flex space-x-2">
                         <Tooltip content="Video not available" disabled={!item.videoUrl}>
                           <Button

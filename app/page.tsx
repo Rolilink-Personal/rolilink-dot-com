@@ -197,43 +197,43 @@ export default function LandingPage() {
             </div>
             {/* Simple Floating Tech Icons */}
             <div className="absolute inset-0 pointer-events-none">
-              {/* React - Top Right */}
-              <div className="absolute top-8 right-8 w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-1">
+              {/* React */}
+              <div className="absolute top-20 left-1/4 w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-1">
                 <img src="/icons/react.svg" alt="React" className="w-8 h-8" />
               </div>
 
-              {/* TypeScript - Top Left */}
-              <div className="absolute top-12 left-4 w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-2">
+              {/* TypeScript */}
+              <div className="absolute top-12 left-16 w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-2">
                 <img src="/icons/typescript.svg" alt="TypeScript" className="w-8 h-8" />
               </div>
 
-              {/* Node.js - Bottom Right */}
-              <div className="absolute bottom-16 right-12 w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-3">
+              {/* Node.js */}
+              <div className="absolute top-48 left-[20%] w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-3">
                 <img src="/icons/nodejs.svg" alt="Node.js" className="w-8 h-8" />
               </div>
 
-              {/* Tailwind - Bottom Left */}
-              <div className="absolute bottom-8 left-8 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-4">
+              {/* Tailwind */}
+              <div className="absolute top-[32%] right-2 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-4">
                 <img src="/icons/tailwind.svg" alt="Tailwind CSS" className="w-6 h-6" />
               </div>
 
-              {/* Claude AI - Middle Right */}
+              {/* Claude AI */}
               <div className="absolute top-1/2 right-4 transform -translate-y-1/2 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-5">
                 <img src="/icons/claude.svg" alt="Claude AI" className="w-6 h-6" />
               </div>
 
-              {/* Jest - Middle Left */}
-              <div className="absolute top-1/3 left-12 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-6">
+              {/* Jest */}
+              <div className="absolute top-20 right-12 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-6">
                 <img src="/icons/jest.svg" alt="Jest" className="w-6 h-6" />
               </div>
 
-              {/* Material UI - Top Center */}
-              <div className="absolute top-4 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-7">
+              {/* Material UI */}
+              <div className="absolute top-1/3 left-12 transform -translate-x-1/2 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-7">
                 <img src="/icons/material-ui.svg" alt="Material UI" className="w-6 h-6" />
               </div>
 
-              {/* MCP - Bottom Center */}
-              <div className="absolute bottom-4 left-1/3 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-8">
+              {/* MCP */}
+              <div className="absolute top-40 right-20 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-5 animate-float-8">
                 <img src="/icons/mcp.svg" alt="MCP" className="w-6 h-6" />
               </div>
             </div>
@@ -304,20 +304,19 @@ export default function LandingPage() {
                 <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                   More Than 12+ Years Full Stack Development Experience
                 </h2>
+                <div className="mb-4 relative w-64 mx-auto">
+                  <img
+                    src="/images/rolando-portrait.png"
+                    alt="Rolando Perez"
+                    className="w-full object-cover rounded-2xl"
+                  />
+                </div>
                 <p className="text-gray-600 leading-relaxed text-sm mb-6">
                   I am a Frontend Engineer with over ten years of experience working on Software Development for
                   companies ranging from small startup MVPs to big companies with thousands of users as part of agile
                   remote teams or as an independent consultant. Currently transitioning into AI Engineering—learning to
                   build coding tools & agents.
                 </p>
-              </div>
-
-              <div className="mb-8">
-                <img
-                  src="/images/rolando-portrait.png"
-                  alt="Rolando Perez"
-                  className="w-64 mx-auto object-cover rounded-2xl"
-                />
               </div>
 
               <div className="flex flex-col items-center gap-4 mt-8">

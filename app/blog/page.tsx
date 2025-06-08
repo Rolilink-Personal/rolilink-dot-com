@@ -284,12 +284,12 @@ export default function BlogPage() {
                         <span className="bg-blue-100 text-blue-700 text-sm px-3 py-1 rounded-md font-medium">
                           {featuredPost.category}
                         </span>
-                        <div className="flex items-center text-gray-500 text-sm">
-                          <Calendar className="w-4 h-4 mr-1" />
-                          {formatDate(featuredPost.date)}
-                        </div>
                       </div>
-                      <h2 className="text-2xl font-bold text-gray-900 mb-4 leading-tight">{featuredPost.title}</h2>
+                      <h2 className="text-2xl font-bold text-gray-900 mb-2 leading-tight">{featuredPost.title}</h2>
+                      <div className="flex items-center text-gray-500 text-sm mb-4">
+                        <Calendar className="w-4 h-4 mr-1" />
+                        {formatDate(featuredPost.date)}
+                      </div>
                       <p className="text-gray-600 mb-6 leading-relaxed text-base">{featuredPost.excerpt}</p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center text-gray-500 text-sm">
@@ -361,12 +361,16 @@ export default function BlogPage() {
                           {post.readTime}
                         </div>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight hover:text-blue-600 transition-colors line-clamp-2">
+                      <h3 className="text-xl font-bold text-gray-900 mb-1 leading-tight hover:text-blue-600 transition-colors line-clamp-2">
                         {post.title}
                       </h3>
+                      <div className="flex items-center text-gray-500 text-sm mb-2 md:hidden">
+                        <Calendar className="w-4 h-4 mr-1" />
+                        {formatDate(post.date)}
+                      </div>
                       <p className="text-gray-600 leading-relaxed mb-4 line-clamp-3 flex-grow">{post.excerpt}</p>
-                      <div className="flex items-center justify-between mt-auto">
-                        <div className="flex items-center text-gray-500 text-sm">
+                      <div className="flex items-center mt-auto justify-end md:justify-between">
+                        <div className="hidden md:flex items-center text-gray-500 text-sm">
                           <Calendar className="w-4 h-4 mr-1" />
                           {formatDate(post.date)}
                         </div>

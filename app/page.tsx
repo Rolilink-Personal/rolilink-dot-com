@@ -2,6 +2,8 @@
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
 import {
   Mail,
   Calendar,
@@ -19,9 +21,10 @@ import {
   Flag,
   Trophy,
   Sparkles,
-  Heart,
+  Music,
 } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
+import Link from "next/link"
 
 export default function LandingPage() {
   const experiences = [
@@ -85,51 +88,25 @@ export default function LandingPage() {
     },
   ]
 
+  const [isMobile, setIsMobile] = useState(false)
+
+  // Check if we're on mobile
+  useEffect(() => {
+    const checkIfMobile = () => {
+      setIsMobile(window.innerWidth < 768) // 768px is the md breakpoint in Tailwind
+    }
+
+    checkIfMobile()
+    window.addEventListener("resize", checkIfMobile)
+
+    return () => {
+      window.removeEventListener("resize", checkIfMobile)
+    }
+  }, [])
+
   return (
     <div className="min-h-screen bg-white">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-blue-600 text-white w-full">
-        <div className="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
-          <a href="/">
-            <div className="flex items-center space-x-1">
-              <img src="/images/rolilink-logo.png" alt="Rolilink Logo" className="h-10 w-auto" />
-              <span className="text-xl font-bold">Rolilink</span>
-            </div>
-          </a>
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#home" className="text-white hover:text-gray-200 transition-colors">
-              Home
-            </a>
-            <a href="#about" className="text-white hover:text-gray-200 transition-colors">
-              About
-            </a>
-            <a href="#experience" className="text-white hover:text-gray-200 transition-colors">
-              Experience
-            </a>
-            <a href="#blog" className="text-white hover:text-gray-200 transition-colors">
-              Blog
-            </a>
-            <a href="#contact" className="text-white hover:text-gray-200 transition-colors">
-              Contact
-            </a>
-          </div>
-          <div className="flex items-center space-x-4">
-            <div className="flex space-x-2">
-              <button className="flex items-center px-3 py-1 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-sm">
-                <span className="mr-1">🇺🇸</span>
-                <span>EN</span>
-              </button>
-              <button className="flex items-center px-3 py-1 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-sm">
-                <span className="mr-1">🇪🇸</span>
-                <span>ES</span>
-              </button>
-            </div>
-            <Button size="sm" className="bg-white text-blue-600 hover:bg-gray-100">
-              Get in Touch
-            </Button>
-          </div>
-        </div>
-      </nav>
+      <Header />
 
       {/* Hero Section */}
       <section id="home" className="px-0 py-20 w-full bg-blue-50">
@@ -223,7 +200,7 @@ export default function LandingPage() {
       <section id="blog" className="px-6 py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Latest Content</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Latest Thoughts</h2>
             <p className="text-gray-600">Sharing insights through articles, talks, and presentations</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -271,57 +248,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* About Me Section */}
-      <section id="about" className="px-6 pt-20 pb-0 bg-gradient-to-br from-blue-50 to-white">
+      {/* About Me Section - Mobile Centered with consistent padding */}
+      <section id="about" className={`px-6 ${isMobile ? "py-20" : "pt-40 pb-0"} bg-blue-50`}>
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-12 gap-8 items-start">
-            <div className="md:col-span-6 flex justify-start h-full items-end relative">
-              <img
-                src="/images/rolando-portrait.png"
-                alt="Rolando Perez"
-                className="w-full max-w-lg object-cover rounded-2xl"
-              />
-
-              {/* Info Cards */}
-              <InfoCard
-                icon={<Languages className="w-4 h-4 text-green-500" />}
-                title="Speaks"
-                position="top-10 -left-4"
-                zIndex="z-10"
-              >
-                Spanish, English
-              </InfoCard>
-
-              <InfoCard
-                icon={<GraduationCap className="w-4 h-4 text-purple-500" />}
-                title="Geeking About"
-                position="top-10 right-0"
-                zIndex="z-20"
-              >
-                AI Engineering
-              </InfoCard>
-
-              <InfoCard
-                icon={<Trophy className="w-4 h-4 text-blue-600" />}
-                title="Soccer Fan"
-                position="bottom-10 -left-4"
-                zIndex="z-30"
-              >
-                ⚽ Barcelona FC
-              </InfoCard>
-
-              <InfoCard
-                icon={<Flag className="w-4 h-4 text-red-500" />}
-                title="Proud To Be"
-                position="bottom-32 right-0"
-                zIndex="z-40"
-              >
-                🇵🇦 Panamanian
-              </InfoCard>
-            </div>
-
-            <div className="md:col-span-6 space-y-4">
-              <div>
+          {/* Mobile: Title first, then content */}
+          {isMobile ? (
+            <div className="text-center">
+              <div className="mb-8">
                 <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</p>
                 <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                   More Than 12+ Years Full Stack Development Experience
@@ -334,7 +267,15 @@ export default function LandingPage() {
                 </p>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-4 mt-8">
+              <div className="mb-8">
+                <img
+                  src="/images/rolando-portrait.png"
+                  alt="Rolando Perez"
+                  className="w-64 mx-auto object-cover rounded-2xl"
+                />
+              </div>
+
+              <div className="flex flex-col items-center gap-4 mt-8">
                 <a
                   href="https://cmgx.io/"
                   target="_blank"
@@ -375,7 +316,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 pt-4 pb-4 border-t border-gray-200">
+              <div className="flex flex-col items-center space-y-4 mt-8 pt-4 pb-4 border-t border-gray-200">
                 <div className="flex items-center gap-4">
                   <span className="text-gray-600 font-medium text-sm">Connect</span>
                   <div className="flex space-x-3">
@@ -406,86 +347,231 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
+                <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3">
                   <ExternalLink className="w-4 h-4 mr-2" />
                   Send me an Email
                 </Button>
               </div>
             </div>
-          </div>
+          ) : (
+            /* Desktop: Original layout */
+            <div className="grid md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-6 flex justify-start h-full items-end relative">
+                <img
+                  src="/images/rolando-portrait.png"
+                  alt="Rolando Perez"
+                  className="w-full max-w-lg object-cover rounded-2xl"
+                />
+
+                {/* Info Cards - Only show on desktop */}
+                <InfoCard
+                  icon={<Languages className="w-4 h-4 text-green-500" />}
+                  title="Speaks"
+                  position="top-10 -left-4"
+                  zIndex="z-10"
+                >
+                  Spanish, English
+                </InfoCard>
+
+                <InfoCard
+                  icon={<GraduationCap className="w-4 h-4 text-purple-500" />}
+                  title="Geeking About"
+                  position="top-10 right-0"
+                  zIndex="z-20"
+                >
+                  AI Engineering
+                </InfoCard>
+
+                <InfoCard
+                  icon={<Trophy className="w-4 h-4 text-blue-600" />}
+                  title="Soccer Fan"
+                  position="bottom-10 -left-4"
+                  zIndex="z-30"
+                >
+                  ⚽ Barcelona FC
+                </InfoCard>
+
+                <InfoCard
+                  icon={<Flag className="w-4 h-4 text-red-500" />}
+                  title="Proud To Be"
+                  position="bottom-32 right-0"
+                  zIndex="z-40"
+                >
+                  🇵🇦 Panamanian
+                </InfoCard>
+              </div>
+
+              <div className="md:col-span-6 space-y-4">
+                <div>
+                  <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</p>
+                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                    More Than 12+ Years Full Stack Development Experience
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed text-sm mb-6">
+                    I am a Frontend Engineer with over ten years of experience working on Software Development for
+                    companies ranging from small startup MVPs to big companies with thousands of users as part of agile
+                    remote teams or as an independent consultant. Currently transitioning into AI Engineering—learning
+                    to build coding tools & agents.
+                  </p>
+                </div>
+
+                <div className="flex flex-col md:flex-row gap-4 mt-8">
+                  <a
+                    href="https://cmgx.io/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2"
+                  >
+                    <div className="flex items-center space-x-2">
+                      <div className="bg-gray-100 p-2 rounded-full">
+                        <BriefcaseBusiness className="w-4 h-4 text-blue-600" />
+                      </div>
+                      <div>
+                        <div className="text-xs text-gray-500 font-medium">Crafting Software At</div>
+                        <div className="text-sm text-gray-800">
+                          <div className="flex items-center">
+                            <p>
+                              <img src="/images/cmg-logo.png" alt="CMG Logo" className="w-4 h-4 mx-1 inline-block" />
+                              <span className="text-blue-500">Capital Markets Gateway</span>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+
+                  <div className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2">
+                    <div className="flex items-center space-x-2">
+                      <div className="bg-gray-100 p-2 rounded-full">
+                        <User className="w-4 h-4 text-blue-500" />
+                      </div>
+                      <div>
+                        <div className="text-xs text-gray-500 font-medium">Current Role</div>
+                        <div className="text-sm text-gray-800">
+                          <img src="/icons/react.svg" alt="React" className="w-4 h-4 inline-block mr-1 -mt-[1px]" />
+                          Senior Frontend Engineer
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 pt-4 pb-4 border-t border-gray-200">
+                  <div className="flex items-center gap-4">
+                    <span className="text-gray-600 font-medium text-sm">Connect</span>
+                    <div className="flex space-x-3">
+                      <a
+                        href="https://linkedin.com/in/rolilink"
+                        className="text-gray-400 hover:text-blue-500 transition-colors"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Linkedin className="w-5 h-5" />
+                      </a>
+                      <a
+                        href="https://github.com/rolilink"
+                        className="text-gray-400 hover:text-gray-700 transition-colors"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Github className="w-5 h-5" />
+                      </a>
+                      <a
+                        href="https://instagram.com/sobrevivi.ia"
+                        className="text-gray-400 hover:text-pink-500 transition-colors"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Instagram className="w-5 h-5" />
+                      </a>
+                    </div>
+                  </div>
+
+                  <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Send me an Email
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Experience Timeline */}
+      {/* Experience Timeline - Centered title on mobile */}
       <section id="experience" className="px-6 py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-12 gap-8">
-            {/* Left side - Title and Skills Word Cloud (fixed position) */}
-            <div className="md:col-span-5 relative">
-              <div className="sticky top-24">
-                <div className="mb-8">
+            {/* Left side - Title and Skills Word Cloud (fixed position) - Only on desktop */}
+            <div className="md:col-span-5 col-span-12 relative">
+              <div className={isMobile ? "" : "sticky top-24"}>
+                <div className={`mb-8 ${isMobile ? "text-center" : ""}`}>
                   <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">WORK EXPERIENCE</p>
                   <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                     A short timeline of my last roles
                   </h2>
                 </div>
 
-                {/* Development Skills */}
-                <div className="flex flex-wrap gap-3 mb-10">
-                  <SkillTag skill="React.js" jobs={[0, 1, 2, 3, 4, 5]} importance="high" />
-                  <SkillTag skill="JavaScript" jobs={[0, 1, 2, 3, 4, 5]} importance="high" />
-                  <SkillTag skill="TypeScript" jobs={[0, 1, 2, 3]} importance="high" />
-                  <SkillTag skill="Leadership/Management" jobs={[2, 3]} importance="high" />
-                  <SkillTag skill="Node.js" jobs={[2, 3, 4]} importance="medium" />
-                  <SkillTag skill="Redux" jobs={[1, 2, 3, 4, 5]} importance="medium" />
-                  <SkillTag skill="HTML/CSS" jobs={[0, 1, 2, 3, 4, 5]} importance="medium" />
-                  <SkillTag skill="GraphQL" jobs={[0]} importance="small" />
-                  <SkillTag skill="Jest" jobs={[0, 1, 2, 3]} importance="small" />
-                  <SkillTag skill="@testing-library/react" jobs={[0]} importance="small" />
-                  <SkillTag skill="Playwright" jobs={[0]} importance="small" />
-                  <SkillTag skill="Webpack" jobs={[1, 4]} importance="small" />
-                  <SkillTag skill="Vite" jobs={[]} importance="small" />
-                  <SkillTag skill="Tailwind" jobs={[]} importance="small" />
-                  <SkillTag skill="Docker" jobs={[0, 2]} importance="small" />
-                  <SkillTag skill="Ruby on Rails" jobs={[4, 5]} importance="medium" />
-                  <SkillTag skill=".NET" jobs={[0]} importance="medium" />
-                  <SkillTag skill="React Native" jobs={[3]} importance="small" />
-                  <SkillTag skill="Storybook" jobs={[1, 2]} importance="small" />
-                  <SkillTag skill="SASS" jobs={[4, 5]} importance="small" />
-                  <SkillTag skill="Express" jobs={[4]} importance="small" />
-                  <SkillTag skill="Firebase" jobs={[4]} importance="small" />
-                  <SkillTag skill="Shopify" jobs={[5]} importance="small" />
-                  <SkillTag skill="WebSockets" jobs={[3]} importance="small" />
-                  <SkillTag skill="Microservices" jobs={[2]} importance="small" />
-                  <SkillTag skill="SQL" jobs={[0, 1]} importance="small" />
-                  <SkillTag skill="MongoDB" jobs={[1]} importance="small" />
-                </div>
+                {/* Development Skills - Only show on desktop */}
+                {!isMobile && (
+                  <>
+                    <div className="flex flex-wrap gap-3 mb-10">
+                      <SkillTag skill="React.js" jobs={[0, 1, 2, 3, 4, 5]} importance="high" />
+                      <SkillTag skill="JavaScript" jobs={[0, 1, 2, 3, 4, 5]} importance="high" />
+                      <SkillTag skill="TypeScript" jobs={[0, 1, 2, 3]} importance="high" />
+                      <SkillTag skill="Leadership/Management" jobs={[2, 3]} importance="high" />
+                      <SkillTag skill="Node.js" jobs={[2, 3, 4]} importance="medium" />
+                      <SkillTag skill="Redux" jobs={[1, 2, 3, 4, 5]} importance="medium" />
+                      <SkillTag skill="HTML/CSS" jobs={[0, 1, 2, 3, 4, 5]} importance="medium" />
+                      <SkillTag skill="GraphQL" jobs={[0]} importance="small" />
+                      <SkillTag skill="Jest" jobs={[0, 1, 2, 3]} importance="small" />
+                      <SkillTag skill="@testing-library/react" jobs={[0]} importance="small" />
+                      <SkillTag skill="Playwright" jobs={[0]} importance="small" />
+                      <SkillTag skill="Webpack" jobs={[1, 4]} importance="small" />
+                      <SkillTag skill="Vite" jobs={[]} importance="small" />
+                      <SkillTag skill="Tailwind" jobs={[]} importance="small" />
+                      <SkillTag skill="Docker" jobs={[0, 2]} importance="small" />
+                      <SkillTag skill="Ruby on Rails" jobs={[4, 5]} importance="medium" />
+                      <SkillTag skill=".NET" jobs={[0]} importance="medium" />
+                      <SkillTag skill="React Native" jobs={[3]} importance="small" />
+                      <SkillTag skill="Storybook" jobs={[1, 2]} importance="small" />
+                      <SkillTag skill="SASS" jobs={[4, 5]} importance="small" />
+                      <SkillTag skill="Express" jobs={[4]} importance="small" />
+                      <SkillTag skill="Firebase" jobs={[4]} importance="small" />
+                      <SkillTag skill="Shopify" jobs={[5]} importance="small" />
+                      <SkillTag skill="WebSockets" jobs={[3]} importance="small" />
+                      <SkillTag skill="Microservices" jobs={[2]} importance="small" />
+                      <SkillTag skill="SQL" jobs={[0, 1]} importance="small" />
+                      <SkillTag skill="MongoDB" jobs={[1]} importance="small" />
+                    </div>
 
-                {/* AI Skills */}
-                <div>
-                  <div className="flex items-center mb-4">
-                    <Sparkles className="w-4 h-4 text-blue-500 mr-2" />
-                    <h3 className="text-lg font-semibold text-gray-900">Some AI skills I am currently learning</h3>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    <AISkillTag skill="MCP" importance="high" />
-                    <AISkillTag skill="Langgraph" importance="high" />
-                    <AISkillTag skill="Agents" importance="medium" />
-                    <AISkillTag skill="Langchain" importance="medium" />
-                    <AISkillTag skill="OpenAI Models" importance="high" />
-                    <AISkillTag skill="Claude Models" importance="high" />
-                    <AISkillTag skill="Prompt Engineering" importance="medium" />
-                    <AISkillTag skill="RAG" importance="small" />
-                    <AISkillTag skill="Coding Agents" importance="small" />
-                    <AISkillTag skill="Local Models" importance="small" />
-                    <AISkillTag skill="Vector Databases" importance="small" />
-                  </div>
-                </div>
+                    {/* AI Skills */}
+                    <div>
+                      <div className="flex items-center mb-4">
+                        <Sparkles className="w-4 h-4 text-blue-500 mr-2" />
+                        <h3 className="text-lg font-semibold text-gray-900">Some AI skills I am currently learning</h3>
+                      </div>
+                      <div className="flex flex-wrap gap-3">
+                        <AISkillTag skill="MCP" importance="high" />
+                        <AISkillTag skill="Langgraph" importance="high" />
+                        <AISkillTag skill="Agents" importance="medium" />
+                        <AISkillTag skill="Langchain" importance="medium" />
+                        <AISkillTag skill="OpenAI Models" importance="high" />
+                        <AISkillTag skill="Claude Models" importance="high" />
+                        <AISkillTag skill="Prompt Engineering" importance="medium" />
+                        <AISkillTag skill="RAG" importance="small" />
+                        <AISkillTag skill="Coding Agents" importance="small" />
+                        <AISkillTag skill="Local Models" importance="small" />
+                        <AISkillTag skill="Vector Databases" importance="small" />
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
             {/* Right side - Timeline */}
-            <div className="md:col-span-7">
+            <div className={isMobile ? "col-span-12" : "md:col-span-7"}>
               <div className="space-y-8">
                 <ExperienceCard
                   jobIndex={0}
@@ -502,6 +588,7 @@ export default function LandingPage() {
                     "Implemented multiple reusable components including critical action dialogs used company-wide",
                   ]}
                   skills={["React.js", "TypeScript", "GraphQL", "JavaScript", "HTML/CSS", "Git", "Jest"]}
+                  isMobile={isMobile}
                 />
 
                 <ExperienceCard
@@ -534,6 +621,7 @@ export default function LandingPage() {
                     { text: "Live Site", url: "#" },
                     { text: "PR", url: "#" },
                   ]}
+                  isMobile={isMobile}
                 />
 
                 <ExperienceCard
@@ -563,6 +651,7 @@ export default function LandingPage() {
                     "Microservices",
                     "SVG",
                   ]}
+                  isMobile={isMobile}
                 />
 
                 <ExperienceCard
@@ -578,6 +667,7 @@ export default function LandingPage() {
                     "Built iOS app with React Native + Redux reducing smart lighting commissioning time by 75%",
                   ]}
                   skills={["React.js", "React Native", "JavaScript", "Redux", "Node.js", "IoT", "WebSockets"]}
+                  isMobile={isMobile}
                 />
 
                 <ExperienceCard
@@ -594,6 +684,7 @@ export default function LandingPage() {
                   ]}
                   skills={["React.js", "JavaScript", "Redux", "Node.js", "Express", "Firebase", "Webpack", "Puppeteer"]}
                   links={[{ text: "Cuanto App", url: "https://web.cuanto.app/" }]}
+                  isMobile={isMobile}
                 />
 
                 <ExperienceCard
@@ -614,6 +705,7 @@ export default function LandingPage() {
                     { text: "Here Comes Fun", url: "https://herecomesfun.com/" },
                     { text: "HP Mars Campaign", url: "https://www8.hp.com/us/en/campaigns/mars/index.html" },
                   ]}
+                  isMobile={isMobile}
                 />
               </div>
             </div>
@@ -621,63 +713,44 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Contact/Footer Section */}
-      <section id="contact" className="px-6 py-20 bg-gray-900 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="flex justify-center mb-8">
-            <img src="/images/rolilink-logo.png" alt="Rolilink Logo" className="h-32 w-auto" />
-          </div>
-          <p className="text-2xl font-light text-gray-300 mb-12 max-w-2xl mx-auto italic">
-            "Building high quality software is my passion"
-          </p>
-
-          <div className="mt-12 pt-8 border-t border-gray-800">
-            <div className="grid md:grid-cols-3 gap-8 mb-8">
-              <div>
-                <h3 className="font-semibold text-white mb-3">Navigate</h3>
-                <div className="flex flex-col space-y-2 text-gray-300">
-                  <a href="#home" className="hover:text-blue-400 transition-colors">
-                    Home
-                  </a>
-                  <a href="#about" className="hover:text-blue-400 transition-colors">
-                    About
-                  </a>
-                  <a href="#experience" className="hover:text-blue-400 transition-colors">
-                    Experience
-                  </a>
-                  <a href="#blog" className="hover:text-blue-400 transition-colors">
-                    Blog
-                  </a>
-                </div>
+      {/* AI Music Section - Mobile Centered */}
+      <section className="px-6 md:py-2 py-8 bg-blue-50">
+        <div className="max-w-7xl mx-auto">
+          <div className={`${isMobile ? "text-center" : "grid lg:grid-cols-2 gap-12 items-center"}`}>
+            <div className={`space-y-6 ${isMobile ? "mb-8" : ""}`}>
+              <div className="space-y-4">
+                <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">AI MUSIC</p>
+                <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                  Hey, in my free time, I also create AI music
+                </h2>
+                <p className="text-lg text-gray-600 max-w-lg mx-auto">
+                  I like to explore creating music with Suno, sometimes creating the lyrics myself, sometimes ChatGPT.
+                  Check out my latest tracks!
+                </p>
               </div>
-
-              <div>
-                <h3 className="font-semibold text-white mb-3">Connect</h3>
-                <div className="flex justify-center space-x-4">
-                  <a href="https://linkedin.com/in/rolilink" className="text-gray-400 hover:text-blue-500">
-                    <Linkedin className="w-5 h-5" />
-                  </a>
-                  <a href="https://github.com/rolilink" className="text-gray-400 hover:text-gray-300">
-                    <Github className="w-5 h-5" />
-                  </a>
-                  <a href="https://instagram.com/sobrevivi.ia" className="text-gray-400 hover:text-pink-500">
-                    <Instagram className="w-5 h-5" />
-                  </a>
-                </div>
+              <div className={`flex ${isMobile ? "justify-center" : "flex-col sm:flex-row"} gap-4`}>
+                <Link href="/ai-music">
+                  <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white">
+                    <Music className="w-4 h-4 mr-2" />
+                    Listen to My Music
+                  </Button>
+                </Link>
               </div>
-
-              <div>
-
-                <div className="text-gray-300 text-sm text-left">
-                  <p>
-                    Built with <Heart className="w-3 h-3 inline text-red-500" /> in 🇵🇦 PTY by Rolando Perez, V0, Cursor and ChatGPT
-                  </p>
-                </div>
+            </div>
+            <div className="relative">
+              <div className="relative z-10">
+                <img
+                  src="/images/ai-music-new-illustration.png"
+                  alt="AI Music Creation - Person with headphones and laptop"
+                  className={`${isMobile ? "w-64 mx-auto" : "w-full max-w-md mx-auto"}`}
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   )
 }
@@ -767,11 +840,38 @@ function AISkillTag({ skill, importance }) {
 }
 
 // Experience Card Component
-function ExperienceCard({ jobIndex, title, company, period, type, logo, color, achievements, skills, links }) {
+function ExperienceCard({
+  jobIndex,
+  title,
+  company,
+  period,
+  type,
+  logo,
+  color,
+  achievements,
+  skills,
+  links,
+  isMobile,
+}) {
   const cardRef = useRef(null)
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  // Check if this is the current job (first job in the list)
+  const isCurrentJob = jobIndex === 0
+
+  // Format period - abbreviate months for non-current jobs
+  const formatPeriod = (periodText) => {
+    if (isCurrentJob) return periodText
+    return periodText.replace(
+      /(January|February|March|April|May|June|July|August|September|October|November|December)/g,
+      (match) => match.substring(0, 3),
+    )
+  }
 
   // Use Intersection Observer to detect when card is visible
   useEffect(() => {
+    if (isMobile) return // Don't use intersection observer on mobile
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -796,13 +896,17 @@ function ExperienceCard({ jobIndex, title, company, period, type, logo, color, a
         observer.unobserve(cardRef.current)
       }
     }
-  }, [jobIndex])
+  }, [jobIndex, isMobile])
 
   return (
-    <Card ref={cardRef} className="hover:shadow-lg transition-shadow">
+    <Card
+      ref={cardRef}
+      className={`hover:shadow-lg transition-shadow ${isMobile ? "cursor-pointer" : ""}`}
+      onClick={() => isMobile && setIsExpanded(!isExpanded)}
+    >
       <CardContent className="p-6">
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex items-center space-x-4">
+        <div className="flex flex-col md:flex-row md:items-start justify-between mb-4">
+          <div className="flex items-center space-x-4 mb-4 md:mb-0">
             <div className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl flex-shrink-0 overflow-hidden">
               {typeof logo === "string" && logo.startsWith("/") ? (
                 <img src={logo || "/placeholder.svg"} alt={company} className="w-full h-full object-cover" />
@@ -816,47 +920,95 @@ function ExperienceCard({ jobIndex, title, company, period, type, logo, color, a
               <p className="text-gray-500 text-sm">{type}</p>
             </div>
           </div>
-          <div className="text-right">
-            <div className="flex items-center text-gray-500 text-sm">
-              <Calendar className="w-4 h-4 mr-1" />
-              {period}
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <div>
-            <h4 className="font-medium text-gray-900 mb-2">Key Achievements:</h4>
-            <ul className="space-y-2">
-              {achievements.map((achievement, index) => (
-                <li key={index} className="text-gray-600 text-sm flex items-start">
-                  <span className="text-blue-500 mr-2 mt-1">•</span>
-                  <span>{achievement}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {links && links.length > 0 && (
-            <div>
-              <h4 className="font-medium text-gray-900 mb-2">Links:</h4>
-              <div className="flex flex-wrap gap-2">
-                {links.map((link, index) => (
-                  <a
-                    key={index}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-500 hover:text-blue-600 text-sm flex items-center"
-                  >
-                    <ExternalLink className="w-3 h-3 mr-1" />
-                    {link.text}
-                  </a>
-                ))}
+          <div className="text-left md:text-right flex items-center">
+            {isCurrentJob ? (
+              <span className="bg-green-500 text-white text-xs px-3 py-1 rounded-md font-medium">Current</span>
+            ) : (
+              <div className="flex items-center text-gray-500 text-sm">
+                <Calendar className="w-4 h-4 mr-1" />
+                {formatPeriod(period)}
               </div>
-            </div>
-          )}
+            )}
+            {isMobile && (
+              <div className={`ml-2 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-gray-500"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* Show achievements on desktop or if mobile and expanded */}
+        {(!isMobile || (isMobile && isExpanded)) && (
+          <div
+            className={`space-y-4 ${isMobile && isExpanded ? "animate-fadeIn mt-4 pt-4 border-t border-gray-100" : ""}`}
+          >
+            <div>
+              <h4 className="font-medium text-gray-900 mb-2 flex items-center">
+                <Trophy className="w-4 h-4 text-blue-500 mr-2" />
+                Key Achievements
+              </h4>
+              <ul className="space-y-2">
+                {achievements.map((achievement, index) => (
+                  <li key={index} className="text-gray-600 text-sm flex items-start">
+                    <span className="text-blue-500 mr-2 mt-1">•</span>
+                    <span>{achievement}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {links && links.length > 0 && (
+              <div>
+                <h4 className="font-medium text-gray-900 mb-2">Links:</h4>
+                <div className="flex flex-wrap gap-2">
+                  {links.map((link, index) => (
+                    <a
+                      key={index}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-500 hover:text-blue-600 text-sm flex items-center"
+                    >
+                      <ExternalLink className="w-3 h-3 mr-1" />
+                      {link.text}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Mobile view - show skills when not expanded */}
+        {isMobile && !isExpanded && (
+          <div className="mt-4 pt-4 border-t border-gray-100">
+            <div className="flex flex-wrap gap-2">
+              {skills.slice(0, 3).map((skill, index) => (
+                <span key={index} className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
+                  {skill}
+                </span>
+              ))}
+              {skills.length > 3 && (
+                <span className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
+                  +{skills.length - 3} more
+                </span>
+              )}
+            </div>
+          </div>
+        )}
       </CardContent>
     </Card>
   )

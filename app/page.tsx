@@ -22,9 +22,11 @@ import {
   Trophy,
   Sparkles,
   Music,
+  Globe,
+  Link,
 } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
-import Link from "next/link"
+import NextLink from "next/link"
 
 export default function LandingPage() {
   const experiences = [
@@ -121,14 +123,14 @@ export default function LandingPage() {
               <p className="text-lg text-gray-600 max-w-lg">
                 Passionate TypeScript Full-Stack Engineer with 12+ years of experience specializing in React & Node.
                 Currently transitioning into AI Engineering—learning to build coding tools & agents.{" "}
-                <a
+                <NextLink
                   href="https://instagram.com/sobrevivi.ia"
                   className="text-blue-500 hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   I share bite-sized AI lessons at @sobrevivi.ia
-                </a>
+                </NextLink>
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -276,7 +278,7 @@ export default function LandingPage() {
               </div>
 
               <div className="flex flex-col items-center gap-4 mt-8">
-                <a
+                <NextLink
                   href="https://cmgx.io/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -298,7 +300,7 @@ export default function LandingPage() {
                       </div>
                     </div>
                   </div>
-                </a>
+                </NextLink>
 
                 <div className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2">
                   <div className="flex items-center space-x-2">
@@ -416,7 +418,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="flex flex-col md:flex-row gap-4 mt-8">
-                  <a
+                  <NextLink
                     href="https://cmgx.io/"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -438,7 +440,7 @@ export default function LandingPage() {
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </NextLink>
 
                   <div className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2">
                     <div className="flex items-center space-x-2">
@@ -589,6 +591,7 @@ export default function LandingPage() {
                   ]}
                   skills={["React.js", "TypeScript", "GraphQL", "JavaScript", "HTML/CSS", "Git", "Jest"]}
                   isMobile={isMobile}
+                  links={[{ text: "CMG Website", url: "https://cmgx.io/", type: "website" }]}
                 />
 
                 <ExperienceCard
@@ -618,8 +621,8 @@ export default function LandingPage() {
                     "Storybook",
                   ]}
                   links={[
-                    { text: "Live Site", url: "#" },
-                    { text: "PR", url: "#" },
+                    { text: "WordPress.com", url: "https://wordpress.com/", type: "website" },
+                    { text: "Calypso Repository", url: "https://github.com/Automattic/wp-calypso", type: "github" },
                   ]}
                   isMobile={isMobile}
                 />
@@ -652,6 +655,7 @@ export default function LandingPage() {
                     "SVG",
                   ]}
                   isMobile={isMobile}
+                  links={[{ text: "Nimbus9 Website", url: "https://nimbus9.com/", type: "website" }]}
                 />
 
                 <ExperienceCard
@@ -668,6 +672,7 @@ export default function LandingPage() {
                   ]}
                   skills={["React.js", "React Native", "JavaScript", "Redux", "Node.js", "IoT", "WebSockets"]}
                   isMobile={isMobile}
+                  links={[{ text: "Nimbus9 Website", url: "https://nimbus9.com/", type: "website" }]}
                 />
 
                 <ExperienceCard
@@ -683,7 +688,7 @@ export default function LandingPage() {
                     "Developed server-side rendering for book social network using Node, Express, and Puppeteer",
                   ]}
                   skills={["React.js", "JavaScript", "Redux", "Node.js", "Express", "Firebase", "Webpack", "Puppeteer"]}
-                  links={[{ text: "Cuanto App", url: "https://web.cuanto.app/" }]}
+                  links={[{ text: "Cuanto App", url: "https://web.cuanto.app/", type: "website" }]}
                   isMobile={isMobile}
                 />
 
@@ -702,8 +707,13 @@ export default function LandingPage() {
                   ]}
                   skills={["Ruby on Rails", "React.js", "JavaScript", "Redux", "HTML/CSS", "SASS"]}
                   links={[
-                    { text: "Here Comes Fun", url: "https://herecomesfun.com/" },
-                    { text: "HP Mars Campaign", url: "https://www8.hp.com/us/en/campaigns/mars/index.html" },
+                    { text: "Revelry Labs", url: "https://revelry.co/", type: "website" },
+                    { text: "Here Comes Fun", url: "https://herecomesfun.com/", type: "website" },
+                    {
+                      text: "HP Mars Campaign",
+                      url: "https://www8.hp.com/us/en/campaigns/mars/index.html",
+                      type: "website",
+                    },
                   ]}
                   isMobile={isMobile}
                 />
@@ -729,12 +739,12 @@ export default function LandingPage() {
                 </p>
               </div>
               <div className={`flex ${isMobile ? "justify-center" : "flex-col sm:flex-row"} gap-4`}>
-                <Link href="/ai-music">
+                <NextLink href="/ai-music">
                   <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white">
                     <Music className="w-4 h-4 mr-2" />
                     Listen to My Music
                   </Button>
-                </Link>
+                </NextLink>
               </div>
             </div>
             <div className="relative">
@@ -972,7 +982,10 @@ function ExperienceCard({
 
             {links && links.length > 0 && (
               <div>
-                <h4 className="font-medium text-gray-900 mb-2">Links:</h4>
+                <h4 className="font-medium text-gray-900 mb-2 flex items-center">
+                  <Link className="w-4 h-4 text-blue-500 mr-2" />
+                  Links
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {links.map((link, index) => (
                     <a
@@ -982,7 +995,11 @@ function ExperienceCard({
                       rel="noopener noreferrer"
                       className="text-blue-500 hover:text-blue-600 text-sm flex items-center"
                     >
-                      <ExternalLink className="w-3 h-3 mr-1" />
+                      {link.type === "github" ? (
+                        <Github className="w-3 h-3 mr-1" />
+                      ) : (
+                        <Globe className="w-3 h-3 mr-1" />
+                      )}
                       {link.text}
                     </a>
                   ))}

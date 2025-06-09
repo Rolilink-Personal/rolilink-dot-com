@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Senior Frontend Engineer",
+    "company": "CMG (Capital Markets Gateway)",
+    "period": "Nov 2022 - Present",
+    "logo": "/images/cmg-logo-full.jpeg",
+    "color": "bg-blue-500"
+  },
+  {
+    "title": "Senior Frontend Engineer",
+    "company": "Automattic - WordPress.com",
+    "period": "Oct 2021 - Aug 2022",
+    "logo": "/images/automattic-logo.jpeg",
+    "color": "bg-green-500"
+  },
+  {
+    "title": "Manager of Software Development",
+    "company": "nimbus 9, Inc.",
+    "period": "Nov 2018 - Apr 2021",
+    "logo": "/images/nimbus9-logo.jpeg",
+    "color": "bg-purple-500"
+  },
+  {
+    "title": "Full Stack Engineer",
+    "company": "Revelry Labs",
+    "period": "Mar 2016 - Mar 2017",
+    "logo": "/images/revelry-logo.jpeg",
+    "color": "bg-orange-500"
+  }
+]

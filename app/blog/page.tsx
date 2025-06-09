@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer"
 import { Search, Calendar, Clock, ArrowRight, FileText, Star } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
+import { getAllPosts } from "@/lib/content"
 
 export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -26,137 +27,8 @@ export default function BlogPage() {
     "Others",
   ]
 
-  // Sample blog posts data - only articles
-  const allPosts = [
-    {
-      id: 1,
-      title: "Building AI-Powered Coding Tools: A Developer's Journey",
-      excerpt:
-        "Exploring the transition from traditional web development to AI engineering and the tools that are shaping the future of software development. In this comprehensive guide, I share my experience learning new technologies and building practical AI applications.",
-      content: "Full article content would go here...",
-      date: "2024-12-14",
-      readTime: "8 min read",
-      category: "AI Powered Coding",
-      featured: true,
-      slug: "building-ai-powered-coding-tools",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 2,
-      title: "The Evolution of Frontend Architecture: From jQuery to Modern React",
-      excerpt:
-        "A retrospective look at how frontend development has evolved over the past 12 years, from the jQuery era to modern React applications.",
-      content: "Full article content would go here...",
-      date: "2024-11-28",
-      readTime: "12 min read",
-      category: "Frontend Engineering",
-      featured: false,
-      slug: "evolution-of-frontend-architecture",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 3,
-      title: "Remote Work Best Practices: Lessons from 11 Years of Distributed Teams",
-      excerpt:
-        "Practical insights and strategies for thriving in remote work environments, based on over a decade of experience.",
-      content: "Full article content would go here...",
-      date: "2024-11-15",
-      readTime: "10 min read",
-      category: "Remote Work",
-      featured: false,
-      slug: "remote-work-best-practices",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 4,
-      title: "TypeScript Advanced Patterns for Enterprise Applications",
-      excerpt:
-        "Deep dive into advanced TypeScript patterns and techniques for maintaining type safety and code quality.",
-      content: "Full article content would go here...",
-      date: "2024-10-30",
-      readTime: "15 min read",
-      category: "Frontend Engineering",
-      featured: false,
-      slug: "typescript-advanced-patterns",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 5,
-      title: "Building Scalable React Applications: Architecture Decisions That Matter",
-      excerpt: "Key architectural decisions and patterns that make React applications maintainable and scalable.",
-      content: "Full article content would go here...",
-      date: "2024-10-12",
-      readTime: "11 min read",
-      category: "Frontend Engineering",
-      featured: false,
-      slug: "scalable-react-applications",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 6,
-      title: "The Future of Web Development: AI-Assisted Coding",
-      excerpt:
-        "How AI tools are transforming the way we write code and what this means for the future of web development careers.",
-      content: "Full article content would go here...",
-      date: "2024-09-25",
-      readTime: "9 min read",
-      category: "AI Engineering",
-      featured: false,
-      slug: "future-of-web-development-ai",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 7,
-      title: "Mastering GraphQL: From REST to Modern API Design",
-      excerpt: "A comprehensive guide to transitioning from REST APIs to GraphQL, including practical examples.",
-      content: "Full article content would go here...",
-      date: "2024-09-10",
-      readTime: "13 min read",
-      category: "Backend Engineering",
-      featured: false,
-      slug: "mastering-graphql",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 8,
-      title: "Component-Driven Development with Storybook",
-      excerpt:
-        "How to implement component-driven development workflows using Storybook to improve development velocity.",
-      content: "Full article content would go here...",
-      date: "2024-08-28",
-      readTime: "7 min read",
-      category: "Frontend Engineering",
-      featured: false,
-      slug: "component-driven-development-storybook",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 9,
-      title: "Building Intelligent Code Assistants with AI",
-      excerpt:
-        "A deep dive into creating AI-powered coding assistants that can understand context and provide meaningful suggestions.",
-      content: "Full article content would go here...",
-      date: "2024-08-15",
-      readTime: "14 min read",
-      category: "AI Powered Coding",
-      featured: false,
-      slug: "building-intelligent-code-assistants",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-    {
-      id: 10,
-      title: "Insights from 12 Years of Software Development",
-      excerpt:
-        "Key lessons learned, mistakes made, and wisdom gained from over a decade in the software development industry.",
-      content: "Full article content would go here...",
-      date: "2024-08-01",
-      readTime: "16 min read",
-      category: "Insights",
-      featured: false,
-      slug: "insights-from-12-years-development",
-      image: "/placeholder.svg?height=200&width=400",
-    },
-  ]
+  // Blog post metadata
+  const allPosts = getAllPosts()
 
   // Filter posts based on search query and category
   const filteredPosts = allPosts.filter((post) => {

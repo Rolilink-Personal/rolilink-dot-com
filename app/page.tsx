@@ -162,9 +162,11 @@ export default function LandingPage() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-blue-500 hover:bg-blue-600">
-                <Mail className="w-4 h-4 mr-2" />
-                Get In Touch
+              <Button size="lg" asChild className="bg-blue-500 hover:bg-blue-600">
+                <a href="mailto:me@rolilink.com">
+                  <Mail className="w-4 h-4 mr-2" />
+                  Get In Touch
+                </a>
               </Button>
               <Button variant="outline" size="lg">
                 <ExternalLink className="w-4 h-4 mr-2" />

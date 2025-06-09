@@ -21,6 +21,7 @@ import {
   Music,
   Globe,
   Link,
+  Wrench,
 } from "lucide-react"
 import { siGithub, siInstagram, siYoutube } from "simple-icons"
 import { jobExperience, skills as jobSkills, aiSkills } from "@/content/work-experience"
@@ -748,6 +749,7 @@ function ExperienceCard({
 }) {
   const cardRef = useRef(null)
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isClosing, setIsClosing] = useState(false)
 
   // Check if this is the current job (first job in the list)
   const isCurrentJob = jobIndex === 0
@@ -793,11 +795,26 @@ function ExperienceCard({
 
   const isActive = activeJobIndex === jobIndex
 
+  const toggleCard = () => {
+    if (!isMobile) return
+    if (isExpanded) {
+      setIsClosing(true)
+      setTimeout(() => {
+        setIsExpanded(false)
+        setIsClosing(false)
+      }, 300)
+    } else {
+      setIsExpanded(true)
+    }
+  }
+
+  const showDetails = !isMobile || isExpanded || isClosing
+
   return (
     <Card
       ref={cardRef}
       className={`hover:shadow-lg transition-shadow ${isMobile ? "cursor-pointer" : ""} ${isActive ? "ring-2 ring-blue-500" : ""}`}
-      onClick={() => isMobile && setIsExpanded(!isExpanded)}
+      onClick={toggleCard}
     >
       <CardContent className="p-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between mb-4">
@@ -846,9 +863,17 @@ function ExperienceCard({
         </div>
 
         {/* Show achievements on desktop or if mobile and expanded */}
-        {(!isMobile || (isMobile && isExpanded)) && (
+        {showDetails && (
           <div
-            className={`space-y-4 ${isMobile && isExpanded ? "animate-fadeIn mt-4 pt-4 border-t border-gray-100" : ""}`}
+            className={`space-y-4 ${
+              isMobile
+                ? isClosing
+                  ? "animate-fadeOut mt-4 pt-4 border-t border-gray-100"
+                  : isExpanded
+                  ? "animate-fadeIn mt-4 pt-4 border-t border-gray-100"
+                  : ""
+                : ""
+            }`}
           >
             <div>
               <h4 className="font-medium text-gray-900 mb-2 flex items-center">
@@ -880,13 +905,32 @@ function ExperienceCard({
                       rel="noopener noreferrer"
                       className="text-blue-500 hover:text-blue-600 text-sm flex items-center"
                     >
-                                              {link.type === "github" ? (
-                          <GitHubIcon className="w-3 h-3 mr-1" />
+                      {link.type === "github" ? (
+                        <GitHubIcon className="w-3 h-3 mr-1" />
                       ) : (
                         <Globe className="w-3 h-3 mr-1" />
                       )}
                       {link.text}
                     </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {isMobile && (isExpanded || isClosing) && (
+              <div>
+                <h4 className="font-medium text-gray-900 mb-2 flex items-center">
+                  <Wrench className="w-4 h-4 text-blue-500 mr-2" />
+                  Skills Applied
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {skills.map((skill, index) => (
+                    <span
+                      key={index}
+                      className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>

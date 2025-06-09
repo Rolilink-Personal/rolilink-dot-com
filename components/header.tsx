@@ -88,12 +88,12 @@ export function Header({ showLanguageToggle = false }: HeaderProps) {
 
           {/* Desktop: Contact Button / Mobile: Hamburger Menu */}
           {!isMobile ? (
-            <a href="mailto:me@rolilink.com?subject=Let's%20connect">
-              <Button size="sm" className="bg-white text-blue-600 hover:bg-gray-100">
+            <Button asChild size="sm" className="bg-white text-blue-600 hover:bg-gray-100">
+              <a href="mailto:me@rolilink.com?subject=Let's%20connect">
                 <Mail className="w-4 h-4 mr-2" />
                 Get in Touch
-              </Button>
-            </a>
+              </a>
+            </Button>
           ) : (
             <Sheet>
               <SheetTrigger asChild>
@@ -120,12 +120,12 @@ export function Header({ showLanguageToggle = false }: HeaderProps) {
                       </Link>
                     ))}
 
-                    <a href="mailto:me@rolilink.com?subject=Let's%20connect">
-                      <Button className="mt-8 bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-lg">
+                    <Button asChild className="mt-8 bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-lg">
+                      <a href="mailto:me@rolilink.com?subject=Let's%20connect">
                         <Mail className="w-5 h-5 mr-2" />
                         Get in Touch
-                      </Button>
-                    </a>
+                      </a>
+                    </Button>
                   </div>
 
                   {/* Social icons at the bottom */}

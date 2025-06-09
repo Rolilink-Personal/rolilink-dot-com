@@ -1,3 +1,4 @@
+
 import type { MDXComponents } from "mdx/types"
 import { useImageModal } from "@/components/image-modal-context"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"

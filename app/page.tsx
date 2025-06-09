@@ -196,12 +196,12 @@ export default function LandingPage() {
       <section id="blog" className="px-6 py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">
+            <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">
               LATEST THOUGHTS
-            </p>
-            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-              Sharing insights through articles, talks, and presentations
             </h2>
+            <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+              Sharing insights through articles, talks, and presentations
+            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
             {latestContent.map((content, index) => {
@@ -220,10 +220,10 @@ export default function LandingPage() {
           {isMobile ? (
             <div className="text-center">
               <div className="mb-8">
-                <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</p>
-                <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</h2>
+                <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                   More Than 12+ Years Full Stack Development Experience
-                </h2>
+                </p>
                 <div className="mb-4 relative w-64 mx-auto">
                   <img
                     src="/images/rolando-portrait.png"
@@ -369,10 +369,10 @@ export default function LandingPage() {
 
               <div className="md:col-span-6 space-y-4">
                 <div>
-                  <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</p>
-                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                  <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</h2>
+                  <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                     More Than 12+ Years Full Stack Development Experience
-                  </h2>
+                  </p>
                   <p className="text-gray-600 leading-relaxed text-sm mb-6">
                     I am a Frontend Engineer with over ten years of experience working on Software Development for
                     companies ranging from small startup MVPs to big companies with thousands of users as part of agile
@@ -474,10 +474,10 @@ export default function LandingPage() {
             <div className="md:col-span-5 col-span-12 relative">
               <div className={isMobile ? "" : "sticky top-24"}>
                 <div className={`mb-8 ${isMobile ? "text-center" : ""}`}>
-                  <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">WORK EXPERIENCE</p>
-                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                  <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">WORK EXPERIENCE</h2>
+                  <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                     A short timeline of my last roles
-                  </h2>
+                  </p>
                 </div>
 
                 {/* Development Skills - Only show on desktop */}
@@ -539,10 +539,10 @@ export default function LandingPage() {
           <div className={`${isMobile ? "text-center" : "grid lg:grid-cols-2 gap-12 items-center"}`}>
             <div className={`space-y-6 ${isMobile ? "mb-8" : ""}`}>
               <div className="space-y-4">
-                <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">AI MUSIC</p>
-                <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">AI MUSIC</h2>
+                <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
                   Hey, in my free time, I also create AI music
-                </h2>
+                </p>
                 <p className="text-lg text-gray-600 max-w-lg">
                   I like to explore creating music with Suno, sometimes creating the lyrics myself, sometimes ChatGPT.
                   Check out my latest tracks!

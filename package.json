@@ -52,6 +52,8 @@
     "react-dom": "^19",
     "react-hook-form": "^7.54.1",
     "react-markdown": "latest",
+    "@next/mdx": "^2.0.1",
+    "gray-matter": "^4.0.3",
     "react-resizable-panels": "^2.1.7",
     "react-syntax-highlighter": "latest",
     "recharts": "2.15.0",

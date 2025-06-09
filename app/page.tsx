@@ -196,8 +196,12 @@ export default function LandingPage() {
       <section id="blog" className="px-6 py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Latest Thoughts</h2>
-            <p className="text-gray-600">Sharing insights through articles, talks, and presentations</p>
+            <p className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">
+              LATEST THOUGHTS
+            </p>
+            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+              Sharing insights through articles, talks, and presentations
+            </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
             {latestContent.map((content, index) => {

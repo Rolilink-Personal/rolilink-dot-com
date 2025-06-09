@@ -9,8 +9,6 @@ import {
   Calendar,
   ExternalLink,
   Linkedin,
-  FileText,
-  Presentation,
   BriefcaseBusiness,
   Languages,
   GraduationCap,
@@ -22,9 +20,11 @@ import {
   Globe,
   Link,
 } from "lucide-react"
-import { siGithub, siInstagram, siYoutube } from "simple-icons"
+import { siGithub, siInstagram } from "simple-icons"
 import { jobExperience, skills as jobSkills, aiSkills } from "@/content/work-experience"
 import { useState, useRef, useEffect } from "react"
+import { useLatestThoughts } from "@/hooks/use-latest-thoughts"
+import { ArticleCard, VideoCard, SlidesCard } from "@/components/latest-thought-cards"
 import NextLink from "next/link"
 
 // Simple Icons Components
@@ -58,51 +58,9 @@ function InstagramIcon({ className }: { className?: string }) {
   )
 }
 
-function YouTubeIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      role="img"
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      fill="currentColor"
-    >
-      <path d={siYoutube.path} />
-    </svg>
-  )
-}
-
 export default function LandingPage() {
 
-  const latestContent = [
-    {
-      title: "Building AI-Powered Coding Tools: A Developer's Journey",
-      excerpt:
-        "Exploring the transition from traditional web development to AI engineering and the tools that are shaping the future.",
-      date: "Dec 2024",
-      type: "post",
-    },
-    {
-      title: "Remote Work Best Practices for Distributed Teams",
-      excerpt:
-        "A presentation on lessons learned from over a decade of remote work across different time zones and cultures.",
-      date: "Nov 2024",
-      type: "deck",
-    },
-    {
-      title: "TypeScript Advanced Patterns Workshop",
-      excerpt:
-        "Live coding session demonstrating advanced patterns and techniques for maintaining type safety in enterprise applications.",
-      date: "Oct 2024",
-      type: "video",
-    },
-    {
-      title: "The Evolution of Frontend Architecture",
-      excerpt: "A retrospective look at how frontend development has evolved over the past 12 years.",
-      date: "Sep 2024",
-      type: "post",
-    },
-  ]
+  const latestContent = useLatestThoughts()
 
   const [isMobile, setIsMobile] = useState(false)
   const [activeJobIndex, setActiveJobIndex] = useState(0)
@@ -233,47 +191,12 @@ export default function LandingPage() {
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Latest Thoughts</h2>
             <p className="text-gray-600">Sharing insights through articles, talks, and presentations</p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {latestContent.map((content, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow cursor-pointer">
-                <CardContent className="p-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between text-sm text-gray-500">
-                      <span>{content.date}</span>
-                      <div className="flex items-center">
-                        {content.type === "post" && (
-                          <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center">
-                            <FileText className="w-3 h-3 mr-1" />
-                            Article
-                          </span>
-                        )}
-                        {content.type === "video" && (
-                          <span className="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full flex items-center">
-                            <YouTubeIcon className="w-3 h-3 mr-1" />
-                            Talk
-                          </span>
-                        )}
-                        {content.type === "deck" && (
-                          <span className="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full flex items-center">
-                            <Presentation className="w-3 h-3 mr-1" />
-                            Deck
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <h3 className="font-semibold text-gray-900 line-clamp-2">{content.title}</h3>
-                    <p className="text-sm text-gray-600 line-clamp-3">{content.excerpt}</p>
-                    <div className="pt-2">
-                      <span className="text-blue-500 text-sm font-medium hover:underline">
-                        {content.type === "post" && "Read article →"}
-                        {content.type === "video" && "Watch talk →"}
-                        {content.type === "deck" && "View slides →"}
-                      </span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+            {latestContent.map((content, index) => {
+              if (content.type === "post") return <ArticleCard key={index} {...content} />
+              if (content.type === "video") return <VideoCard key={index} {...content} />
+              return <SlidesCard key={index} {...content} />
+            })}
           </div>
         </div>
       </section>

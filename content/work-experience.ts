@@ -1,0 +1,189 @@
+export interface Skill {
+  name: string
+  jobs: number[]
+  count: number
+  importance: "high" | "medium" | "small"
+}
+
+export interface AISkill {
+  name: string
+  importance: "high" | "medium" | "small"
+}
+
+export const aiSkills: AISkill[] = [
+  { name: "MCP", importance: "high" },
+  { name: "Langgraph", importance: "high" },
+  { name: "Agents", importance: "medium" },
+  { name: "Langchain", importance: "medium" },
+  { name: "OpenAI Models", importance: "high" },
+  { name: "Claude Models", importance: "high" },
+  { name: "Prompt Engineering", importance: "medium" },
+  { name: "RAG", importance: "small" },
+  { name: "Coding Agents", importance: "small" },
+  { name: "Local Models", importance: "small" },
+  { name: "Vector Databases", importance: "small" },
+]
+
+export interface JobExperience {
+  title: string
+  company: string
+  period: string
+  type: string
+  logo: string
+  color: string
+  achievements: string[]
+  skills: string[]
+  links: { text: string; url: string; type: string }[]
+}
+
+export const jobExperience: JobExperience[] = [
+  {
+    title: "Senior Frontend Software Engineer",
+    company: "Capital Markets Gateway",
+    period: "November 2022 - Present",
+    type: "Full-Time, Remote",
+    logo: "/images/cmg-logo-full.jpeg",
+    color: "bg-blue-500",
+    achievements: [
+      "Developed multiple features and bug fixes for heavily regulated investment banking platforms handling trillions in assets",
+      "Refactored deal calendar to use GraphQL with pagination, improving loading times by 90%",
+      "Led critical legal compliance project across multiple products, finishing 1 week ahead of schedule",
+      "Implemented multiple reusable components including critical action dialogs used company-wide",
+    ],
+    skills: ["React.js", "TypeScript", "GraphQL", "JavaScript", "HTML/CSS", "Git", "Jest"],
+    links: [{ text: "CMG Website", url: "https://cmgx.io/", type: "website" }],
+  },
+  {
+    title: "Senior Frontend Software Engineer",
+    company: "WordPress.com - Automattic",
+    period: "October 2021 - August 2022",
+    type: "Full-Time, Remote",
+    logo: "/images/automattic-logo.jpeg",
+    color: "bg-green-500",
+    achievements: [
+      "Collaborated with 5 developers across time zones on WordPress.com's React-based dashboard wp-calypso",
+      "Developed responsive category selector inspired by AirBnB, deployed to 10,000+ users",
+      "Spearheaded progressive refactor reducing central component from 700 to 160 lines of code",
+      "Created SQL queries and JavaScript scripts to analyze search data and improve marketplace conversions",
+    ],
+    skills: [
+      "React.js",
+      "TypeScript",
+      "JavaScript",
+      "Redux",
+      "HTML/CSS",
+      "Git",
+      "Jest",
+      "SQL",
+      "Webpack",
+      "Storybook",
+    ],
+    links: [
+      { text: "WordPress.com", url: "https://wordpress.com/", type: "website" },
+      { text: "Calypso Repository", url: "https://github.com/Automattic/wp-calypso", type: "github" },
+    ],
+  },
+  {
+    title: "Manager of Software Development",
+    company: "Nimbus9, Inc. - Cloud Team",
+    period: "November 2018 - April 2021",
+    type: "Full-Time, Remote",
+    logo: "/images/nimbus9-logo.jpeg",
+    color: "bg-purple-500",
+    achievements: [
+      "Led and mentored fully remote development team across multiple countries",
+      "Directed implementation of complete web application with CRUD, authentication, and real-time SVG maps",
+      "Created internal npm package centralizing business logic through Redux modules",
+      "Developed UI component library with Storybook, increasing development velocity by 70%",
+      "Managed 20+ Node.js microservices with Docker Compose",
+    ],
+    skills: [
+      "React.js",
+      "JavaScript",
+      "Redux",
+      "Node.js",
+      "Docker",
+      "HTML/CSS",
+      "Git",
+      "Storybook",
+      "Microservices",
+      "SVG",
+    ],
+    links: [{ text: "Nimbus9 Website", url: "https://nimbus9.com/", type: "website" }],
+  },
+  {
+    title: "Senior Full-Stack Software Engineer",
+    company: "Nimbus9, Inc.",
+    period: "May 2018 - November 2018",
+    type: "Full-Time, Remote",
+    logo: "/images/nimbus9-logo.jpeg",
+    color: "bg-orange-500",
+    achievements: [
+      "Collaborated with hardware/software engineers on IoT microservices using Zigbee gateway",
+      "Built iOS app with React Native + Redux reducing smart lighting commissioning time by 75%",
+    ],
+    skills: ["React.js", "React Native", "JavaScript", "Redux", "Node.js", "IoT", "WebSockets"],
+    links: [{ text: "Nimbus9 Website", url: "https://nimbus9.com/", type: "website" }],
+  },
+  {
+    title: "Full Stack Engineer - Consultant",
+    company: "Various Clients",
+    period: "May 2017 - May 2018",
+    type: "Full-Time, Remote",
+    logo: "💻",
+    color: "bg-indigo-500",
+    achievements: [
+      "Architected admin dashboard for Panamanian YC-backed fintech startup Cuanto",
+      "Developed server-side rendering for book social network using Node, Express, and Puppeteer",
+    ],
+    skills: ["React.js", "JavaScript", "Redux", "Node.js", "Express", "Firebase", "Webpack", "Puppeteer"],
+    links: [{ text: "Cuanto App", url: "https://web.cuanto.app/", type: "website" }],
+  },
+  {
+    title: "Full Stack Engineer",
+    company: "Revelry Labs",
+    period: "March 2016 - March 2017",
+    type: "Full-Time, Remote",
+    logo: "/images/revelry-logo.jpeg",
+    color: "bg-red-500",
+    achievements: [
+      "Developed franchise management platform/eCommerce for Spacewalks Inflatable",
+      "Created custom marketing section for HPZ Laptop with scroll parallax and mobile optimization",
+      "Built internal booking platform using loyalty points for Hyatt with mock APIs",
+    ],
+    skills: ["Ruby on Rails", "React.js", "JavaScript", "Redux", "HTML/CSS", "SASS"],
+    links: [
+      { text: "Revelry Labs", url: "https://revelry.co/", type: "website" },
+      { text: "Here Comes Fun", url: "https://herecomesfun.com/", type: "website" },
+      {
+        text: "HP Mars Campaign",
+        url: "https://www8.hp.com/us/en/campaigns/mars/index.html",
+        type: "website",
+      },
+    ],
+  },
+]
+
+// Generate skills dynamically from the job experience entries
+const skillMap: Record<string, { count: number; jobs: number[] }> = {}
+
+jobExperience.forEach((job, index) => {
+  job.skills.forEach((skill) => {
+    if (!skillMap[skill]) {
+      skillMap[skill] = { count: 0, jobs: [] }
+    }
+    skillMap[skill].count++
+    skillMap[skill].jobs.push(index)
+  })
+})
+
+export const skills: Skill[] = Object.entries(skillMap)
+  .map(([name, info]) => {
+    let importance: Skill["importance"]
+    if (info.count >= 4) importance = "high"
+    else if (info.count >= 2) importance = "medium"
+    else importance = "small"
+
+    return { name, jobs: info.jobs, count: info.count, importance }
+  })
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))

@@ -23,6 +23,7 @@ import {
   Link,
 } from "lucide-react"
 import { siGithub, siInstagram, siYoutube } from "simple-icons"
+import { jobExperience, skills as jobSkills, aiSkills } from "@/content/work-experience"
 import { useState, useRef, useEffect } from "react"
 import NextLink from "next/link"
 
@@ -72,36 +73,6 @@ function YouTubeIcon({ className }: { className?: string }) {
 }
 
 export default function LandingPage() {
-  const experiences = [
-    {
-      title: "Senior Frontend Engineer",
-      company: "CMG (Capital Markets Gateway)",
-      period: "Nov 2022 - Present",
-      logo: "/images/cmg-logo-full.jpeg",
-      color: "bg-blue-500",
-    },
-    {
-      title: "Senior Frontend Engineer",
-      company: "Automattic - WordPress.com",
-      period: "Oct 2021 - Aug 2022",
-      logo: "/images/automattic-logo.jpeg",
-      color: "bg-green-500",
-    },
-    {
-      title: "Manager of Software Development",
-      company: "nimbus 9, Inc.",
-      period: "Nov 2018 - Apr 2021",
-      logo: "/images/nimbus9-logo.jpeg",
-      color: "bg-purple-500",
-    },
-    {
-      title: "Full Stack Engineer",
-      company: "Revelry Labs",
-      period: "Mar 2016 - Mar 2017",
-      logo: "/images/revelry-logo.jpeg",
-      color: "bg-orange-500",
-    },
-  ]
 
   const latestContent = [
     {
@@ -574,33 +545,14 @@ export default function LandingPage() {
                 {!isMobile && (
                   <>
                     <div className="flex flex-wrap gap-3 mb-10">
-                      <SkillTag skill="React.js" jobs={[0, 1, 2, 3, 4, 5]} importance="high" />
-                      <SkillTag skill="JavaScript" jobs={[0, 1, 2, 3, 4, 5]} importance="high" />
-                      <SkillTag skill="TypeScript" jobs={[0, 1, 2, 3]} importance="high" />
-                      <SkillTag skill="Leadership/Management" jobs={[2, 3]} importance="high" />
-                      <SkillTag skill="Node.js" jobs={[2, 3, 4]} importance="medium" />
-                      <SkillTag skill="Redux" jobs={[1, 2, 3, 4, 5]} importance="medium" />
-                      <SkillTag skill="HTML/CSS" jobs={[0, 1, 2, 3, 4, 5]} importance="medium" />
-                      <SkillTag skill="GraphQL" jobs={[0]} importance="small" />
-                      <SkillTag skill="Jest" jobs={[0, 1, 2, 3]} importance="small" />
-                      <SkillTag skill="@testing-library/react" jobs={[0]} importance="small" />
-                      <SkillTag skill="Playwright" jobs={[0]} importance="small" />
-                      <SkillTag skill="Webpack" jobs={[1, 4]} importance="small" />
-                      <SkillTag skill="Vite" jobs={[]} importance="small" />
-                      <SkillTag skill="Tailwind" jobs={[]} importance="small" />
-                      <SkillTag skill="Docker" jobs={[0, 2]} importance="small" />
-                      <SkillTag skill="Ruby on Rails" jobs={[4, 5]} importance="medium" />
-                      <SkillTag skill=".NET" jobs={[0]} importance="medium" />
-                      <SkillTag skill="React Native" jobs={[3]} importance="small" />
-                      <SkillTag skill="Storybook" jobs={[1, 2]} importance="small" />
-                      <SkillTag skill="SASS" jobs={[4, 5]} importance="small" />
-                      <SkillTag skill="Express" jobs={[4]} importance="small" />
-                      <SkillTag skill="Firebase" jobs={[4]} importance="small" />
-                      <SkillTag skill="Shopify" jobs={[5]} importance="small" />
-                      <SkillTag skill="WebSockets" jobs={[3]} importance="small" />
-                      <SkillTag skill="Microservices" jobs={[2]} importance="small" />
-                      <SkillTag skill="SQL" jobs={[0, 1]} importance="small" />
-                      <SkillTag skill="MongoDB" jobs={[1]} importance="small" />
+                      {jobSkills.map((skill) => (
+                        <SkillTag
+                          key={skill.name}
+                          skill={skill.name}
+                          jobs={skill.jobs}
+                          importance={skill.importance}
+                        />
+                      ))}
                     </div>
 
                     {/* AI Skills */}
@@ -610,17 +562,13 @@ export default function LandingPage() {
                         <h3 className="text-lg font-semibold text-gray-900">Some AI skills I am currently learning</h3>
                       </div>
                       <div className="flex flex-wrap gap-3">
-                        <AISkillTag skill="MCP" importance="high" />
-                        <AISkillTag skill="Langgraph" importance="high" />
-                        <AISkillTag skill="Agents" importance="medium" />
-                        <AISkillTag skill="Langchain" importance="medium" />
-                        <AISkillTag skill="OpenAI Models" importance="high" />
-                        <AISkillTag skill="Claude Models" importance="high" />
-                        <AISkillTag skill="Prompt Engineering" importance="medium" />
-                        <AISkillTag skill="RAG" importance="small" />
-                        <AISkillTag skill="Coding Agents" importance="small" />
-                        <AISkillTag skill="Local Models" importance="small" />
-                        <AISkillTag skill="Vector Databases" importance="small" />
+                        {aiSkills.map((skill) => (
+                          <AISkillTag
+                            key={skill.name}
+                            skill={skill.name}
+                            importance={skill.importance}
+                          />
+                        ))}
                       </div>
                     </div>
                   </>
@@ -631,154 +579,15 @@ export default function LandingPage() {
             {/* Right side - Timeline */}
             <div className={isMobile ? "col-span-12" : "md:col-span-7"}>
               <div className="space-y-8">
-                <ExperienceCard
-                  jobIndex={0}
-                  activeJobIndex={activeJobIndex}
-                  title="Senior Frontend Software Engineer"
-                  company="Capital Markets Gateway"
-                  period="November 2022 - Present"
-                  type="Full-Time, Remote"
-                  logo="/images/cmg-logo-full.jpeg"
-                  color="bg-blue-500"
-                  achievements={[
-                    "Developed multiple features and bug fixes for heavily regulated investment banking platforms handling trillions in assets",
-                    "Refactored deal calendar to use GraphQL with pagination, improving loading times by 90%",
-                    "Led critical legal compliance project across multiple products, finishing 1 week ahead of schedule",
-                    "Implemented multiple reusable components including critical action dialogs used company-wide",
-                  ]}
-                  skills={["React.js", "TypeScript", "GraphQL", "JavaScript", "HTML/CSS", "Git", "Jest"]}
-                  isMobile={isMobile}
-                  links={[{ text: "CMG Website", url: "https://cmgx.io/", type: "website" }]}
-                />
-
-                <ExperienceCard
-                  jobIndex={1}
-                  activeJobIndex={activeJobIndex}
-                  title="Senior Frontend Software Engineer"
-                  company="WordPress.com - Automattic"
-                  period="October 2021 - August 2022"
-                  type="Full-Time, Remote"
-                  logo="/images/automattic-logo.jpeg"
-                  color="bg-green-500"
-                  achievements={[
-                    "Collaborated with 5 developers across time zones on WordPress.com's React-based dashboard wp-calypso",
-                    "Developed responsive category selector inspired by AirBnB, deployed to 10,000+ users",
-                    "Spearheaded progressive refactor reducing central component from 700 to 160 lines of code",
-                    "Created SQL queries and JavaScript scripts to analyze search data and improve marketplace conversions",
-                  ]}
-                  skills={[
-                    "React.js",
-                    "TypeScript",
-                    "JavaScript",
-                    "Redux",
-                    "HTML/CSS",
-                    "Git",
-                    "Jest",
-                    "SQL",
-                    "Webpack",
-                    "Storybook",
-                  ]}
-                  links={[
-                    { text: "WordPress.com", url: "https://wordpress.com/", type: "website" },
-                    { text: "Calypso Repository", url: "https://github.com/Automattic/wp-calypso", type: "github" },
-                  ]}
-                  isMobile={isMobile}
-                />
-
-                <ExperienceCard
-                  jobIndex={2}
-                  activeJobIndex={activeJobIndex}
-                  title="Manager of Software Development"
-                  company="Nimbus9, Inc. - Cloud Team"
-                  period="November 2018 - April 2021"
-                  type="Full-Time, Remote"
-                  logo="/images/nimbus9-logo.jpeg"
-                  color="bg-purple-500"
-                  achievements={[
-                    "Led and mentored fully remote development team across multiple countries",
-                    "Directed implementation of complete web application with CRUD, authentication, and real-time SVG maps",
-                    "Created internal npm package centralizing business logic through Redux modules",
-                    "Developed UI component library with Storybook, increasing development velocity by 70%",
-                    "Managed 20+ Node.js microservices with Docker Compose",
-                  ]}
-                  skills={[
-                    "React.js",
-                    "JavaScript",
-                    "Redux",
-                    "Node.js",
-                    "Docker",
-                    "HTML/CSS",
-                    "Git",
-                    "Storybook",
-                    "Microservices",
-                    "SVG",
-                  ]}
-                  isMobile={isMobile}
-                  links={[{ text: "Nimbus9 Website", url: "https://nimbus9.com/", type: "website" }]}
-                />
-
-                <ExperienceCard
-                  jobIndex={3}
-                  activeJobIndex={activeJobIndex}
-                  title="Senior Full-Stack Software Engineer"
-                  company="Nimbus9, Inc."
-                  period="May 2018 - November 2018"
-                  type="Full-Time, Remote"
-                  logo="/images/nimbus9-logo.jpeg"
-                  color="bg-orange-500"
-                  achievements={[
-                    "Collaborated with hardware/software engineers on IoT microservices using Zigbee gateway",
-                    "Built iOS app with React Native + Redux reducing smart lighting commissioning time by 75%",
-                  ]}
-                  skills={["React.js", "React Native", "JavaScript", "Redux", "Node.js", "IoT", "WebSockets"]}
-                  isMobile={isMobile}
-                  links={[{ text: "Nimbus9 Website", url: "https://nimbus9.com/", type: "website" }]}
-                />
-
-                <ExperienceCard
-                  jobIndex={4}
-                  activeJobIndex={activeJobIndex}
-                  title="Full Stack Engineer - Consultant"
-                  company="Various Clients"
-                  period="May 2017 - May 2018"
-                  type="Full-Time, Remote"
-                  logo="💻"
-                  color="bg-indigo-500"
-                  achievements={[
-                    "Architected admin dashboard for Panamanian YC-backed fintech startup Cuanto",
-                    "Developed server-side rendering for book social network using Node, Express, and Puppeteer",
-                  ]}
-                  skills={["React.js", "JavaScript", "Redux", "Node.js", "Express", "Firebase", "Webpack", "Puppeteer"]}
-                  links={[{ text: "Cuanto App", url: "https://web.cuanto.app/", type: "website" }]}
-                  isMobile={isMobile}
-                />
-
-                <ExperienceCard
-                  jobIndex={5}
-                  activeJobIndex={activeJobIndex}
-                  title="Full Stack Engineer"
-                  company="Revelry Labs"
-                  period="March 2016 - March 2017"
-                  type="Full-Time, Remote"
-                  logo="/images/revelry-logo.jpeg"
-                  color="bg-red-500"
-                  achievements={[
-                    "Developed franchise management platform/eCommerce for Spacewalks Inflatable",
-                    "Created custom marketing section for HPZ Laptop with scroll parallax and mobile optimization",
-                    "Built internal booking platform using loyalty points for Hyatt with mock APIs",
-                  ]}
-                  skills={["Ruby on Rails", "React.js", "JavaScript", "Redux", "HTML/CSS", "SASS"]}
-                  links={[
-                    { text: "Revelry Labs", url: "https://revelry.co/", type: "website" },
-                    { text: "Here Comes Fun", url: "https://herecomesfun.com/", type: "website" },
-                    {
-                      text: "HP Mars Campaign",
-                      url: "https://www8.hp.com/us/en/campaigns/mars/index.html",
-                      type: "website",
-                    },
-                  ]}
-                  isMobile={isMobile}
-                />
+                {jobExperience.map((job, index) => (
+                  <ExperienceCard
+                    key={index}
+                    jobIndex={index}
+                    activeJobIndex={activeJobIndex}
+                    isMobile={isMobile}
+                    {...job}
+                  />
+                ))}
               </div>
             </div>
           </div>

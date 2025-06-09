@@ -137,7 +137,7 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
       <Header />
 
       {/* Article Header */}
-      <section className="px-6 py-12 bg-gray-50">
+      <section className="px-6 py-12 ">
         <div className="max-w-4xl mx-auto">
           {/* Back to Blog */}
           <Link href="/blog" className="inline-flex items-center text-blue-500 hover:text-blue-600 mb-8">

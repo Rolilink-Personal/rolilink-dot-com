@@ -166,9 +166,14 @@ export default function LandingPage() {
                 <Mail className="w-4 h-4 mr-2" />
                 Get In Touch
               </Button>
-              <Button variant="outline" size="lg">
-                <ExternalLink className="w-4 h-4 mr-2" />
-                View Resume
+              <Button asChild variant="outline" size="lg">
+                <a
+                  href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
+                  download
+                >
+                  <ExternalLink className="w-4 h-4 mr-2" />
+                  Get Resume
+                </a>
               </Button>
             </div>
           </div>

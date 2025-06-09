@@ -890,6 +890,25 @@ function ExperienceCard({
               </ul>
             </div>
 
+            {isMobile && (isExpanded || isClosing) && (
+              <div>
+                <h4 className="font-medium text-gray-900 mb-2 flex items-center">
+                  <Wrench className="w-4 h-4 text-blue-500 mr-2" />
+                  Skills Applied
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {skills.map((skill, index) => (
+                    <span
+                      key={index}
+                      className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {links && links.length > 0 && (
               <div>
                 <h4 className="font-medium text-gray-900 mb-2 flex items-center">
@@ -912,25 +931,6 @@ function ExperienceCard({
                       )}
                       {link.text}
                     </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {isMobile && (isExpanded || isClosing) && (
-              <div>
-                <h4 className="font-medium text-gray-900 mb-2 flex items-center">
-                  <Wrench className="w-4 h-4 text-blue-500 mr-2" />
-                  Skills Applied
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill, index) => (
-                    <span
-                      key={index}
-                      className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full"
-                    >
-                      {skill}
-                    </span>
                   ))}
                 </div>
               </div>

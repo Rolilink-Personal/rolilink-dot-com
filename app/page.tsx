@@ -162,10 +162,12 @@ export default function LandingPage() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-blue-500 hover:bg-blue-600">
-                <Mail className="w-4 h-4 mr-2" />
-                Get In Touch
-              </Button>
+              <a href="mailto:me@rolilink.com?subject=Let's%20connect">
+                <Button size="lg" className="bg-blue-500 hover:bg-blue-600">
+                  <Mail className="w-4 h-4 mr-2" />
+                  Get In Touch
+                </Button>
+              </a>
               <Button asChild variant="outline" size="lg">
                 <a
                   href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
@@ -381,10 +383,12 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3">
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Send me an Email
-                </Button>
+                <a href="mailto:me@rolilink.com?subject=Let's%20connect">
+                  <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Send me an Email
+                  </Button>
+                </a>
               </div>
             </div>
           ) : (
@@ -521,10 +525,12 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    Send me an Email
-                  </Button>
+                  <a href="mailto:me@rolilink.com?subject=Let's%20connect">
+                    <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      Send me an Email
+                    </Button>
+                  </a>
                 </div>
               </div>
             </div>

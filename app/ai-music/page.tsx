@@ -205,7 +205,7 @@ export default function AIMusicPage() {
                         <img
                           src={song.image || "/placeholder.svg"}
                           alt={song.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover rounded-lg"
                         />
                         <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
                           <Play className="w-8 h-8 text-white" />

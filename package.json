@@ -62,6 +62,7 @@
     "recharts": "2.15.0",
     "simple-icons": "^15.1.0",
     "sonner": "^1.7.1",
+    "@tailwindcss/typography": "^0.5.10",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.6",

@@ -2,8 +2,8 @@ import experiences from '@/content/experiences.json'
 import songs from '@/content/songs.json'
 import talks from '@/content/talks.json'
 import posts from '@/content/posts.json'
-import fs from 'fs'
-import path from 'path'
+// Import MDX files as raw strings so the helpers work in the browser
+import buildingAiPoweredCodingTools from '@/content/posts/building-ai-powered-coding-tools.mdx?raw'
 
 export type Experience = (typeof experiences)[number]
 export type Song = (typeof songs)[number]
@@ -30,11 +30,10 @@ export function getAllPosts(): Post[] {
 export function getPostBySlug(slug: string): PostWithContent | undefined {
   const post = posts.find((p) => p.slug === slug)
   if (!post) return undefined
-  const filePath = path.join(process.cwd(), 'content', 'posts', `${slug}.mdx`)
-  let content = ''
-  if (fs.existsSync(filePath)) {
-    content = fs.readFileSync(filePath, 'utf8')
+  const contents: Record<string, string> = {
+    'building-ai-powered-coding-tools': buildingAiPoweredCodingTools,
   }
+  const content = contents[slug] || ''
   return { ...post, content }
 }
 

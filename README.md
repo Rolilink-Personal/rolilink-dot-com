@@ -22,6 +22,16 @@ Continue building your app on:
 
 **[https://v0.dev/chat/projects/Z31YmFyxvRb](https://v0.dev/chat/projects/Z31YmFyxvRb)**
 
+## Setup
+
+Install dependencies using **pnpm**:
+
+```bash
+pnpm install
+```
+
+This project uses MDX for articles located under `content/articles`. Ensure `@next/mdx` and `gray-matter` are installed.
+
 ## How It Works
 
 1. Create and modify your project using [v0.dev](https://v0.dev)

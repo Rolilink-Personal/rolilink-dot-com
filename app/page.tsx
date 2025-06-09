@@ -378,9 +378,14 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3">
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Send me an Email
+                <Button
+                  asChild
+                  className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3"
+                >
+                  <a href="mailto:me@rolilink.com?subject=Let's%20connect">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Send me an Email
+                  </a>
                 </Button>
               </div>
             </div>
@@ -518,9 +523,14 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <Button className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    Send me an Email
+                  <Button
+                    asChild
+                    className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0"
+                  >
+                    <a href="mailto:me@rolilink.com?subject=Let's%20connect">
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      Send me an Email
+                    </a>
                   </Button>
                 </div>
               </div>

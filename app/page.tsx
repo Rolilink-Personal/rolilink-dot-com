@@ -200,7 +200,7 @@ export default function LandingPage() {
               LATEST THOUGHTS
             </h2>
             <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-              Sharing insights through articles, talks, and presentations
+              What I've been sharing lately
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">

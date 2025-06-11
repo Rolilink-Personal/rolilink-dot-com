@@ -116,9 +116,9 @@ export default function LandingPage() {
                   href="https://instagram.com/sobrevivi.ia"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm px-2 py-1 bg-gray-100 text-gray-700 rounded-md"
+                  className="inline-flex items-center gap-1 text-sm px-2 py-1 bg-white text-gray-700 rounded-md shadow-sm align-middle transition hover:shadow-md hover:-translate-y-px"
                 >
-                  <InstagramIcon className="w-4 h-4 text-pink-500" />
+                  <InstagramIcon className="w-4 h-4 text-pink-500 align-middle" />
                   sobrevivi.ia
                 </NextLink>
               </p>
@@ -127,7 +127,7 @@ export default function LandingPage() {
               <Button asChild size="lg" className="bg-blue-500 hover:bg-blue-600">
                 <a href="mailto:me@rolilink.com?subject=Let's%20connect">
                   <Mail className="w-4 h-4 mr-2" />
-                  Say Hello
+                  Say Hello 👋
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg">

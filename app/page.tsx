@@ -543,20 +543,19 @@ export default function LandingPage() {
           <div className={`${isMobile ? "text-center" : "grid lg:grid-cols-2 gap-12 items-center"}`}>
             <div className={`space-y-6 ${isMobile ? "mb-8" : ""}`}>
               <div className="space-y-4">
-                <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">AI MUSIC</h2>
+                <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">AI GENERATED MUSIC</h2>
                 <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                  Hey, in my free time, I also create AI music
+                  Outside of work, I make the AI compose music
                 </p>
                 <p className="text-lg text-gray-600 max-w-lg">
-                  I like to explore creating music with Suno, sometimes creating the lyrics myself, sometimes ChatGPT.
-                  Check out my latest tracks!
+                  I enjoy experimenting with AI music using Suno. Sometimes I write the lyrics myself, sometimes I get help from LLMs. I give it direction, then let it do its thing. Here's what we've made together!
                 </p>
               </div>
               <div className={`flex ${isMobile ? "justify-center" : "flex-col sm:flex-row"} gap-4`}>
                 <NextLink href="/ai-music">
                   <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white">
                     <Music className="w-4 h-4 mr-2" />
-                    Listen to My Music
+                    Listen to our latest jams
                   </Button>
                 </NextLink>
               </div>

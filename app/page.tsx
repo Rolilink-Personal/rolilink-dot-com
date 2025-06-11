@@ -8,6 +8,7 @@ import {
   Mail,
   Calendar,
   ExternalLink,
+  File,
   Linkedin,
   BriefcaseBusiness,
   Languages,
@@ -103,20 +104,22 @@ export default function LandingPage() {
           <div className="space-y-6">
             <div className="space-y-4">
               <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 leading-tight">
-                👋 I'm Rolando Perez,
+                👋 Hey, I'm Rolando,
                 <br />
-                <span className="text-blue-500">Full Stack Engineer</span> focused on AI Engineering
+                <span className="text-blue-500">Full Stack Engineer</span> diving into <span className="text-blue-500">AI Engineering</span>
               </h1>
               <p className="text-lg text-gray-600 max-w-lg">
-                Passionate TypeScript Full-Stack Engineer with 12+ years of experience specializing in React & Node.
-                Currently transitioning into AI Engineering—learning to build coding tools & agents.{" "}
+                Full Stack Engineer with 12+ years under my belt, working with TypeScript, React & Node.js among other stacks.
+                Right now I'm completely absorbed in AI Engineering—experimenting with coding tools and intelligent agents.
+                I also break down AI concepts for non-engineers at{" "}
                 <NextLink
                   href="https://instagram.com/sobrevivi.ia"
-                  className="text-blue-500 hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm px-2 py-1 bg-white text-gray-700 rounded-md shadow-sm align-middle transition hover:shadow-md hover:-translate-y-px"
                 >
-                  I share bite-sized AI lessons at @sobrevivi.ia
+                  <InstagramIcon className="w-4 h-4 text-pink-500 align-middle" />
+                  sobrevivi.ia
                 </NextLink>
               </p>
             </div>
@@ -124,7 +127,7 @@ export default function LandingPage() {
               <Button asChild size="lg" className="bg-blue-500 hover:bg-blue-600">
                 <a href="mailto:me@rolilink.com?subject=Let's%20connect">
                   <Mail className="w-4 h-4 mr-2" />
-                  Get In Touch
+                  Say Hello 👋
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg">
@@ -132,8 +135,8 @@ export default function LandingPage() {
                   href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
                   download
                 >
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Get Resume
+                  <File className="w-4 h-4 mr-2" />
+                  View Resume
                 </a>
               </Button>
             </div>

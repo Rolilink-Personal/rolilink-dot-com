@@ -21,7 +21,6 @@ import {
   Globe,
   Link,
   Wrench,
-  File,
 } from "lucide-react"
 import { siGithub, siInstagram } from "simple-icons"
 import { jobExperience, skills as jobSkills, aiSkills } from "@/content/work-experience"

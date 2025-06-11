@@ -478,9 +478,9 @@ export default function LandingPage() {
             <div className="md:col-span-5 col-span-12 relative">
               <div className={isMobile ? "" : "sticky top-24"}>
                 <div className={`mb-8 ${isMobile ? "text-center" : ""}`}>
-                  <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">WORK EXPERIENCE</h2>
+                  <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">RECENT ROLES</h2>
                   <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                    A short timeline of my last roles
+                    A snapshot of my recent experience
                   </p>
                 </div>
 
@@ -502,7 +502,7 @@ export default function LandingPage() {
                     <div>
                       <div className="flex items-center mb-4">
                         <Sparkles className="w-4 h-4 text-blue-500 mr-2" />
-                        <h3 className="text-lg font-semibold text-gray-900">Some AI skills I am currently learning</h3>
+                        <h3 className="text-lg font-semibold text-gray-900">AI tools I'm diving into</h3>
                       </div>
                       <div className="flex flex-wrap gap-3">
                         {aiSkills.map((skill) => (

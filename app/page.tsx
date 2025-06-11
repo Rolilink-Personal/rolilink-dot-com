@@ -20,6 +20,7 @@ import {
   Globe,
   Link,
   Wrench,
+  File,
 } from "lucide-react"
 import { siGithub, siInstagram } from "simple-icons"
 import { jobExperience, skills as jobSkills, aiSkills } from "@/content/work-experience"
@@ -222,7 +223,7 @@ export default function LandingPage() {
               <div className="mb-8">
                 <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</h2>
                 <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                  More Than 12+ Years Full Stack Development Experience
+                  Over a Decade Building Full Stack Web Applications
                 </p>
                 <div className="mb-4 relative w-64 mx-auto">
                   <img
@@ -232,10 +233,7 @@ export default function LandingPage() {
                   />
                 </div>
                 <p className="text-gray-600 leading-relaxed text-sm mb-6">
-                  I am a Frontend Engineer with over ten years of experience working on Software Development for
-                  companies ranging from small startup MVPs to big companies with thousands of users as part of agile
-                  remote teams or as an independent consultant. Currently transitioning into AI Engineering—learning to
-                  build coding tools & agents.
+                  Full Stack Engineer with over 10 years of experience developing web applications across different company sizes—from startup MVPs to large-scale enterprise systems serving thousands of users. I've contributed both as part of remote agile teams and as an independent consultant. Now transitioning into AI Engineering, focusing on building intelligent coding tools and agents.
                 </p>
               </div>
 
@@ -312,9 +310,12 @@ export default function LandingPage() {
                 </div>
 
                 <Button asChild className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3">
-                  <a href="mailto:me@rolilink.com?subject=Let's%20connect">
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    Send me an Email
+                  <a
+                    href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
+                    download
+                  >
+                    <File className="w-4 h-4 mr-2" />
+                    Check My Resume
                   </a>
                 </Button>
               </div>
@@ -371,13 +372,10 @@ export default function LandingPage() {
                 <div>
                   <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</h2>
                   <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                    More Than 12+ Years Full Stack Development Experience
+                    Over a Decade Building Full Stack Web Applications
                   </p>
                   <p className="text-gray-600 leading-relaxed text-sm mb-6">
-                    I am a Frontend Engineer with over ten years of experience working on Software Development for
-                    companies ranging from small startup MVPs to big companies with thousands of users as part of agile
-                    remote teams or as an independent consultant. Currently transitioning into AI Engineering—learning
-                    to build coding tools & agents.
+                    Full Stack Engineer with over 10 years of experience developing web applications across different company sizes—from startup MVPs to large-scale enterprise systems serving thousands of users. I've contributed both as part of remote agile teams and as an independent consultant. Now transitioning into AI Engineering, focusing on building intelligent coding tools and agents.
                   </p>
                 </div>
 
@@ -454,9 +452,12 @@ export default function LandingPage() {
                   </div>
 
                   <Button asChild className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
-                    <a href="mailto:me@rolilink.com?subject=Let's%20connect">
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      Send me an Email
+                    <a
+                      href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
+                      download
+                    >
+                      <File className="w-4 h-4 mr-2" />
+                      Check My Resume
                     </a>
                   </Button>
                 </div>

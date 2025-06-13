@@ -823,6 +823,20 @@ function ExperienceCard({
                       textWithoutLink = textWithoutLink.replace(prMatch[0], "").trim()
                     }
                   }
+                  let prNumber: string | null = null
+                  let prTitle: string | null = null
+                  if (linkText) {
+                    const numberMatch = linkText.match(/PR #(\d+)/)
+                    if (numberMatch) {
+                      prNumber = numberMatch[0]
+                      prTitle = linkText
+                        .replace(numberMatch[0], "")
+                        .replace(/^:\s*/, "")
+                        .trim()
+                    } else {
+                      prTitle = linkText
+                    }
+                  }
                   return (
                     <li key={index} className="text-gray-600 text-sm flex items-start">
                       <span className="text-blue-500 mr-2 mt-1">•</span>
@@ -833,10 +847,19 @@ function ExperienceCard({
                             href={linkUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center bg-white shadow px-2 py-1 rounded-md border mb-1"
+                            className="inline-flex items-center bg-white shadow px-2 py-1 rounded-md border mb-2 transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
                           >
-                            <GitHubIcon className="w-3 h-3 mr-1 inline-block" />
-                            {linkText}
+                            <GitHubIcon className="w-3 h-3 mr-1 inline-block align-middle" />
+                            <span>
+                              {prNumber ? (
+                                <>
+                                  <strong>{prNumber}</strong>
+                                  {prTitle && `: ${prTitle}`}
+                                </>
+                              ) : (
+                                linkText
+                              )}
+                            </span>
                           </a>
                         )}
                       </span>

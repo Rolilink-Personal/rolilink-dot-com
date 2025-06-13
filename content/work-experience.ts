@@ -72,6 +72,7 @@ export const jobExperience: JobExperience[] = [
       { text: "Company Site", url: "https://automattic.com/", type: "website" },
       { text: "Product Site", url: "https://wordpress.com", type: "website" },
       { text: "Wordpress Plugins", url: "https://wordpress.com/plugins", type: "website" },
+      { text: "Calypso Repository", url: "https://github.com/Automattic/wp-calypso", type: "github" },
     ],
   },
   {

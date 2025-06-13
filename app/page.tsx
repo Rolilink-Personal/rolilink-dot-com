@@ -833,9 +833,9 @@ function ExperienceCard({
                             href={linkUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center bg-white shadow px-2 py-1 rounded-md border"
+                            className="inline-flex items-center bg-white shadow px-2 py-1 rounded-md border mb-1"
                           >
-                            <GitHubIcon className="w-3 h-3 mr-1" />
+                            <GitHubIcon className="w-3 h-3 mr-1 inline-block" />
                             {linkText}
                           </a>
                         )}

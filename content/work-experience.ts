@@ -80,7 +80,7 @@ export const jobExperience: JobExperience[] = [
       "Developed data analysis scripts using SQL and JavaScript to extract marketplace search insights, informing UX improvements and popular search optimizations that enhanced plugin discovery. PR #64529: Marketplace: Add scripts to derive data snapshots from the top 100 searches (link: https://github.com/Automattic/wp-calypso/pull/64529)",
       "Refactored central search component used across multiple product areas, implementing \"search on hit enter\" functionality that improved user interaction patterns throughout the WordPress.com platform. PR #62573: Marketplace: \"search on hit enter\" search component (link: https://github.com/Automattic/wp-calypso/pull/62573)",
     ],
-    skills: ["JavaScript", "React.js", "Redux", "Node.js", "Jest"],
+    skills: ["JavaScript", "React.js", "Storybook", "Node.js", "Jest", "Wordpress", "SQL"],
     links: [
       { text: "Company Site", url: "https://automattic.com/", type: "website" },
       { text: "Product Site", url: "https://wordpress.com", type: "website" },

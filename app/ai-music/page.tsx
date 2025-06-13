@@ -161,7 +161,7 @@ export default function AIMusicPage() {
             <div className="space-y-4">
               {filteredSongs.map((song) => (
                 <Card
-                  key={song.id}
+                  key={song.sunoId}
                   className="overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer bg-white"
                   onClick={() => handleCardClick(song)}
                 >
@@ -170,7 +170,7 @@ export default function AIMusicPage() {
                     <div className="block md:hidden">
                       <div className="aspect-square relative">
                         <img
-                          src={song.image || "/placeholder.svg"}
+                          src={`/${song.sunoId}.jpeg`}
                           alt={song.title}
                           className="w-full h-full object-cover"
                         />
@@ -203,7 +203,7 @@ export default function AIMusicPage() {
                     <div className="hidden md:flex items-center">
                       <div className="w-32 h-32 flex-shrink-0 relative md:pl-1">
                         <img
-                          src={song.image || "/placeholder.svg"}
+                          src={`/${song.sunoId}.jpeg`}
                           alt={song.title}
                           className="w-full h-full object-cover rounded-lg"
                         />

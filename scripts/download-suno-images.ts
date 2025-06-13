@@ -1,6 +1,4 @@
 // Script to download song images from Suno
-// Dependencies (install manually):
-//   - tsx (for running this TypeScript file) -> npm i -D tsx
 // Usage: npx tsx scripts/download-suno-images.ts
 
 import fs from 'fs'
@@ -26,15 +24,16 @@ function getExtension(url: string): string {
 async function download(url: string, filepath: string): Promise<void> {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`)
-  const buffer = Buffer.from(await res.arrayBuffer())
-  await fs.promises.writeFile(filepath, buffer)
+  const arrayBuffer = await res.arrayBuffer()
+  const uint8Array = new Uint8Array(arrayBuffer)
+  await fs.promises.writeFile(filepath, uint8Array)
 }
 
 async function main() {
   await ensureDir(imagesDir)
 
   for (const song of songs) {
-    const url = `https://cdn2.suno.ai/${song.sunoId}.jpeg`
+    const url = `https://cdn2.suno.ai/${song.imageId}.jpeg`
     const ext = getExtension(url)
     const dest = path.join(imagesDir, `${song.sunoId}.${ext}`)
 

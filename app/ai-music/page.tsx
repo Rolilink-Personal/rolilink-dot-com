@@ -170,7 +170,7 @@ export default function AIMusicPage() {
                     <div className="block md:hidden">
                       <div className="aspect-square relative">
                         <img
-                          src={`/${song.sunoId}.jpeg`}
+                          src={`/images/songs/${song.sunoId}.jpeg`}
                           alt={song.title}
                           className="w-full h-full object-cover"
                         />
@@ -203,7 +203,7 @@ export default function AIMusicPage() {
                     <div className="hidden md:flex items-center">
                       <div className="w-32 h-32 flex-shrink-0 relative md:pl-1">
                         <img
-                          src={`/${song.sunoId}.jpeg`}
+                          src={`/images/songs/${song.sunoId}.jpeg`}
                           alt={song.title}
                           className="w-full h-full object-cover rounded-lg"
                         />

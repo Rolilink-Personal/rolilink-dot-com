@@ -810,12 +810,39 @@ function ExperienceCard({
                 Key Achievements
               </h4>
               <ul className="space-y-2">
-                {achievements.map((achievement, index) => (
-                  <li key={index} className="text-gray-600 text-sm flex items-start">
-                    <span className="text-blue-500 mr-2 mt-1">•</span>
-                    <span>{achievement}</span>
-                  </li>
-                ))}
+                {achievements.map((achievement, index) => {
+                  const linkRegex = /\(link:\s*(https?:\/\/[^)]+)\)/
+                  const linkMatch = achievement.match(linkRegex)
+                  const linkUrl = linkMatch ? linkMatch[1] : null
+                  let textWithoutLink = achievement.replace(linkRegex, "").trim()
+                  let linkText: string | null = null
+                  if (linkUrl) {
+                    const prMatch = textWithoutLink.match(/PR #\d+:.*$/)
+                    if (prMatch) {
+                      linkText = prMatch[0].trim()
+                      textWithoutLink = textWithoutLink.replace(prMatch[0], "").trim()
+                    }
+                  }
+                  return (
+                    <li key={index} className="text-gray-600 text-sm flex items-start">
+                      <span className="text-blue-500 mr-2 mt-1">•</span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        {textWithoutLink}
+                        {linkUrl && linkText && (
+                          <a
+                            href={linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center bg-white shadow px-2 py-1 rounded-md border"
+                          >
+                            <GitHubIcon className="w-3 h-3 mr-1" />
+                            {linkText}
+                          </a>
+                        )}
+                      </span>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
 

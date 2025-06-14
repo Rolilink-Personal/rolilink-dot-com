@@ -158,7 +158,7 @@ export default function TalksPage() {
         <div className="max-w-7xl mx-auto">
           {/* Featured Content - Mobile Optimized */}
           {featuredContent && (
-            <div className="mb-12">
+            <div className="mb-6">
               <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300 bg-white relative">
                 {/* Featured Badge */}
                 <div className="absolute top-4 left-4 z-10">
@@ -233,7 +233,7 @@ export default function TalksPage() {
 
                 {/* Desktop: Horizontal Layout */}
                 <div className="hidden md:flex">
-                  <div className="w-2/5 relative">
+                  <div className="w-2/5 relative h-60 overflow-hidden">
                     <img
                       src={featuredContent.thumbnail || "/placeholder.svg"}
                       alt={featuredContent.title}
@@ -246,7 +246,7 @@ export default function TalksPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="w-3/5 p-8">
+                  <div className="w-3/5 p-4">
                     <div className="flex items-center space-x-4 mb-4">
                       <span
                         className={`text-sm px-3 py-1 rounded-md font-medium ${getCategoryColor(featuredContent.category)}`}
@@ -259,7 +259,7 @@ export default function TalksPage() {
                       </div>
                     </div>
                     <h2 className="text-3xl font-bold text-gray-900 mb-4 leading-tight">{featuredContent.title}</h2>
-                    <p className="text-gray-600 mb-6 leading-relaxed text-base">{featuredContent.excerpt}</p>
+                    <p className="text-gray-600 mb-6 leading-relaxed text-base line-clamp-3">{featuredContent.excerpt}</p>
                     <div className="flex space-x-3">
                       <Tooltip content="Video not available" disabled={!featuredContent.videoUrl}>
                         <Button

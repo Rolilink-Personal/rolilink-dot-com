@@ -201,7 +201,7 @@ export default function AIMusicPage() {
 
                     {/* Desktop: Horizontal Layout (Original) */}
                     <div className="hidden md:flex items-center">
-                      <div className="w-32 h-32 flex-shrink-0 relative md:pl-1">
+                      <div className="w-32 h-32 flex-shrink-0 relative md:pl-4">
                         <img
                           src={`/images/songs/${song.sunoId}.jpeg`}
                           alt={song.title}
@@ -234,13 +234,13 @@ export default function AIMusicPage() {
                           <div className="ml-4">
                             <Button
                               size="sm"
-                              className="bg-blue-500 hover:bg-blue-600 text-white"
+                              className="bg-blue-500 hover:bg-blue-600 text-white gap-1"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 openModal(song)
                               }}
                             >
-                              <Play className="w-4 h-4 mr-2" />
+                              <Play className="w-4 h-4" />
                               Play
                             </Button>
                           </div>

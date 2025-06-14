@@ -154,11 +154,23 @@ export const jobExperience: JobExperience[] = [
     logo: "💻",
     color: "bg-indigo-500",
     achievements: [
-      "Architected admin dashboard for Panamanian YC-backed fintech startup Cuanto",
-      "Developed server-side rendering for book social network using Node, Express, and Puppeteer",
+      "Developed financial transaction dashboard for YC-backed fintech startup Cuanto, enabling secure digital wallet cash loading for MVP launch.",
+      "Built selective server-side rendering system for London-based book social network using Node.js and Puppeteer, optimizing SEO while preserving React SPA user experience.",
+      "Took sabbatical period for personal development and career reflection while transitioning from consulting work to startup opportunities.",
     ],
-    skills: ["React.js", "JavaScript", "Redux", "Node.js", "Express", "Firebase", "Webpack", "Puppeteer"],
-    links: [{ text: "Cuanto App", url: "https://web.cuanto.app/", type: "website" }],
+    skills: [
+      "JavaScript",
+      "React.js",
+      "Node.js",
+      "Redux",
+      "Express",
+      "Firebase",
+      "Puppeteer",
+      "Webpack",
+    ],
+    links: [
+      { text: "Cuanto App", url: "https://web.cuanto.app/", type: "website" },
+    ],
   },
   {
     title: "Full Stack Engineer",

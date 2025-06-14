@@ -17,20 +17,44 @@ export const songs: Song[] = [
     description: "A deep house journey about cherishing fleeting moments and eternal connections through ambient synths and layered vocals"
   },
   {
+    title: "眠るためのうた",
+    duration: "3:39",
+    genre: "j-rock",
+    sunoId: "b295d9f1-5e38-49b8-af8d-00697eaff296",
+    imageId: "image_large_b295d9f1-5e38-49b8-af8d-00697eaff296",
+    description: "A dreamy Japanese indie rock lullaby about finding peace in sleepless nights with gentle female vocals"
+  },
+  {
+    title: "コードで掴む栄光",
+    duration: "2:39",
+    genre: "j-rap",
+    sunoId: "ac583de4-2fd3-4fff-909d-a6737e1788da",
+    imageId: "ac583de4-2fd3-4fff-909d-a6737e1788da_a90c17c1",
+    description: "A Japanese hip-hop anthem celebrating the coding lifestyle from debugging struggles to deployment victories"
+  },
+  {
+    title: "Chimbombó",
+    duration: "3:48",
+    genre: "house",
+    sunoId: "22aa9d55-2c81-4063-af0e-d5c1016d33c5",
+    imageId: "22aa9d55-2c81-4063-af0e-d5c1016d33c5_7868d9c7",
+    description: "An afro-latin house track telling the story of Chimbombó with African vocals and tribal percussion"
+  },
+  {
+    title: "Virtual Sakuras",
+    duration: "2:17",
+    genre: "dance",
+    sunoId: "71398fe3-f448-4e2b-8019-af6643f2baad",
+    imageId: "dac8291c-532a-4b13-9104-62ddafb7f713_25df83f7",
+    description: "A dance track celebrating digital cherry blossoms and virtual worlds with Japanese-influenced production"
+  },
+  {
     title: "Another Night in Tokyo",
     duration: "2:26",
     genre: "edm",
     sunoId: "d6a8d4c1-24f4-43e9-8653-1ea1d2acc74f",
     imageId: "d6a8d4c1-24f4-43e9-8653-1ea1d2acc74f_fcba2b91",
     description: "A bilingual EDM track mixing English and Japanese about longing for lost love in Tokyo's neon-lit nights"
-  },
-  {
-    title: "Experiencia (conmigo) [short version]",
-    duration: "2:54",
-    genre: "reggaeton",
-    sunoId: "8df09938-4f84-4274-bb8d-b2de23407a25",
-    imageId: "0c025437-3d68-4f8b-b4da-09c152940ad1_58f30529",
-    description: "A sensual reggaeton track with lo-fi elements about passionate encounters and living in the moment"
   },
   {
     title: "The Glory is Mine",
@@ -49,52 +73,12 @@ export const songs: Song[] = [
     description: "A motivational electronic rock track about perseverance through career struggles and rising above challenges"
   },
   {
-    title: "Vamo a jode [short]",
-    duration: "2:38",
-    genre: "reggaeton",
-    sunoId: "5cb3fb1f-86a8-4cfd-968a-d83f8fc1739a",
-    imageId: "d5fc209c-f542-45e0-95a3-85741fb37fff_10590edd",
-    description: "A party reggaeton anthem about nightlife adventures from clubs to world travels with classic perreo vibes"
-  },
-  {
-    title: "Chimbombó",
-    duration: "3:48",
-    genre: "house",
-    sunoId: "22aa9d55-2c81-4063-af0e-d5c1016d33c5",
-    imageId: "22aa9d55-2c81-4063-af0e-d5c1016d33c5_7868d9c7",
-    description: "An afro-latin house track telling the story of Chimbombó with African vocals and tribal percussion"
-  },
-  {
-    title: "コードで掴む栄光",
-    duration: "2:39",
-    genre: "j-rap",
-    sunoId: "ac583de4-2fd3-4fff-909d-a6737e1788da",
-    imageId: "ac583de4-2fd3-4fff-909d-a6737e1788da_a90c17c1",
-    description: "A Japanese hip-hop anthem celebrating the coding lifestyle from debugging struggles to deployment victories"
-  },
-  {
-    title: "Perreito (Tic Toc)",
-    duration: "2:44",
-    genre: "reggaeton",
-    sunoId: "eba5a694-c0a9-4f3a-bc67-b6eb2258981a",
-    imageId: "eba5a694-c0a9-4f3a-bc67-b6eb2258981a_53eea19e",
-    description: "A viral-ready reggaeton track comparing dance moves to clock movements perfect for TikTok"
-  },
-  {
     title: "Diario de un Chacal",
     duration: "2:07",
     genre: "reggaeton",
     sunoId: "11096b55-267f-4877-80e0-7c9c23a53175",
     imageId: "11096b55-267f-4877-80e0-7c9c23a53175_ac463032",
     description: "A hardcore rap track styled as diary pages written in red ink about Panama's barrio reality"
-  },
-  {
-    title: "AI Plotting",
-    duration: "2:00",
-    genre: "house",
-    sunoId: "7cfc41da-6b7c-4a42-85b0-bb83e02055e1",
-    imageId: "image_large_7cfc41da-6b7c-4a42-85b0-bb83e02055e1",
-    description: "A dystopian future house track about AI scheming and plotting nuclear warfare with glitchy stutter vocals"
   },
   {
     title: "SHA-MI-DANCE",
@@ -113,14 +97,6 @@ export const songs: Song[] = [
     description: "A political protest trap-rock fusion denouncing PRD party corruption and false promises in Panama"
   },
   {
-    title: "Virtual Sakuras",
-    duration: "2:17",
-    genre: "dance",
-    sunoId: "71398fe3-f448-4e2b-8019-af6643f2baad",
-    imageId: "dac8291c-532a-4b13-9104-62ddafb7f713_25df83f7",
-    description: "A dance track celebrating digital cherry blossoms and virtual worlds with Japanese-influenced production"
-  },
-  {
     title: "Tecn-Osaka",
     duration: "4:00",
     genre: "trance",
@@ -135,14 +111,6 @@ export const songs: Song[] = [
     sunoId: "8cdc83cf-52c5-468a-8a27-3db8eef90dcf",
     imageId: "8cdc83cf-52c5-468a-8a27-3db8eef90dcf_37a90590",
     description: "An experimental Japanese comedy rap mixing frustration, broken relationships and dark humor with bilingual wordplay"
-  },
-  {
-    title: "眠るためのうた",
-    duration: "3:39",
-    genre: "j-rock",
-    sunoId: "b295d9f1-5e38-49b8-af8d-00697eaff296",
-    imageId: "image_large_b295d9f1-5e38-49b8-af8d-00697eaff296",
-    description: "A dreamy Japanese indie rock lullaby about finding peace in sleepless nights with gentle female vocals"
   },
   {
     title: "I know that if you",
@@ -168,7 +136,7 @@ export const songs: Song[] = [
     imageId: "3130d02c-04f6-40c5-8fd7-aaf06f8efd29_d0af2164",
     description: "A late-night reggaeton banger capturing the raw energy of early morning party vibes"
   }
-]
+];
 
 export const categories = [
   "All",

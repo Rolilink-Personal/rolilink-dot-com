@@ -180,19 +180,23 @@ export const jobExperience: JobExperience[] = [
     logo: "/images/revelry-logo.jpeg",
     color: "bg-red-500",
     achievements: [
-      "Developed franchise management platform/eCommerce for Spacewalks Inflatable",
-      "Created custom marketing section for HPZ Laptop with scroll parallax and mobile optimization",
-      "Built internal booking platform using loyalty points for Hyatt with mock APIs",
+      "Developed franchise management and lead generation platforms using Ruby on Rails, JSONAPI Resources, and React for enterprise client solutions",
+      "Created interactive HP workstation marketing campaign featuring advanced scroll parallax, performance-optimized media loading, and 3D animation effects",
+      "Built React Native mobile application with Node.js hardware integration for bowling alley operations, controlling pin machines and game mechanics",
+      "Built full-stack React-Redux application for Hyatt consuming multiple private APIs, developing UI components with mocked data to accelerate feature delivery",
     ],
-    skills: ["Ruby on Rails", "React.js", "JavaScript", "Redux", "SASS"],
+    skills: [
+      "JavaScript",
+      "React.js",
+      "Redux",
+      "Ruby on Rails",
+      "SASS",
+      "Node.js",
+      "React Native",
+    ],
     links: [
       { text: "Revelry Labs", url: "https://revelry.co/", type: "website" },
       { text: "Here Comes Fun", url: "https://herecomesfun.com/", type: "website" },
-      {
-        text: "HP Mars Campaign",
-        url: "https://www8.hp.com/us/en/campaigns/mars/index.html",
-        type: "website",
-      },
     ],
   },
 ]

@@ -128,12 +128,23 @@ export const jobExperience: JobExperience[] = [
     type: "Full-Time, Remote",
     logo: "/images/nimbus9-logo.jpeg",
     color: "bg-orange-500",
-    achievements: [
-      "Collaborated with hardware/software engineers on IoT microservices using Zigbee gateway",
-      "Built iOS app with React Native + Redux reducing smart lighting commissioning time by 75%",
-    ],
-    skills: ["React.js", "React Native", "JavaScript", "Redux", "Node.js", "IoT", "WebSockets"],
-    links: [{ text: "Nimbus9 Website", url: "https://nimbus9.com/", type: "website" }],
+  achievements: [
+    "Architected and developed end-to-end IoT device commissioning system for smart building installations, building iPad application with QR code scanning, MAC address whitelisting, and real-time device discovery workflows that reduced commissioning time by 75%.",
+    "Implemented real-time device provisioning pipeline integrating React Native mobile interface with JenNet-IP gateway microservices and cloud infrastructure, enabling automated device onboarding through WebSocket-based status updates and network join confirmations.",
+    "Provided technical architecture insights and implementation feedback that influenced platform development strategies, leading to recognition for team leadership capabilities and subsequent promotion to management role.",
+  ],
+  skills: [
+    "JavaScript",
+    "React.js",
+    "Node.js",
+    "Redux",
+    "Jest",
+    "WebSockets",
+    "React Native",
+  ],
+  links: [
+    { text: "Nimbus9 Website", url: "https://nimbus9.co/", type: "website" },
+  ],
   },
   {
     title: "Full Stack Engineer - Consultant",

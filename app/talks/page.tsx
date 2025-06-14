@@ -233,7 +233,7 @@ export default function TalksPage() {
 
                 {/* Desktop: Horizontal Layout */}
                 <div className="hidden md:flex">
-                  <div className="w-2/5 relative h-60 overflow-hidden">
+                  <div className="w-2/5 relative h-64 overflow-hidden">
                     <img
                       src={featuredContent.thumbnail || "/placeholder.svg"}
                       alt={featuredContent.title}
@@ -317,7 +317,7 @@ export default function TalksPage() {
                       </div>
                     </div>
                   </div>
-                  <CardContent className="p-6 flex flex-col h-full">
+                  <CardContent className="p-6 flex flex-col">
                     <div className="flex-grow">
                       <div className="flex items-center justify-between mb-4">
                         <span

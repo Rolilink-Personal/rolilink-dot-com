@@ -10,7 +10,7 @@ export const talks = [
     videoUrl: null,
     deckUrl:
       "https://www.canva.com/design/DAGQgjubPfU/USVvdRzD0KpA25oIgqq_oA/edit?utm_content=DAGQgjubPfU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
-    thumbnail: "/placeholder.svg?height=200&width=400&text=Demistificando+IA",
+    thumbnail: "/images/talks/llm-developers.png",
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ export const talks = [
     videoUrl: "https://youtu.be/VJYrGPaJfNI?si=Ql1zRplkSixB8RCl",
     deckUrl:
       "https://www.canva.com/design/DAGlgNyxWYs/9RkfXB7ZOu4jvPEVwUbboA/edit?utm_content=DAGlgNyxWYs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
-    thumbnail: "/placeholder.svg?height=200&width=400&text=Vibe+Coding",
+    thumbnail: "/images/talks/vibe-coding.png",
   },
 ]
 

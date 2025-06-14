@@ -132,7 +132,7 @@ export default function LandingPage() {
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a
-                  href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
+                  href="https://drive.google.com/uc?export=download&id=1DM0vFiZBQmPtNNY9vHwnirCW4bmWEnFo"
                   download
                 >
                   <File className="w-4 h-4 mr-2" />
@@ -313,7 +313,7 @@ export default function LandingPage() {
 
                 <Button asChild className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3">
                   <a
-                    href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
+                    href="https://drive.google.com/uc?export=download&id=1DM0vFiZBQmPtNNY9vHwnirCW4bmWEnFo"
                     download
                   >
                     <File className="w-4 h-4 mr-2" />
@@ -455,7 +455,7 @@ export default function LandingPage() {
 
                   <Button asChild className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
                     <a
-                      href="https://drive.google.com/uc?export=download&id=1vYeLghyoyNDG9vHT3fXyhAI5iC0Ex2U9"
+                      href="https://drive.google.com/uc?export=download&id=1DM0vFiZBQmPtNNY9vHwnirCW4bmWEnFo"
                       download
                     >
                       <File className="w-4 h-4 mr-2" />

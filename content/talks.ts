@@ -3,7 +3,7 @@ export const talks = [
     id: 1,
     title: "Demistificando la AI Generativa",
     excerpt:
-      "Una charla en español que explica la IA generativa desde el punto de vista de desarrollo.",
+      "A talk explaining generative AI from a development perspective.",
     date: "2024-06-01",
     category: "AI Engineering",
     featured: false,
@@ -16,7 +16,7 @@ export const talks = [
     id: 2,
     title: "Vibe Coding",
     excerpt:
-      "Una charla en español sobre los efectos de la codificación asistida por IA en la calidad del código y el mercado laboral del desarrollo de software.",
+      "A talk about the effects of AI-assisted coding on code quality and the software development job market.",
     date: "2024-06-15",
     category: "Technology Trends",
     featured: true,

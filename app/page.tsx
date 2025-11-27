@@ -22,7 +22,7 @@ import {
   Link,
   Wrench,
 } from "lucide-react"
-import { siGithub, siInstagram } from "simple-icons"
+import { siGithub } from "simple-icons"
 import { jobExperience, skills as jobSkills, aiSkills } from "@/content/work-experience"
 import { useState, useRef, useEffect } from "react"
 import { useLatestThoughts } from "@/hooks/use-latest-thoughts"
@@ -46,19 +46,6 @@ function GitHubIcon({ className }: { className?: string }) {
 
 
 
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      role="img"
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      fill="currentColor"
-    >
-      <path d={siInstagram.path} />
-    </svg>
-  )
-}
 
 export default function LandingPage() {
 
@@ -110,17 +97,7 @@ export default function LandingPage() {
               </h1>
               <p className="text-lg text-gray-600 max-w-lg">
                 Full Stack Engineer with 12+ years under my belt, working with TypeScript, React & Node.js among other stacks.
-                Right now I'm completely absorbed in AI Engineering—experimenting with coding tools and intelligent agents.
-                I also break down AI concepts for non-engineers at{" "}
-                <NextLink
-                  href="https://instagram.com/sobrevivi.ia"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm px-2 py-1 bg-white text-gray-700 rounded-md shadow-sm align-middle transition hover:shadow-md hover:-translate-y-px"
-                >
-                  <InstagramIcon className="w-4 h-4 text-pink-500 align-middle" />
-                  sobrevivi.ia
-                </NextLink>
+                Right now I'm completely absorbed in AI Engineering—focusing on building agentic systems.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -300,14 +277,6 @@ export default function LandingPage() {
                     >
                       <GitHubIcon className="w-5 h-5" />
                     </a>
-                    <a
-                      href="https://instagram.com/sobrevivi.ia"
-                      className="text-gray-400 hover:text-pink-500 transition-colors"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <InstagramIcon className="w-5 h-5" />
-                    </a>
                   </div>
                 </div>
 
@@ -377,7 +346,7 @@ export default function LandingPage() {
                     Over a Decade Building Full Stack Web Applications
                   </p>
                   <p className="text-gray-600 leading-relaxed text-sm mb-6">
-                    Full Stack Engineer with over 10 years of experience developing web applications across different company sizes—from startup MVPs to large-scale enterprise systems serving thousands of users. I've contributed both as part of remote agile teams and as an independent consultant. Now transitioning into AI Engineering, focusing on building intelligent coding tools and agents.
+                    Full Stack Engineer with over 10 years of experience developing web applications across different company sizes—from startup MVPs to large-scale enterprise systems serving thousands of users. I've contributed both as part of remote agile teams and as an independent consultant. Now transitioning into AI Engineering, focusing on building agentic systems.
                   </p>
                 </div>
 
@@ -441,14 +410,6 @@ export default function LandingPage() {
                         rel="noopener noreferrer"
                       >
                         <GitHubIcon className="w-5 h-5" />
-                      </a>
-                      <a
-                        href="https://instagram.com/sobrevivi.ia"
-                        className="text-gray-400 hover:text-pink-500 transition-colors"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <InstagramIcon className="w-5 h-5" />
                       </a>
                     </div>
                   </div>

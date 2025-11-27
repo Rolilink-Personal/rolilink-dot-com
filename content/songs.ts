@@ -9,12 +9,124 @@ export interface Song {
 
 export const songs: Song[] = [
   {
-    title: "Moments Like These (Remastered)",
-    duration: "4:13",
-    genre: "house",
-    sunoId: "a835b01a-8437-43db-9bfd-ae8f07b7ad9e",
-    imageId: "image_large_a835b01a-8437-43db-9bfd-ae8f07b7ad9e",
-    description: "A deep house journey about cherishing fleeting moments and eternal connections through ambient synths and layered vocals"
+    "title": "Gitgologic",
+    "duration": "3:02",
+    "genre": "edm",
+    "sunoId": "fded5a50-7579-4713-8e19-ecdb1ec5c424",
+    "imageId": "ea23d769-7c0a-4f0b-a385-04e03a3a71aa",
+    "description": "A high-energy EDM banger with over 100k plays on Suno, inspired by Daft Punk's - technologic mixed with git concepts"
+  },
+  {
+    "title": "My Inner Demons (Beep Bop, Snapped Version)",
+    "duration": "2:01",
+    "genre": "electropop",
+    "sunoId": "c8098d03-a5f8-4be4-af4e-c8ae94f5a378",
+    "imageId": "bc9b9a3b-e4fe-4bf6-a845-ae09614951df",
+    "description": "A glitchy electropop and dubstep track exploring inner turmoil through stuttered vocals and heavy bass drops"
+  },
+  {
+    "title": "My Inner Demons (Beep Bop)",
+    "duration": "2:25",
+    "genre": "dubstep",
+    "sunoId": "0c43d3b3-7dee-42ce-8121-328202884a4a",
+    "imageId": "00b02e2b-00f7-4c3f-8b33-c2dbebd0d54b",
+    "description": "An ambient dubstep journey with glitch elements diving into the psyche's darker corners"
+  },
+  {
+    "title": "Another Night in Tokyo (Glitched Remix)",
+    "duration": "2:14",
+    "genre": "stuttered house",
+    "sunoId": "8030de90-51bf-4bea-96d5-c68567e2f3ed",
+    "imageId": "4c4cbe99-c6eb-4845-a5e2-7d97992eafa6",
+    "description": "An experimental house remix capturing neon-lit Tokyo nights through glitched electronic soundscapes"
+  },
+  {
+    "title": "Moments Like This (RolilinkBeatz Remixes #1)",
+    "duration": "4:32",
+    "genre": "stuttered house",
+    "sunoId": "26439425-d076-4e0c-b0cf-b3f816fa92ba",
+    "imageId": "638271ee-2a99-48af-b31a-4ce8f83af252",
+    "description": "A deep house remix celebrating precious moments through pulsing electronic rhythms and warm synths"
+  },
+  {
+    "title": "Moments Like This (RolilinkBeatz Remixes #2)",
+    "duration": "4:45",
+    "genre": "stuttered house",
+    "sunoId": "fd3cad71-3d36-48d5-9b33-9e996d49543e",
+    "imageId": "4a7c7eb0-e646-4a55-9267-45ffa36aa427",
+    "description": "A second house interpretation exploring emotional connections through layered electronic production"
+  },
+  {
+    "title": "Moments Like This (RolilinkBeatz Remixes #3)",
+    "duration": "4:04",
+    "genre": "stuttered house",
+    "sunoId": "85cba6f3-b2a0-4d83-a611-848a44ecf6a9",
+    "imageId": "b2e43d58-1960-4eb8-9899-625946c83916",
+    "description": "The third house remix variation with driving beats and atmospheric electronic textures"
+  },
+  {
+    "title": "Chimbombó (Studio Remix)",
+    "duration": "4:20",
+    "genre": "afrohouse",
+    "sunoId": "62ae9e98-1271-49b1-81bf-a280b956a616",
+    "imageId": "0c70a80c-b68a-466d-aae6-35650cef0f03",
+    "description": "A studio remix infusing Latin rhythms with electronic production for a dancefloor-ready track"
+  },
+  {
+    "title": "Too Much to Handle Today (JP Remix)",
+    "duration": "2:16",
+    "genre": "chillstep",
+    "sunoId": "36b92937-f1ba-46f6-b65d-249f5b76a191",
+    "imageId": "4dd8c8be-5ae7-48fd-89bf-75c466870843",
+    "description": "A dreamy chillstep remix blending dream pop atmospheres with future bass elements"
+  },
+  {
+    "title": "Too Much to Handle Tonight (JP Lo-Fi Remix)",
+    "duration": "2:45",
+    "genre": "lo-fi",
+    "sunoId": "731c9eaa-46ef-4d9c-bb76-b2ccd4f90f20",
+    "imageId": "616d183c-cd04-4ded-b449-4c77687244b7",
+    "description": "A lo-fi house remix with ambient textures perfect for late-night introspection"
+  },
+  {
+    "title": "Virtual Sakuras (Remastered)",
+    "duration": "2:18",
+    "genre": "edm",
+    "sunoId": "ad9842f1-5e77-4e53-9fb0-d093e0f91ff7",
+    "imageId": "c582fa74-854a-4e8e-a716-1328dc0fcdbc",
+    "description": "An upbeat dance-pop track fusing Japanese shamisen with energetic house beats"
+  },
+  {
+    "title": "I know that if you (Remastered)",
+    "duration": "2:16",
+    "genre": "edm",
+    "sunoId": "2b24f156-21b0-48a5-9173-0e17f08ba39f",
+    "imageId": "91dcf8c5-e947-493d-8c43-ebaefe77dd91",
+    "description": "An energetic dance-pop anthem featuring saxophone melodies over upbeat house production"
+  },
+  {
+    "title": "With You",
+    "duration": "2:29",
+    "genre": "tropical house",
+    "sunoId": "fd1a4097-9bc9-4926-9a8f-fc61757324f5",
+    "imageId": "dbf949a9-2fa2-42b4-9a05-d5f44218691f",
+    "description": "A tropical house chillout track evoking warm vibes and romantic connections"
+  },
+  {
+    "title": "Debajo de un palo de mango, un rave me encontre",
+    "duration": "4:03",
+    "genre": "deep house",
+    "sunoId": "ed8af634-45d8-4058-92cc-673015574aa7",
+    "imageId": "106331ba-bb83-40e3-9886-3c31e47a38a3",
+    "description": "A deep house fusion blending industrial beats with Afro-Latino folk traditions under the mango tree"
+  },
+  {
+    "title": "The Monster Inside (RolilinkBeatz JRock Remix)",
+    "duration": "3:33",
+    "genre": "j-rock",
+    "sunoId": "661f7b1a-330d-433d-87af-993ea2026f2c",
+    "imageId": "image_large_661f7b1a-330d-433d-87af-993ea2026f2c",
+    "description": "A high-octane J-Rock remix combining EDM drops with experimental rock and punk energy (Suno Halloween Contest)"
   },
   {
     title: "眠るためのうた",
@@ -43,7 +155,7 @@ export const songs: Song[] = [
   {
     title: "Virtual Sakuras",
     duration: "2:17",
-    genre: "dance",
+    genre: "edm",
     sunoId: "71398fe3-f448-4e2b-8019-af6643f2baad",
     imageId: "dac8291c-532a-4b13-9104-62ddafb7f713_25df83f7",
     description: "A dance track celebrating digital cherry blossoms and virtual worlds with Japanese-influenced production"

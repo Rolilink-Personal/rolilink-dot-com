@@ -1,4 +1,5 @@
 {
+  "installCommand": "yarn install",
   "headers": [
     {
       "source": "/embed/:path*",

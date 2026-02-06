@@ -3,6 +3,7 @@ import path from "path"
 import matter from "gray-matter"
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog")
+const VALID_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export interface BlogPostFrontmatter {
   title: string
@@ -60,6 +61,10 @@ export function getAllPosts(): BlogPostMeta[] {
 }
 
 export function getPostBySlug(slug: string): BlogPost | null {
+  if (!VALID_SLUG.test(slug)) {
+    return null
+  }
+
   const filePath = path.join(BLOG_DIR, `${slug}.mdx`)
 
   if (!fs.existsSync(filePath)) {
@@ -95,6 +100,10 @@ export function getAllSlugs(): string[] {
 }
 
 export function getRawPostSource(slug: string): string | null {
+  if (!VALID_SLUG.test(slug)) {
+    return null
+  }
+
   const filePath = path.join(BLOG_DIR, `${slug}.mdx`)
 
   if (!fs.existsSync(filePath)) {

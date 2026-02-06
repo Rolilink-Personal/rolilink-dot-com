@@ -90,6 +90,12 @@ export const mdxComponents: MDXComponents = {
       const code = typeof codeElement.props.children === "string"
         ? codeElement.props.children
         : String(codeElement.props.children || "")
+
+      // Mermaid code blocks → MermaidDiagram component
+      if (match?.[1] === "mermaid") {
+        return <MermaidDiagram chart={code.trim()} />
+      }
+
       return <CodeBlock language={match?.[1]}>{code}</CodeBlock>
     }
     return <pre className="my-6 rounded-lg overflow-x-auto">{children}</pre>

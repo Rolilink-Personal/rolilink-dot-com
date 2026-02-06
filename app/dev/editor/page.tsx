@@ -1,10 +1,13 @@
 import { redirect } from "next/navigation"
-import EditorClient from "./editor-client"
+import { getAllPosts } from "@/lib/blog"
+import { BlogListingClient } from "./blog-listing-client"
 
 export default function DevEditorPage() {
   if (process.env.NODE_ENV !== "development") {
     redirect("/")
   }
 
-  return <EditorClient />
+  const posts = getAllPosts()
+
+  return <BlogListingClient posts={posts} />
 }

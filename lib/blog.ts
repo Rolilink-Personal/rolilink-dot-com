@@ -93,3 +93,13 @@ export function getAllSlugs(): string[] {
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.mdx$/, ""))
 }
+
+export function getRawPostSource(slug: string): string | null {
+  const filePath = path.join(BLOG_DIR, `${slug}.mdx`)
+
+  if (!fs.existsSync(filePath)) {
+    return null
+  }
+
+  return fs.readFileSync(filePath, "utf-8")
+}

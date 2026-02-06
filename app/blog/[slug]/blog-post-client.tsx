@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Calendar, Clock, ArrowLeft, X, Linkedin, Link as LinkIcon } from "lucide-react"
+import { Calendar, Clock, ArrowLeft, X, Linkedin, Link as LinkIcon, Pencil } from "lucide-react"
 import { siX, siFacebook } from "simple-icons"
 import Link from "next/link"
 import { useState, type ReactNode, useCallback } from "react"
@@ -122,10 +122,21 @@ export default function BlogPostClient({ metadata, children }: BlogPostClientPro
       {/* Article Header */}
       <section className="px-6 py-12 ">
         <div className="max-w-4xl mx-auto">
-          <Link href="/blog" className="inline-flex items-center text-blue-500 hover:text-blue-600 mb-8">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Articles
-          </Link>
+          <div className="flex items-center gap-4 mb-8">
+            <Link href="/blog" className="inline-flex items-center text-blue-500 hover:text-blue-600">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Articles
+            </Link>
+            {process.env.NODE_ENV === "development" && (
+              <Link
+                href={`/dev/editor/${metadata.slug}`}
+                className="inline-flex items-center gap-1 text-xs bg-gray-200 hover:bg-gray-300 text-gray-700 px-2.5 py-1 rounded-full transition-colors"
+              >
+                <Pencil className="w-3 h-3" />
+                Edit
+              </Link>
+            )}
+          </div>
 
           <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">{metadata.title}</h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">{metadata.excerpt}</p>

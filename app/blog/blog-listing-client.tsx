@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Search, Calendar, Clock, ArrowRight, FileText, Star } from "lucide-react"
+import { Search, Calendar, Clock, ArrowRight, FileText, Star, Pencil } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
 import type { BlogPostMeta } from "@/lib/blog"
@@ -78,7 +78,18 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
       {/* Blog Header */}
       <section className="px-6 py-20 w-full bg-blue-50">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Articles</h1>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900">Articles</h1>
+            {process.env.NODE_ENV === "development" && (
+              <Link
+                href="/dev/editor"
+                className="inline-flex items-center gap-1 text-xs bg-gray-200 hover:bg-gray-300 text-gray-700 px-2.5 py-1 rounded-full transition-colors"
+              >
+                <Pencil className="w-3 h-3" />
+                Editor
+              </Link>
+            )}
+          </div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
             A collection of my thoughts and insights in engineering and more
           </p>
@@ -142,9 +153,19 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
 
                   {/* Mobile */}
                   <div className="block md:hidden">
-                    <div className="bg-blue-100 flex items-center justify-center p-12">
-                      <FileText className="w-16 h-16 text-blue-500" />
-                    </div>
+                    {featuredPost.image ? (
+                      <div className="aspect-video overflow-hidden">
+                        <img
+                          src={featuredPost.image}
+                          alt={featuredPost.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="bg-blue-100 flex items-center justify-center p-12">
+                        <FileText className="w-16 h-16 text-blue-500" />
+                      </div>
+                    )}
                     <div className="p-6">
                       <div className="flex items-center space-x-4 mb-4">
                         <span className="bg-blue-100 text-blue-700 text-sm px-3 py-1 rounded-md font-medium">
@@ -172,9 +193,19 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
 
                   {/* Desktop */}
                   <div className="hidden md:flex">
-                    <div className="w-2/5 bg-blue-100 flex items-center justify-center p-12">
-                      <FileText className="w-16 h-16 text-blue-500" />
-                    </div>
+                    {featuredPost.image ? (
+                      <div className="w-2/5 overflow-hidden">
+                        <img
+                          src={featuredPost.image}
+                          alt={featuredPost.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-2/5 bg-blue-100 flex items-center justify-center p-12">
+                        <FileText className="w-16 h-16 text-blue-500" />
+                      </div>
+                    )}
                     <div className="w-3/5 p-8">
                       <div className="flex items-center space-x-4 mb-4">
                         <span className="bg-blue-100 text-blue-700 text-sm px-3 py-1 rounded-md font-medium">
@@ -255,7 +286,7 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
               <FileText className="w-16 h-16 text-gray-300 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Articles Coming Soon</h3>
             </div>
-          ) : (
+          ) : featuredPost ? null : (
             <div className="text-center py-12">
               <FileText className="w-16 h-16 text-gray-300 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-900 mb-2">No articles found</h3>

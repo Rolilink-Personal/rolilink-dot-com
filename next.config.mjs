@@ -7,10 +7,19 @@ if (process.env.NODE_ENV === 'development') {
   console.log(`[blog-dev] editor API token: ${process.env.BLOG_DEV_TOKEN}`)
 }
 
+const IS_DEV = process.env.NODE_ENV === 'development'
+
+// Dev relaxes script-src only: React's dev-mode RSC debugging needs eval, and
+// Vercel Analytics/Speed Insights inject <script> tags from their own origins.
+// Production keeps the strict policy (React guarantees no eval in prod builds).
+const SCRIPT_SRC = IS_DEV
+  ? "'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://speed-insights.vercel.app"
+  : "'self' 'unsafe-inline'"
+
 const CSP = [
   "default-src 'self'",
   // 'unsafe-inline' is required for Next.js inline scripts
-  "script-src 'self' 'unsafe-inline'",
+  `script-src ${SCRIPT_SRC}`,
   // 'unsafe-inline' is required for Tailwind style attributes/injection
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data:",

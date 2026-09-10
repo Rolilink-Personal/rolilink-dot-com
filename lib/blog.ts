@@ -1,9 +1,9 @@
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
+import { VALID_SLUG } from "./slug"
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog")
-const VALID_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export interface BlogPostFrontmatter {
   title: string

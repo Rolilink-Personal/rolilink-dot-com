@@ -18,8 +18,11 @@ export function MermaidDiagram({ chart, caption, theme = "default" }: MermaidDia
 
     async function render() {
       try {
-        const { renderMermaid } = await import("beautiful-mermaid")
-        const result = await renderMermaid(chart, { theme })
+        const { renderMermaid, THEMES } = await import("beautiful-mermaid")
+        // 0.1.x dropped the `theme` render option in favour of explicit DiagramColors;
+        // resolve the requested name against THEMES (names it doesn't ship, e.g.
+        // "default", fall through to the library's own defaults as before).
+        const result = await renderMermaid(chart, THEMES[theme])
         if (!cancelled) {
           setSvg(result)
           setLoading(false)

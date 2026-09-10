@@ -8,9 +8,10 @@ import { Footer } from "@/components/footer"
 import { Search, Play, Clock, Music, X, ExternalLink } from "lucide-react"
 import { useState, useEffect } from "react"
 import { songs as allSongs, categories as genres } from "@/content/songs"
+import type { Song } from "@/content/songs"
 
 // Modal component for Suno player (Desktop only)
-function SunoModal({ song, isOpen, onClose }: { song: any; isOpen: boolean; onClose: () => void }) {
+function SunoModal({ song, isOpen, onClose }: { song: Song | null; isOpen: boolean; onClose: () => void }) {
   if (!isOpen || !song) return null
 
   return (
@@ -40,7 +41,7 @@ function SunoModal({ song, isOpen, onClose }: { song: any; isOpen: boolean; onCl
 export default function AIMusicPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedGenre, setSelectedGenre] = useState("All")
-  const [selectedSong, setSelectedSong] = useState(null)
+  const [selectedSong, setSelectedSong] = useState<Song | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
 
@@ -72,8 +73,8 @@ export default function AIMusicPage() {
     return matchesSearch && matchesGenre
   })
 
-  const getGenreColor = (genre) => {
-    const colors = {
+  const getGenreColor = (genre: string) => {
+    const colors: Record<string, string> = {
       Electronic: "bg-blue-100 text-blue-800",
       Ambient: "bg-purple-100 text-purple-800",
       "Lo-Fi": "bg-green-100 text-green-800",
@@ -85,7 +86,7 @@ export default function AIMusicPage() {
     return colors[genre] || "bg-gray-100 text-gray-800"
   }
 
-  const openModal = (song) => {
+  const openModal = (song: Song) => {
     setSelectedSong(song)
     setIsModalOpen(true)
   }
@@ -95,7 +96,7 @@ export default function AIMusicPage() {
     setIsModalOpen(false)
   }
 
-  const handleCardClick = (song) => {
+  const handleCardClick = (song: Song) => {
     if (isMobile) {
       // On mobile, go directly to Suno
       window.open(`https://suno.com/song/${song.sunoId}`, "_blank")

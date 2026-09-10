@@ -8,6 +8,7 @@ import { siX, siFacebook } from "simple-icons"
 import Link from "next/link"
 import { useState, type ReactNode, useCallback } from "react"
 import type { BlogPostMeta } from "@/lib/blog"
+import { getCategoryColor } from "@/components/category-colors"
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -46,18 +47,6 @@ function ImageModal({ src, alt, isOpen, onClose }: { src: string; alt: string; i
   )
 }
 
-const getCategoryColor = (category: string) => {
-  const colors: Record<string, string> = {
-    "AI Engineering": "bg-purple-100 text-purple-800",
-    "Remote Work": "bg-green-100 text-green-800",
-    Insights: "bg-orange-100 text-orange-800",
-    "AI Powered Coding": "bg-blue-100 text-blue-800",
-    "Frontend Engineering": "bg-cyan-100 text-cyan-800",
-    "Backend Engineering": "bg-red-100 text-red-800",
-    Others: "bg-gray-100 text-gray-800",
-  }
-  return colors[category] || "bg-gray-100 text-gray-800"
-}
 
 interface BlogPostClientProps {
   metadata: BlogPostMeta
@@ -70,7 +59,8 @@ export default function BlogPostClient({ metadata, children }: BlogPostClientPro
   const [showCopyTooltip, setShowCopyTooltip] = useState(false)
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString)
+    // Parse YYYY-MM-DD as local midnight so the displayed date is TZ-stable.
+    const date = new Date(`${dateString}T00:00:00`)
     return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",

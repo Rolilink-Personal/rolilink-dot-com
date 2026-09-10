@@ -20,7 +20,8 @@ function YouTubeIcon({ className }: { className?: string }) {
 }
 
 function formatDate(dateString: string) {
-  const date = new Date(dateString)
+  // Parse YYYY-MM-DD as local midnight so the displayed date is TZ-stable.
+  const date = new Date(`${dateString}T00:00:00`)
   return date.toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",

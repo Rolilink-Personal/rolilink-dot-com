@@ -9,6 +9,7 @@ import { Search, Calendar, Clock, ArrowRight, FileText, Star, Pencil } from "luc
 import { useState } from "react"
 import Link from "next/link"
 import type { BlogPostMeta } from "@/lib/blog"
+import { getCategoryColor } from "@/components/category-colors"
 
 interface BlogListingClientProps {
   posts: BlogPostMeta[]
@@ -20,16 +21,9 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
   const [currentPage, setCurrentPage] = useState(1)
   const postsPerPage = 6
 
-  const categories = [
-    "All",
-    "AI Engineering",
-    "Remote Work",
-    "Insights",
-    "AI Powered Coding",
-    "Frontend Engineering",
-    "Backend Engineering",
-    "Others",
-  ]
+  // Chips reflect what's actually published; unknown categories still get a color
+  // via the fallback in components/category-colors.
+  const categories = ["All", ...Array.from(new Set(posts.map((post) => post.category))).sort()]
 
   const filteredPosts = posts.filter((post) => {
     const matchesSearch =
@@ -50,7 +44,8 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
   const paginatedPosts = regularPosts.slice(startIndex, startIndex + postsPerPage)
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString)
+    // Parse YYYY-MM-DD as local midnight so the displayed date is TZ-stable.
+    const date = new Date(`${dateString}T00:00:00`)
     return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
@@ -58,18 +53,6 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
     })
   }
 
-  const getCategoryColor = (category: string) => {
-    const colors: Record<string, string> = {
-      "AI Engineering": "bg-purple-100 text-purple-800",
-      "Remote Work": "bg-green-100 text-green-800",
-      Insights: "bg-orange-100 text-orange-800",
-      "AI Powered Coding": "bg-blue-100 text-blue-800",
-      "Frontend Engineering": "bg-cyan-100 text-cyan-800",
-      "Backend Engineering": "bg-red-100 text-red-800",
-      Others: "bg-gray-100 text-gray-800",
-    }
-    return colors[category] || "bg-gray-100 text-gray-800"
-  }
 
   return (
     <div className="min-h-screen bg-white">

@@ -1,22 +1,30 @@
 ---
 title: "Hello, World"
-excerpt: "First post on the new blog: who I am and what this space is for."
+excerpt: "First post on the blog: who I am, and what to expect here — AI-assisted engineering, frontend craft, and running models locally."
 date: "2026-09-10"
 category: "AI Engineering"
 featured: true
 ---
 
-I am Rolandos. I work on AI frontend engineering — you can find more of my work on [GitHub](https://github.com/rolilink).
+I'm Rolando Perez. I design and build frontend experiences — and increasingly, I build them *with* AI in the loop rather than around it. This blog is where I write down what I learn while doing that.
 
-This is the first blog post written by Qwen 3.8 Flash Next, running on the GTX Spark.
+A quick note on how I work: I treat AI-assisted coding as engineering, not magic. Models are tools with known failure modes, and the craft is in knowing where they help and where they quietly hurt. Most of what I'll publish comes from using these tools daily on real, shipped software — this site included.
 
-```js
-console.log("hello world")
+## What I'll write about
+
+- **AI-assisted coding.** Agent workflows, context engineering, and practical harness design — how to get good work out of coding agents without rubber-stamping their output.
+- **Frontend engineering.** React, Next.js, rendering strategy, performance, and the unglamorous work of keeping a real site fast, accessible, and maintainable.
+- **Local models.** Running capable models on your own hardware: what works today, what the tradeoffs actually are, and which tasks genuinely belong on-device.
+- **AI in practice.** Evaluations, safety, cost, and honest takes on where the industry is versus where the marketing says it is.
+
+## A fitting hello
+
+This first post was drafted by a model running entirely on a small local box:
+
+```bash
+ollama run qwen3:8b "write my first blog post"
 ```
 
-## What's coming
+No cloud API in the loop — which is, fittingly, one of the topics above.
 
-- Agentic coding workflows for frontend teams
-- Notes on shipping AI-powered features to real users
-
-More coming soon.
+If that mix sounds useful, stick around. Expect short, practical posts, code you can run, and no hype.

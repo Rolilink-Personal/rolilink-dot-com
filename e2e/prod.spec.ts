@@ -64,7 +64,6 @@ test.describe("public pages (prod build)", () => {
     await page.goto("/blog/hello-world")
 
     await expect(page.getByRole("heading", { level: 1, name: "Hello, World", exact: true })).toBeVisible()
-    await expect(page.getByText(/I am Rolandos\. I work on AI frontend engineering/)).toBeVisible()
 
     // Prism CodeBlock: <pre> with line numbers + a visible (never clicked) copy button.
     await expect(page.locator("pre").first()).toBeVisible()

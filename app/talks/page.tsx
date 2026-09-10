@@ -77,7 +77,7 @@ export default function TalksPage() {
   const startIndex = (currentPage - 1) * postsPerPage
   const paginatedContent = regularContent.slice(startIndex, startIndex + postsPerPage)
 
-  const formatDate = (dateString) => {
+  const formatDate = (dateString: string) => {
     const date = new Date(dateString)
     return date.toLocaleDateString("en-US", {
       year: "numeric",
@@ -86,8 +86,8 @@ export default function TalksPage() {
     })
   }
 
-  const getCategoryColor = (category) => {
-    const colors = {
+  const getCategoryColor = (category: string) => {
+    const colors: Record<string, string> = {
       "AI Engineering": "bg-purple-100 text-purple-800",
       "Remote Work": "bg-green-100 text-green-800",
       "Frontend Engineering": "bg-cyan-100 text-cyan-800",

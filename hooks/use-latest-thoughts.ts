@@ -1,5 +1,6 @@
-import { posts, talks } from "@/content"
+import { talks } from "@/content"
 import { useMemo } from "react"
+import type { BlogPostMeta } from "@/lib/blog"
 
 export type ThoughtType = "post" | "video" | "deck"
 
@@ -12,7 +13,7 @@ export interface ThoughtItem {
   external: boolean
 }
 
-export function useLatestThoughts(limit: number = 4): ThoughtItem[] {
+export function useLatestThoughts(posts: BlogPostMeta[], limit: number = 4): ThoughtItem[] {
   return useMemo(() => {
     const articlePosts: ThoughtItem[] = posts.map((p) => ({
       title: p.title,
@@ -67,5 +68,5 @@ export function useLatestThoughts(limit: number = 4): ThoughtItem[] {
     const items = [...articlePosts, ...talkPosts]
     items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     return items.slice(0, limit)
-  }, [limit])
+  }, [posts, limit])
 }

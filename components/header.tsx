@@ -41,6 +41,7 @@ export function Header({ showLanguageToggle = false }: HeaderProps) {
 
   const mobileNavItems = [
     { name: "About Me", path: "/" },
+    { name: "Articles", path: "/blog" },
     { name: "Talks & Decks", path: "/talks" },
     { name: "AI Music", path: "/ai-music" },
   ]
@@ -59,6 +60,9 @@ export function Header({ showLanguageToggle = false }: HeaderProps) {
         <div className="hidden md:flex items-center space-x-8">
           <Link href="/" className={getLinkClass("/")}>
             About Me
+          </Link>
+          <Link href="/blog" className={getLinkClass("/blog")}>
+            Articles
           </Link>
           <Link href="/talks" className={getLinkClass("/talks")}>
             Talks & Decks

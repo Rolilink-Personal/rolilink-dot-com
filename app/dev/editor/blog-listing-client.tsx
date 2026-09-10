@@ -21,7 +21,10 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
     try {
       const res = await fetch("/api/dev/blog/toggle-featured", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "",
+        },
         body: JSON.stringify({ slug }),
       })
       if (!res.ok) return

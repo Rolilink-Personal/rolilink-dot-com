@@ -6,6 +6,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Not available in production" }, { status: 403 })
   }
 
+  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
+    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  }
+
   const slug = request.nextUrl.searchParams.get("slug")
 
   if (!slug) {

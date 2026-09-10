@@ -13,6 +13,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Not available in production" }, { status: 403 })
   }
 
+  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
+    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  }
+
   try {
     const formData = await request.formData()
     const file = formData.get("image") as File | null

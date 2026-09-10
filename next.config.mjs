@@ -4,6 +4,7 @@ import crypto from 'crypto'
 // Generated once per dev-server boot; inlined into client bundles via `env` below.
 if (process.env.NODE_ENV === 'development') {
   process.env.BLOG_DEV_TOKEN = crypto.randomUUID()
+  console.log(`[blog-dev] editor API token: ${process.env.BLOG_DEV_TOKEN}`)
 }
 
 const CSP = [

@@ -55,6 +55,7 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
 
       const res = await fetch("/api/dev/blog/upload-image", {
         method: "POST",
+        headers: { "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "" },
         body: formData,
       })
 

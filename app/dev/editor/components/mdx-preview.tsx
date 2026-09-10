@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import * as runtime from "react/jsx-runtime"
 import { run } from "@mdx-js/mdx"
+import type { MDXComponents } from "mdx/types"
 import { mdxComponents } from "@/lib/mdx-components"
 
 interface MdxPreviewProps {
@@ -11,8 +12,12 @@ interface MdxPreviewProps {
   error: string | null
 }
 
+// MDX modules compiled with `outputFormat: "function-body"` render through the
+// `components` prop; the compiled default export takes exactly that shape.
+type MdxContentComponent = React.ComponentType<{ components?: MDXComponents }>
+
 export function MdxPreview({ code, frontmatter, error }: MdxPreviewProps) {
-  const [Content, setContent] = useState<React.ComponentType | null>(null)
+  const [Content, setContent] = useState<MdxContentComponent | null>(null)
   const [runError, setRunError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -54,23 +59,23 @@ export function MdxPreview({ code, frontmatter, error }: MdxPreviewProps) {
       {frontmatter && Object.keys(frontmatter).length > 0 && (
         <div className="px-8 pt-8 pb-4 border-b border-gray-200">
           <div className="space-y-2">
-            {frontmatter.title && (
+            {Boolean(frontmatter.title) && (
               <h1 className="text-3xl font-bold text-gray-900">{String(frontmatter.title)}</h1>
             )}
             <div className="flex flex-wrap gap-2 text-sm text-gray-500">
-              {frontmatter.date && <span>{String(frontmatter.date)}</span>}
-              {frontmatter.category && (
+              {Boolean(frontmatter.date) && <span>{String(frontmatter.date)}</span>}
+              {Boolean(frontmatter.category) && (
                 <span className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full text-xs">
                   {String(frontmatter.category)}
                 </span>
               )}
-              {frontmatter.draft && (
+              {Boolean(frontmatter.draft) && (
                 <span className="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full text-xs">
                   Draft
                 </span>
               )}
             </div>
-            {frontmatter.excerpt && (
+            {Boolean(frontmatter.excerpt) && (
               <p className="text-gray-600 italic">{String(frontmatter.excerpt)}</p>
             )}
           </div>

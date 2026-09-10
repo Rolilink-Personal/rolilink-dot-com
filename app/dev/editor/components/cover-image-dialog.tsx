@@ -54,6 +54,7 @@ export function CoverImageDialog({ open, onOpenChange, onSetCover, currentImage 
 
       const res = await fetch("/api/dev/blog/upload-image", {
         method: "POST",
+        headers: { "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "" },
         body: formData,
       })
 

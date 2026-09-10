@@ -35,7 +35,10 @@ export function DeletePostDialog({ open, onOpenChange, postTitle, postSlug, onDe
     try {
       const res = await fetch("/api/dev/blog/delete", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "",
+        },
         body: JSON.stringify({ slug: postSlug }),
       })
 

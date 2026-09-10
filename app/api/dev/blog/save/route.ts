@@ -2,14 +2,34 @@ import { NextRequest, NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
+import { VALID_SLUG, frontmatterSchema } from "@/lib/slug"
+
+const MAX_BODY_BYTES = 1024 * 1024 // 1MB
 
 export async function POST(request: NextRequest) {
   if (process.env.NODE_ENV !== "development") {
     return NextResponse.json({ error: "Not available in production" }, { status: 403 })
   }
 
+  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
+    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  }
+
   try {
-    const { source, slug } = await request.json()
+    const raw = await request.text()
+
+    if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Request body too large" }, { status: 413 })
+    }
+
+    let body: unknown
+    try {
+      body = JSON.parse(raw)
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
+    }
+
+    const { source, slug } = (body ?? {}) as { source?: unknown; slug?: unknown }
 
     if (!source || typeof source !== "string") {
       return NextResponse.json({ error: "Missing source" }, { status: 400 })
@@ -20,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate slug format (prevent path traversal)
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    if (!VALID_SLUG.test(slug)) {
       return NextResponse.json(
         { error: "Invalid slug format. Use only lowercase letters, numbers, and hyphens." },
         { status: 400 }
@@ -29,12 +49,11 @@ export async function POST(request: NextRequest) {
 
     // Validate frontmatter
     const { data: frontmatter } = matter(source)
-    const requiredFields = ["title", "excerpt", "date", "category"]
-    const missing = requiredFields.filter((f) => !frontmatter[f])
+    const parsed = frontmatterSchema.safeParse(frontmatter)
 
-    if (missing.length > 0) {
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: `Missing required frontmatter fields: ${missing.join(", ")}` },
+        { error: "Invalid frontmatter", issues: parsed.error.issues },
         { status: 400 }
       )
     }

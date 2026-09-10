@@ -2,12 +2,17 @@ import { NextRequest, NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
+import { VALID_SLUG } from "@/lib/slug"
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog")
 
 export async function POST(request: NextRequest) {
   if (process.env.NODE_ENV !== "development") {
     return NextResponse.json({ error: "Not available in production" }, { status: 403 })
+  }
+
+  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
+    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
   }
 
   try {
@@ -17,7 +22,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing slug" }, { status: 400 })
     }
 
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    if (!VALID_SLUG.test(slug)) {
       return NextResponse.json({ error: "Invalid slug format" }, { status: 400 })
     }
 

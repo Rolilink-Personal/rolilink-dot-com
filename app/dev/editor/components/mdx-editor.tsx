@@ -90,7 +90,10 @@ export function MdxEditor({ initialSource, slug: initialSlug, mode }: MdxEditorP
     try {
       const res = await fetch("/api/dev/preview-mdx", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "",
+        },
         body: JSON.stringify({ source: src }),
       })
 
@@ -137,7 +140,9 @@ export function MdxEditor({ initialSource, slug: initialSlug, mode }: MdxEditorP
 
     slugCheckRef.current = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/dev/blog/check-slug?slug=${encodeURIComponent(slug)}`)
+        const res = await fetch(`/api/dev/blog/check-slug?slug=${encodeURIComponent(slug)}`, {
+          headers: { "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "" },
+        })
         const data = await res.json()
         setSlugExists(data.exists)
       } catch {
@@ -159,7 +164,10 @@ export function MdxEditor({ initialSource, slug: initialSlug, mode }: MdxEditorP
     try {
       const res = await fetch("/api/dev/blog/save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "",
+        },
         body: JSON.stringify({ source, slug }),
       })
 
@@ -210,7 +218,10 @@ export function MdxEditor({ initialSource, slug: initialSlug, mode }: MdxEditorP
     try {
       const res = await fetch("/api/dev/blog/save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "",
+        },
         body: JSON.stringify({ source: updatedSource, slug }),
       })
       if (!res.ok) {

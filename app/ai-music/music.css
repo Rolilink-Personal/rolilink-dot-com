@@ -1,6 +1,6 @@
 .music-page {
   --player-height: 88px;
-  padding-bottom: calc(var(--player-height) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--player-height) + var(--embed-height, 0px) + env(safe-area-inset-bottom));
   background: #101e3b;
 }
 .music-page main {
@@ -150,7 +150,7 @@
 .suno-track {
   width: min(92%, 720px);
   margin: auto;
-  padding: 0.7rem 0 1rem;
+  padding-top: 6px;
 }
 .suno-track a {
   flex-shrink: 0;
@@ -161,11 +161,11 @@
 }
 .suno-track iframe {
   width: 100%;
-  height: min(185px, 32dvh);
+  height: calc(var(--embed-height) - 48px);
   border-radius: 12px;
 }
 .music-page:has(.suno-track) {
-  --player-height: 266px;
+  --embed-height: calc(48px + min(185px, 32dvh));
 }
 .track-featured {
   display: flex;

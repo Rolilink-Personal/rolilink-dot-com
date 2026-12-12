@@ -89,7 +89,7 @@ export function MusicPlayer({
         }}
         onEnded={() => advance(1)}
       />
-      {embed ? (
+      {embed && (
         <div className="suno-track">
           <div className="flex items-center gap-3">
             <strong className="truncate mr-auto">{embed.title}</strong>
@@ -107,95 +107,103 @@ export function MusicPlayer({
             allow="autoplay"
           />
         </div>
-      ) : (
-        <div className="music-console wrap">
-          <div className="queued">
-            <img alt="" src={"/images/songs/" + current.sunoId + ".jpeg"} />
-            <div className="min-w-0">
-              <div className="listening">
-                {requested && (
-                  <span aria-hidden className="levels">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                )}
-                {failed ? "Audio unavailable" : requested ? "Now playing" : "Background music"}
-              </div>
-              <a
-                className="track-link"
-                href={"https://suno.com/song/" + current.sunoId}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Open on Suno"
-              >
-                <strong className="truncate">{current.title}</strong>
-                <ArrowUpRight size={14} />
-              </a>
+      )}
+      <div className="music-console wrap">
+        <div className="queued">
+          <img alt="" src={"/images/songs/" + current.sunoId + ".jpeg"} />
+          <div className="min-w-0">
+            <div className="listening">
+              {requested && (
+                <span aria-hidden className="levels">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              )}
+              {failed
+                ? "Audio unavailable"
+                : requested
+                  ? "Now playing"
+                  : embed
+                    ? "Paused"
+                    : "Background music"}
             </div>
-          </div>
-          <div className="transport">
-            <button aria-label="Previous track" onClick={() => advance(-1)}>
-              <SkipBack size={18} fill="currentColor" />
-            </button>
-            <button
-              className="listen"
-              aria-label={requested ? "Pause background music" : "Play background music"}
-              onClick={() => onRequest(!requested)}
+            <a
+              className="track-link"
+              href={"https://suno.com/song/" + current.sunoId}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open on Suno"
             >
-              {requested ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
-            </button>
-            <button aria-label="Next track" onClick={() => advance(1)}>
-              <SkipForward size={18} fill="currentColor" />
-            </button>
-          </div>
-          <div className="timeline">
-            <span>{clock(elapsed)}</span>
-            <input
-              type="range"
-              aria-label="Seek"
-              min={0}
-              max={duration || 1}
-              step=".1"
-              value={elapsed}
-              disabled={!duration}
-              aria-valuetext={clock(elapsed)}
-              style={{ backgroundSize: (100 * elapsed) / (duration || 1) + "% 100%" }}
-              onChange={(e) => {
-                ref.current!.currentTime = Number(e.target.value)
-                setElapsed(Number(e.target.value))
-              }}
-            />
-            <span>{duration ? clock(duration) : current.duration}</span>
-          </div>
-          <div className="volume">
-            <button
-              aria-label={muted || !volume ? "Unmute" : "Mute"}
-              onClick={() => {
-                if (!volume) setVolume(0.22)
-                setMuted(volume > 0 && !muted)
-              }}
-            >
-              {muted || !volume ? <VolumeX size={19} /> : <Volume2 size={19} />}
-            </button>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step=".01"
-              aria-label="Volume"
-              value={muted ? 0 : volume}
-              style={{ backgroundSize: (muted ? 0 : volume * 100) + "% 100%" }}
-              onChange={(e) => {
-                setMuted(false)
-                setVolume(Number(e.target.value))
-              }}
-            />
+              <strong className="truncate">{current.title}</strong>
+              <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
-      )}
+        <div className="transport">
+          <button aria-label="Previous track" onClick={() => advance(-1)}>
+            <SkipBack size={18} fill="currentColor" />
+          </button>
+          <button
+            className="listen"
+            aria-label={requested ? "Pause background music" : "Play background music"}
+            onClick={() => {
+              if (embed) closeEmbed()
+              onRequest(!requested)
+            }}
+          >
+            {requested ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+          </button>
+          <button aria-label="Next track" onClick={() => advance(1)}>
+            <SkipForward size={18} fill="currentColor" />
+          </button>
+        </div>
+        <div className="timeline">
+          <span>{clock(elapsed)}</span>
+          <input
+            type="range"
+            aria-label="Seek"
+            min={0}
+            max={duration || 1}
+            step=".1"
+            value={elapsed}
+            disabled={!duration}
+            aria-valuetext={clock(elapsed)}
+            style={{ backgroundSize: (100 * elapsed) / (duration || 1) + "% 100%" }}
+            onChange={(e) => {
+              ref.current!.currentTime = Number(e.target.value)
+              setElapsed(Number(e.target.value))
+            }}
+          />
+          <span>{duration ? clock(duration) : current.duration}</span>
+        </div>
+        <div className="volume">
+          <button
+            aria-label={muted || !volume ? "Unmute" : "Mute"}
+            onClick={() => {
+              if (!volume) setVolume(0.22)
+              setMuted(volume > 0 && !muted)
+            }}
+          >
+            {muted || !volume ? <VolumeX size={19} /> : <Volume2 size={19} />}
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step=".01"
+            aria-label="Volume"
+            value={muted ? 0 : volume}
+            style={{ backgroundSize: (muted ? 0 : volume * 100) + "% 100%" }}
+            onChange={(e) => {
+              setMuted(false)
+              setVolume(Number(e.target.value))
+            }}
+          />
+        </div>
+      </div>
     </aside>
   )
 }

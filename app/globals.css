@@ -188,14 +188,9 @@ html {
 .text-link svg {
   width: 18px;
   height: 18px;
-  transition: transform 0.24s;
 }
 .action:hover {
   translate: 0 -3px;
-}
-.action:hover svg,
-.text-link:hover svg {
-  transform: translate(2px, -2px);
 }
 .chip {
   min-height: 42px;
@@ -212,9 +207,11 @@ html {
 .text-link {
   font-size: 0.96rem;
   gap: 0.52rem;
+  color: var(--accent);
+  transition: color 0.18s;
 }
 .text-link:hover {
-  color: var(--accent);
+  color: #1348c6;
 }
 .stretched::after {
   content: "";
@@ -586,9 +583,6 @@ html {
   box-shadow: 0 8px 25px #1f4c9d09;
   border-radius: 20px;
   background: white;
-}
-.text-link {
-  color: var(--accent);
 }
 .feature .art {
   min-width: 0;

@@ -8,6 +8,7 @@ import {
   Music,
   Languages,
   Trophy,
+  Cat,
   Sparkles,
   BriefcaseBusiness,
   ChevronDown,
@@ -65,6 +66,9 @@ export default function HomeClient({ posts }: { posts: BlogPostMeta[] }) {
                 </span>
                 <span>
                   <Trophy /> FC Barcelona fan
+                </span>
+                <span>
+                  <Cat aria-hidden="true" /> Dad to a black cat
                 </span>
               </div>
               <div className="flex gap-6 items-center">

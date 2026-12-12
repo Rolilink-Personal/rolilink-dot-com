@@ -47,16 +47,6 @@
 .foot-contact > div {
   margin-top: 0.45rem;
 }
-.foot-contact > a svg,
-.foot-base a svg {
-  transition: transform 0.24s;
-}
-.foot-contact > a:hover svg {
-  transform: translate(2px, -2px);
-}
-.foot-base a:hover svg {
-  transform: translateY(-3px);
-}
 .foot-base {
   border-top: 1px solid #c3dbff30;
   display: flex;

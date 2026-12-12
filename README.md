@@ -40,8 +40,10 @@ The collection pages have individual video controls.
 
 The music library reads the track list from `content/songs.ts`. Place an authorized MP3
 in `public/music/<sunoId>.mp3` and rebuild to include it in the background queue.
-Songs without local audio use the Suno embed. Background music stops when visitors
-leave the page. If autoplay is unavailable, use Play in the bottom bar.
+Songs without local audio open in a Suno player above the bottom bar. Opening Suno
+pauses the queue. Press Play in the bar to close Suno and resume the queue.
+Background music stops when visitors leave the page. If autoplay is unavailable,
+use Play in the bottom bar.
 
 ## Local blog editor
 

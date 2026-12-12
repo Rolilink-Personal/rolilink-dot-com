@@ -116,14 +116,27 @@ test.describe("public pages (prod build)", () => {
     await expect(tracks).toHaveCount(3)
     await expect(tracks.first().getByRole("heading")).toHaveText("Gitgologic")
     await page.getByRole("searchbox").fill("Chimbombó (Trap Remix)")
+    await tracks.getByRole("button").click()
+    await expect(page.locator(".track-link strong")).toHaveText("Chimbombó (Trap Remix)")
+    await expect(page.locator("audio")).toHaveAttribute(
+      "src",
+      "/music/1b6be42f-cb12-4f4b-bd0c-4f4c22df58d8.mp3",
+    )
+    await expect(page.locator("audio")).toHaveJSProperty("paused", false)
+    await expect(page.locator(".suno-track iframe")).toHaveCount(0)
+    await page.getByRole("searchbox").fill("The Monster Inside (RolilinkBeatz JRock Remix)")
     await expect(tracks).toHaveCount(1)
     await tracks.getByRole("button").click()
     await expect(page.locator(".suno-track iframe")).toHaveAttribute(
       "src",
-      "https://suno.com/embed/1b6be42f-cb12-4f4b-bd0c-4f4c22df58d8",
+      "https://suno.com/embed/661f7b1a-330d-433d-87af-993ea2026f2c",
     )
     await expect(page.locator("audio")).toHaveJSProperty("paused", true)
-    await page.getByLabel("Close Suno player").click()
+    await expect(page.getByLabel("Next track")).toBeInViewport()
+    await page.getByLabel("Play background music").click()
+    await expect(page.locator(".suno-track iframe")).toHaveCount(0)
+    await expect(page.locator("audio")).toHaveJSProperty("paused", false)
+    await expect(page.locator(".track-link strong")).toHaveText("Chimbombó (Trap Remix)")
 
     await expectHeaderNav(page)
     await expectFooter(page)
@@ -200,7 +213,7 @@ test("background music keeps playing across search and genre changes", async ({ 
   await player.getByLabel("Seek").press("ArrowRight")
   await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0)
   await player.getByLabel("Next track").click()
-  await expect(player.getByText("My Inner Demons (Beep Bop, Snapped Version)")).toBeVisible()
+  await expect(player.getByText("Chimbombó (Trap Remix)")).toBeVisible()
   await expect(audio).toHaveJSProperty("paused", false)
   await player.getByLabel("Previous track").click()
   await expect(player.getByText("Gitgologic")).toBeVisible()

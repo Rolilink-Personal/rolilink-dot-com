@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Articles - Rolando Perez",
-  description: "A collection of my thoughts and insights in engineering and more",
+  description: "Notes on coding agents, AI engineering, verification, and local models.",
 }
 
 export default function BlogPage() {

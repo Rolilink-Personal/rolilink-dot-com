@@ -1,3 +1,5 @@
+import { compilePost } from "@/lib/compile-post"
+import { editorAllowed } from "@/lib/local-editor"
 import { NextRequest, NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
@@ -7,12 +9,8 @@ import { VALID_SLUG, frontmatterSchema } from "@/lib/slug"
 const MAX_BODY_BYTES = 1024 * 1024 // 1MB
 
 export async function POST(request: NextRequest) {
-  if (process.env.NODE_ENV !== "development") {
-    return NextResponse.json({ error: "Not available in production" }, { status: 403 })
-  }
-
-  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
-    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  if (!editorAllowed(request)) {
+    return NextResponse.json({ error: "Local development only" }, { status: 403 })
   }
 
   try {
@@ -29,7 +27,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
     }
 
-    const { source, slug } = (body ?? {}) as { source?: unknown; slug?: unknown }
+    const { source, slug, create } = (body ?? {}) as { source?: unknown; slug?: unknown; create?: boolean }
 
     if (!source || typeof source !== "string") {
       return NextResponse.json({ error: "Missing source" }, { status: 400 })
@@ -40,21 +38,27 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate slug format (prevent path traversal)
-    if (!VALID_SLUG.test(slug)) {
+    if (slug === "new" || !VALID_SLUG.test(slug)) {
       return NextResponse.json(
         { error: "Invalid slug format. Use only lowercase letters, numbers, and hyphens." },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     // Validate frontmatter
-    const { data: frontmatter } = matter(source)
+    const { data: frontmatter, content } = matter(source)
     const parsed = frontmatterSchema.safeParse(frontmatter)
 
     if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid frontmatter", issues: parsed.error.issues }, { status: 400 })
+    }
+
+    try {
+      await compilePost(content)
+    } catch (error) {
       return NextResponse.json(
-        { error: "Invalid frontmatter", issues: parsed.error.issues },
-        { status: 400 }
+        { error: error instanceof Error ? error.message : "Check MDX syntax" },
+        { status: 400 },
       )
     }
 
@@ -65,13 +69,23 @@ export async function POST(request: NextRequest) {
     }
 
     const filePath = path.join(blogDir, `${slug}.mdx`)
-    fs.writeFileSync(filePath, source, "utf-8")
+    if (create === false && !fs.existsSync(filePath)) {
+      return NextResponse.json({ error: "This post was removed. Save it as a new post." }, { status: 409 })
+    }
+    try {
+      fs.writeFileSync(filePath, source, { encoding: "utf-8", flag: create === false ? "w" : "wx" })
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+        return NextResponse.json({ error: "That slug is already taken. Choose another." }, { status: 409 })
+      }
+      throw error
+    }
 
     return NextResponse.json({ success: true, slug })
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to save post" },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

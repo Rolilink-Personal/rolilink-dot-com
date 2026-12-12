@@ -1,0 +1,63 @@
+.music-wave {
+  position: absolute;
+  pointer-events: none;
+  width: 35%;
+  left: 12%;
+  top: 7%;
+  height: 32%;
+  color: #1256cf;
+  mask-image: linear-gradient(90deg, transparent, black 23%, black 77%, transparent);
+}
+
+.wave-pulse {
+  transform-origin: 50% 50%;
+}
+@media (min-width: 768px) {
+  .studio .page-film::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    background: radial-gradient(ellipse 27% 35% at 28% 22%, #eff6ff9c, transparent);
+  }
+  .music-wave {
+    z-index: 1;
+  }
+}
+@media (max-width: 767px) {
+  .music-wave {
+    color: #d4f4ff;
+    opacity: 0.8;
+    left: 2%;
+    width: 46%;
+    top: 8%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .music-wave path {
+    animation: synth-wave 4.8s linear infinite;
+  }
+  .wave-pulse {
+    animation: synth-pulse 1.94s ease-in-out infinite;
+  }
+  @keyframes synth-wave {
+    to {
+      transform: translateX(160px);
+    }
+  }
+  @keyframes synth-pulse {
+    0%,
+    100% {
+      transform: scaleY(0.55);
+    }
+    12% {
+      transform: scaleY(1);
+    }
+    42% {
+      transform: scaleY(0.45);
+    }
+    60% {
+      transform: scaleY(0.83);
+    }
+  }
+}

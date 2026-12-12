@@ -1,3 +1,4 @@
+import { editorAllowed } from "@/lib/local-editor"
 import { NextRequest, NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
@@ -9,12 +10,8 @@ const MAX_SIZE = 10 * 1024 * 1024 // 10MB
 const MAX_WIDTH = 1400
 
 export async function POST(request: NextRequest) {
-  if (process.env.NODE_ENV !== "development") {
-    return NextResponse.json({ error: "Not available in production" }, { status: 403 })
-  }
-
-  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
-    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  if (!editorAllowed(request)) {
+    return NextResponse.json({ error: "Local development only" }, { status: 403 })
   }
 
   try {
@@ -28,15 +25,12 @@ export async function POST(request: NextRequest) {
     if (!ALLOWED_TYPES.includes(file.type)) {
       return NextResponse.json(
         { error: `Invalid file type. Allowed: ${ALLOWED_TYPES.join(", ")}` },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     if (file.size > MAX_SIZE) {
-      return NextResponse.json(
-        { error: "File too large. Maximum size is 10MB." },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: "File too large. Maximum size is 10MB." }, { status: 400 })
     }
 
     const buffer = Buffer.from(await file.arrayBuffer())
@@ -77,7 +71,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to upload image" },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

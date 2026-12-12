@@ -1,10 +1,18 @@
-import { redirect } from "next/navigation"
-import { NewPostClient } from "./new-post-client"
+import { requireLocalEditor } from "@/lib/local-editor"
+import { MdxEditor } from "../components/mdx-editor"
 
-export default function NewPostPage() {
-  if (process.env.NODE_ENV !== "development") {
-    redirect("/")
-  }
-
-  return <NewPostClient />
+export default async function NewPostPage() {
+  await requireLocalEditor()
+  return (
+    <MdxEditor
+      initial={{
+        title: "",
+        excerpt: "",
+        date: new Date().toLocaleDateString("sv-SE", { timeZone: "America/Panama" }),
+        category: "AI Engineering",
+        draft: true,
+        content: "",
+      }}
+    />
+  )
 }

@@ -25,6 +25,11 @@ export interface BlogPost extends BlogPostMeta {
   content: string
 }
 
+function normalize(data: Record<string, unknown>) {
+  const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date
+  return { ...data, date } as BlogPostFrontmatter
+}
+
 function calculateReadTime(content: string): string {
   const wordsPerMinute = 200
   const words = content.trim().split(/\s+/).length
@@ -44,7 +49,7 @@ export function getAllPosts(): BlogPostMeta[] {
     const filePath = path.join(BLOG_DIR, filename)
     const fileContent = fs.readFileSync(filePath, "utf-8")
     const { data, content } = matter(fileContent)
-    const frontmatter = data as BlogPostFrontmatter
+    const frontmatter = normalize(data)
 
     return {
       ...frontmatter,
@@ -73,7 +78,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
   const fileContent = fs.readFileSync(filePath, "utf-8")
   const { data, content } = matter(fileContent)
-  const frontmatter = data as BlogPostFrontmatter
+  const frontmatter = normalize(data)
 
   const isDev = process.env.NODE_ENV === "development"
   if (!isDev && frontmatter.draft) {
@@ -97,18 +102,4 @@ export function getAllSlugs(): string[] {
     .readdirSync(BLOG_DIR)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.mdx$/, ""))
-}
-
-export function getRawPostSource(slug: string): string | null {
-  if (!VALID_SLUG.test(slug)) {
-    return null
-  }
-
-  const filePath = path.join(BLOG_DIR, `${slug}.mdx`)
-
-  if (!fs.existsSync(filePath)) {
-    return null
-  }
-
-  return fs.readFileSync(filePath, "utf-8")
 }

@@ -18,11 +18,9 @@ export function MermaidDiagram({ chart, caption, theme = "default" }: MermaidDia
 
     async function render() {
       try {
-        const { renderMermaid, THEMES } = await import("beautiful-mermaid")
-        // 0.1.x dropped the `theme` render option in favour of explicit DiagramColors;
-        // resolve the requested name against THEMES (names it doesn't ship, e.g.
-        // "default", fall through to the library's own defaults as before).
-        const result = await renderMermaid(chart, THEMES[theme])
+        const { renderMermaidSVG, THEMES } = await import("beautiful-mermaid")
+        const result = renderMermaidSVG(chart, { ...THEMES[theme], font: "sans-serif" })
+        setError(null)
         if (!cancelled) {
           setSvg(result)
           setLoading(false)
@@ -65,9 +63,7 @@ export function MermaidDiagram({ chart, caption, theme = "default" }: MermaidDia
         className="flex justify-center bg-white rounded-lg border border-gray-200 p-6 overflow-x-auto"
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      {caption && (
-        <p className="text-sm text-gray-500 text-center mt-3 italic">{caption}</p>
-      )}
+      {caption && <p className="text-sm text-gray-500 text-center mt-3 italic">{caption}</p>}
     </div>
   )
 }

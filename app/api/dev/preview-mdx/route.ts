@@ -1,17 +1,13 @@
+import { editorAllowed } from "@/lib/local-editor"
 import { NextRequest, NextResponse } from "next/server"
-import { compile } from "@mdx-js/mdx"
+import { compilePost } from "@/lib/compile-post"
 import matter from "gray-matter"
-import remarkGfm from "remark-gfm"
 
 const MAX_BODY_BYTES = 1024 * 1024 // 1MB
 
 export async function POST(request: NextRequest) {
-  if (process.env.NODE_ENV !== "development") {
-    return NextResponse.json({ error: "Not available in production" }, { status: 403 })
-  }
-
-  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
-    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  if (!editorAllowed(request)) {
+    return NextResponse.json({ error: "Local development only" }, { status: 403 })
   }
 
   try {
@@ -36,19 +32,12 @@ export async function POST(request: NextRequest) {
 
     const { data: frontmatter, content } = matter(source)
 
-    const compiled = await compile(content, {
-      outputFormat: "function-body",
-      remarkPlugins: [remarkGfm],
-    })
-
-    return NextResponse.json({
-      code: String(compiled),
-      frontmatter,
-    })
+    const compiled = await compilePost(content)
+    return NextResponse.json({ ...compiled, frontmatter })
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to compile MDX" },
-      { status: 500 }
+      { status: 400 },
     )
   }
 }

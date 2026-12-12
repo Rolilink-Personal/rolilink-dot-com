@@ -1,4 +1,5 @@
-import { Linkedin, ExternalLink } from "lucide-react"
+import { ExternalLink } from "lucide-react"
+import { Linkedin } from "@/components/social-links"
 
 interface LinkedInEmbedProps {
   postUrl: string

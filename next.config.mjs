@@ -3,7 +3,7 @@ import crypto from 'crypto'
 // Per-boot dev token for the /api/dev/** editor endpoints.
 // Generated once per dev-server boot; inlined into client bundles via `env` below.
 if (process.env.NODE_ENV === 'development') {
-  process.env.BLOG_DEV_TOKEN = crypto.randomUUID()
+  process.env.BLOG_DEV_TOKEN ||= crypto.randomUUID()
   console.log(`[blog-dev] editor API token: ${process.env.BLOG_DEV_TOKEN}`)
 }
 
@@ -34,8 +34,9 @@ const CSP = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false,
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
     unoptimized: true,

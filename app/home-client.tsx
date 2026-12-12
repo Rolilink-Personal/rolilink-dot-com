@@ -1,886 +1,207 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
+import { useState, useEffect } from "react"
+import Link from "next/link"
 import {
-  Mail,
-  Calendar,
-  ExternalLink,
-  File,
-  Linkedin,
-  BriefcaseBusiness,
+  ArrowRight,
+  FileText,
+  Music,
   Languages,
-  GraduationCap,
-  User,
-  Flag,
   Trophy,
   Sparkles,
-  Music,
-  Globe,
-  Link,
-  Wrench,
+  BriefcaseBusiness,
+  ChevronDown,
 } from "lucide-react"
-import { siGithub } from "simple-icons"
-import { jobExperience, skills as jobSkills, aiSkills } from "@/content/work-experience"
-import { useState, useRef, useEffect } from "react"
-import { useLatestThoughts } from "@/hooks/use-latest-thoughts"
-import { ArticleCard, VideoCard, SlidesCard } from "@/components/latest-thought-cards"
-import NextLink from "next/link"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { SocialLinks } from "@/components/social-links"
+import { ThoughtCard } from "@/components/latest-thought-cards"
+import { latestThoughts } from "@/lib/latest-thoughts"
+import { jobExperience, skills, aiSkills, type JobExperience } from "@/content/work-experience"
 import type { BlogPostMeta } from "@/lib/blog"
 
-function GitHubIcon({ className }: { className?: string }) {
+import { HomeHero, resume } from "@/components/home-hero"
+import { Interests } from "@/components/interests"
+import { Film } from "@/components/motion"
+import "./home.css"
+
+export default function HomeClient({ posts }: { posts: BlogPostMeta[] }) {
+  const items = latestThoughts(posts)
   return (
-    <svg
-      role="img"
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      fill="currentColor"
-    >
-      <path d={siGithub.path} />
-    </svg>
-  )
-}
-
-interface HomeClientProps {
-  posts: BlogPostMeta[]
-}
-
-export default function HomeClient({ posts }: HomeClientProps) {
-  const latestContent = useLatestThoughts(posts)
-
-  const [isMobile, setIsMobile] = useState(false)
-  const [activeJobIndex, setActiveJobIndex] = useState(0)
-
-  useEffect(() => {
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-
-    checkIfMobile()
-    window.addEventListener("resize", checkIfMobile)
-
-    return () => {
-      window.removeEventListener("resize", checkIfMobile)
-    }
-  }, [])
-
-  useEffect(() => {
-    const handleJobVisible = (e: Event) => {
-      setActiveJobIndex(Number.parseInt((e as CustomEvent).detail))
-    }
-
-    window.addEventListener("job-visible", handleJobVisible)
-
-    return () => {
-      window.removeEventListener("job-visible", handleJobVisible)
-    }
-  }, [])
-
-  return (
-    <div className="min-h-screen bg-white">
-      <Header />
-
-      {/* Hero Section */}
-      <section id="home" className="px-0 py-20 w-full bg-blue-50">
-        <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto px-6">
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 leading-tight">
-                Hey, I'm Rolando,
-                <br />
-                <span className="text-blue-500">Full Stack Engineer</span> diving into <span className="text-blue-500">AI Engineering</span>
-              </h1>
-              <p className="text-lg text-gray-600 max-w-lg">
-                Full Stack Engineer with 12+ years under my belt, working with TypeScript, React & Node.js among other stacks.
-                Right now I'm completely absorbed in AI Engineering—focusing on building agentic systems.
+    <div className="home">
+      <Header home />
+      <main>
+        <HomeHero />
+        <Interests />
+        <section id="blog" className="wrap band">
+          <div className="flex items-center justify-between gap-2 mb-8">
+            <h2>Latest thoughts</h2>
+            <Link href="/blog" className="text-link">
+              All articles <ArrowRight />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {items.map((item) => (
+              <ThoughtCard key={item.href} item={item} />
+            ))}
+          </div>
+        </section>
+        <section id="about" className="interlude">
+          <div className="wrap duo band">
+            <Film name="skyline" />
+            <div className="profile">
+              <h2>About me</h2>
+              <p className="lead">
+                I’m based in Panama City. I’ve spent over 12 years building web apps with TypeScript, React,
+                and Node.js, from early prototypes to products used by thousands of people. Today I’m
+                especially interested in how teams can trust the code their agents write.
               </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button asChild size="lg" className="bg-blue-500 hover:bg-blue-600">
-                <a href="mailto:me@rolilink.com?subject=Let's%20connect">
-                  <Mail className="w-4 h-4 mr-2" />
-                  Say Hello
+              <div className="facts">
+                <a href="https://cmgx.io/">
+                  <BriefcaseBusiness /> Senior Frontend Engineer at Capital Markets Gateway
                 </a>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <a
-                  href="https://drive.google.com/uc?export=download&id=1DM0vFiZBQmPtNNY9vHwnirCW4bmWEnFo"
-                  download
-                >
-                  <File className="w-4 h-4 mr-2" />
-                  View Resume
+                <span>
+                  <Languages /> Spanish and English
+                </span>
+                <span>
+                  <Trophy /> FC Barcelona fan
+                </span>
+              </div>
+              <div className="flex gap-6 items-center">
+                <a href={resume} className="text-link" download>
+                  View resume <FileText />
                 </a>
-              </Button>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="relative z-10">
-              <img
-                src="/images/rolando-illustration.png"
-                alt="Rolando Perez Illustration"
-                className="w-full max-w-md mx-auto"
-              />
-            </div>
-            {/* Simple Floating Tech Icons */}
-            <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute top-20 left-1/4 w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-1">
-                <img src="/icons/react.svg" alt="React" className="w-8 h-8" />
-              </div>
-              <div className="absolute top-12 left-16 w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-2">
-                <img src="/icons/typescript.svg" alt="TypeScript" className="w-8 h-8" />
-              </div>
-              <div className="absolute top-48 left-[20%] w-12 h-12 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-3">
-                <img src="/icons/nodejs.svg" alt="Node.js" className="w-8 h-8" />
-              </div>
-              <div className="absolute top-[32%] right-2 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-4">
-                <img src="/icons/tailwind.svg" alt="Tailwind CSS" className="w-6 h-6" />
-              </div>
-              <div className="absolute top-1/2 right-4 transform -translate-y-1/2 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-5">
-                <img src="/icons/claude.svg" alt="Claude AI" className="w-6 h-6" />
-              </div>
-              <div className="absolute top-20 right-12 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-6">
-                <img src="/icons/jest.svg" alt="Jest" className="w-6 h-6" />
-              </div>
-              <div className="absolute top-1/3 left-12 transform -translate-x-1/2 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-30 animate-float-7">
-                <img src="/icons/material-ui.svg" alt="Material UI" className="w-6 h-6" />
-              </div>
-              <div className="absolute top-40 right-20 w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center z-5 animate-float-8">
-                <img src="/icons/mcp.svg" alt="MCP" className="w-6 h-6" />
+                <SocialLinks />
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Latest Content Section */}
-      <section id="blog" className="px-6 py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">
-              LATEST THOUGHTS
-            </h2>
-            <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-              What I've been sharing lately
-            </p>
+        </section>
+        <Experience />
+        <section className="interlude">
+          <div className="wrap duo py-10">
+            <div>
+              <h2>Making music with AI</h2>
+              <p className="lead">
+                Outside of work, I experiment with Suno. Sometimes I write the lyrics myself, sometimes I get
+                help from a language model. Then I give Suno a direction and see where it takes the song.
+              </p>
+              <Link className="action primary mt-6" href="/ai-music">
+                <Music />
+                Listen to my tracks
+              </Link>
+            </div>
+            <Film name="studio" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
-            {latestContent.map((content, index) => {
-              if (content.type === "post") return <ArticleCard key={index} {...content} />
-              if (content.type === "video") return <VideoCard key={index} {...content} />
-              return <SlidesCard key={index} {...content} />
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* About Me Section */}
-      <section id="about" className={`px-6 ${isMobile ? "py-20" : "pt-20 pb-0"} bg-blue-50`}>
-        <div className="max-w-6xl mx-auto">
-          {isMobile ? (
-            <div className="text-center">
-              <div className="mb-8">
-                <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</h2>
-                <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                  Over a Decade Building Full Stack Web Applications
-                </p>
-                <div className="mb-4 relative w-64 mx-auto">
-                  <img
-                    src="/images/rolando-portrait.png"
-                    alt="Rolando Perez"
-                    className="w-full object-cover rounded-2xl"
-                  />
-                </div>
-                <p className="text-gray-600 leading-relaxed text-sm mb-6">
-                  Full Stack Engineer with over 10 years of experience developing web applications across different company sizes—from startup MVPs to large-scale enterprise systems serving thousands of users. I've contributed both as part of remote agile teams and as an independent consultant. Now transitioning into AI Engineering, focusing on building intelligent coding tools and agents.
-                </p>
-              </div>
-
-              <div className="flex flex-col items-center gap-4 mt-8">
-                <NextLink
-                  href="https://cmgx.io/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2"
-                >
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-gray-100 p-2 rounded-full">
-                      <BriefcaseBusiness className="w-4 h-4 text-blue-600" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-gray-500 font-medium">Crafting Software At</div>
-                      <div className="text-sm text-gray-800">
-                        <div className="flex items-center">
-                          <p>
-                            <img src="/images/cmg-logo.png" alt="CMG Logo" className="w-4 h-4 mx-1 inline-block" />
-                            <span className="text-blue-500">Capital Markets Gateway</span>
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </NextLink>
-
-                <div className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2">
-                  <div className="flex items-center space-x-2">
-                    <div className="bg-gray-100 p-2 rounded-full">
-                      <User className="w-4 h-4 text-blue-500" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-gray-500 font-medium">Current Role</div>
-                      <div className="text-sm text-gray-800">
-                        <img src="/icons/react.svg" alt="React" className="w-4 h-4 inline-block mr-1 -mt-[1px]" />
-                        Senior Frontend Engineer
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col items-center space-y-4 mt-8 pt-4 pb-4 border-t border-gray-200">
-                <div className="flex items-center gap-4">
-                  <span className="text-gray-600 font-medium text-sm">Connect</span>
-                  <div className="flex space-x-3">
-                    <a
-                      href="https://linkedin.com/in/rolilink"
-                      className="text-gray-400 hover:text-blue-500 transition-colors"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Linkedin className="w-5 h-5" />
-                    </a>
-                    <a
-                      href="https://github.com/rolilink"
-                      className="text-gray-400 hover:text-gray-700 transition-colors"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <GitHubIcon className="w-5 h-5" />
-                    </a>
-                  </div>
-                </div>
-
-                <Button asChild className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3">
-                  <a
-                    href="https://drive.google.com/uc?export=download&id=1DM0vFiZBQmPtNNY9vHwnirCW4bmWEnFo"
-                    download
-                  >
-                    <File className="w-4 h-4 mr-2" />
-                    Check My Resume
-                  </a>
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-12 gap-8 items-start">
-              <div className="md:col-span-6 flex justify-start h-full items-end relative">
-                <img
-                  src="/images/rolando-portrait.png"
-                  alt="Rolando Perez"
-                  className="w-full max-w-lg object-cover rounded-2xl"
-                />
-
-                <InfoCard
-                  icon={<Languages className="w-4 h-4 text-green-500" />}
-                  title="Speaks"
-                  position="top-40 -left-12"
-                  zIndex="z-10"
-                >
-                  Spanish, English
-                </InfoCard>
-
-                <InfoCard
-                  icon={<GraduationCap className="w-4 h-4 text-purple-500" />}
-                  title="Geeking About"
-                  position="top-32 right-0"
-                  zIndex="z-20"
-                >
-                  AI Engineering
-                </InfoCard>
-
-                <InfoCard
-                  icon={<Trophy className="w-4 h-4 text-blue-600" />}
-                  title="Favorite Soccer Team"
-                  position="bottom-10 -left-4"
-                  zIndex="z-30"
-                >
-                  FC Barcelona
-                </InfoCard>
-
-                <InfoCard
-                  icon={<Flag className="w-4 h-4 text-red-500" />}
-                  title="Proud To Be"
-                  position="bottom-16 right-10"
-                  zIndex="z-40"
-                >
-                  Panamanian
-                </InfoCard>
-              </div>
-
-              <div className="md:col-span-6 space-y-4">
-                <div>
-                  <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">ABOUT ME</h2>
-                  <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                    Over a Decade Building Full Stack Web Applications
-                  </p>
-                  <p className="text-gray-600 leading-relaxed text-sm mb-6">
-                    Full Stack Engineer with over 10 years of experience developing web applications across different company sizes—from startup MVPs to large-scale enterprise systems serving thousands of users. I've contributed both as part of remote agile teams and as an independent consultant. Now transitioning into AI Engineering, focusing on building agentic systems.
-                  </p>
-                </div>
-
-                <div className="flex flex-col md:flex-row gap-4 mt-8">
-                  <NextLink
-                    href="https://cmgx.io/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2"
-                  >
-                    <div className="flex items-center space-x-2">
-                      <div className="bg-gray-100 p-2 rounded-full">
-                        <BriefcaseBusiness className="w-4 h-4 text-blue-600" />
-                      </div>
-                      <div>
-                        <div className="text-xs text-gray-500 font-medium">Crafting Software At</div>
-                        <div className="text-sm text-gray-800">
-                          <div className="flex items-center">
-                            <p>
-                              <img src="/images/cmg-logo.png" alt="CMG Logo" className="w-4 h-4 mx-1 inline-block" />
-                              <span className="text-blue-500">Capital Markets Gateway</span>
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </NextLink>
-
-                  <div className="bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:-translate-y-2">
-                    <div className="flex items-center space-x-2">
-                      <div className="bg-gray-100 p-2 rounded-full">
-                        <User className="w-4 h-4 text-blue-500" />
-                      </div>
-                      <div>
-                        <div className="text-xs text-gray-500 font-medium">Current Role</div>
-                        <div className="text-sm text-gray-800">
-                          <img src="/icons/react.svg" alt="React" className="w-4 h-4 inline-block mr-1 -mt-[1px]" />
-                          Senior Frontend Engineer
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 pt-4 pb-4 border-t border-gray-200">
-                  <div className="flex items-center gap-4">
-                    <span className="text-gray-600 font-medium text-sm">Connect</span>
-                    <div className="flex space-x-3">
-                      <a
-                        href="https://linkedin.com/in/rolilink"
-                        className="text-gray-400 hover:text-blue-500 transition-colors"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Linkedin className="w-5 h-5" />
-                      </a>
-                      <a
-                        href="https://github.com/rolilink"
-                        className="text-gray-400 hover:text-gray-700 transition-colors"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <GitHubIcon className="w-5 h-5" />
-                      </a>
-                    </div>
-                  </div>
-
-                  <Button asChild className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 mt-4 sm:mt-0">
-                    <a
-                      href="https://drive.google.com/uc?export=download&id=1DM0vFiZBQmPtNNY9vHwnirCW4bmWEnFo"
-                      download
-                    >
-                      <File className="w-4 h-4 mr-2" />
-                      Check My Resume
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Experience Timeline */}
-      <section id="experience" className="px-6 py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-12 gap-8">
-            <div className="md:col-span-5 col-span-12 relative">
-              <div className={isMobile ? "" : "sticky top-24"}>
-                <div className={`mb-8 ${isMobile ? "text-center" : ""}`}>
-                  <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">RECENT ROLES</h2>
-                  <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                    A snapshot of my recent experience
-                  </p>
-                </div>
-
-                {!isMobile && (
-                  <>
-                    <div className="flex flex-wrap gap-3 mb-10">
-                      {jobSkills.map((skill) => (
-                        <SkillTag
-                          key={skill.name}
-                          skill={skill.name}
-                          jobs={skill.jobs}
-                          importance={skill.importance}
-                        />
-                      ))}
-                    </div>
-
-                    <div>
-                      <div className="flex items-center mb-4">
-                        <Sparkles className="w-4 h-4 text-blue-500 mr-2" />
-                        <h3 className="text-lg font-semibold text-gray-900">AI tools I'm diving into</h3>
-                      </div>
-                      <div className="flex flex-wrap gap-3">
-                        {aiSkills.map((skill) => (
-                          <AISkillTag
-                            key={skill.name}
-                            skill={skill.name}
-                            importance={skill.importance}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <div className={isMobile ? "col-span-12" : "md:col-span-7"}>
-              <div className="space-y-8">
-                {jobExperience.map((job, index) => (
-                  <ExperienceCard
-                    key={index}
-                    jobIndex={index}
-                    activeJobIndex={activeJobIndex}
-                    isMobile={isMobile}
-                    {...job}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AI Music Section */}
-      <section className="px-6 md:py-2 py-8 bg-blue-50">
-        <div className="max-w-7xl mx-auto">
-          <div className={`${isMobile ? "text-center" : "grid lg:grid-cols-2 gap-12 items-center"}`}>
-            <div className={`space-y-6 ${isMobile ? "mb-8" : ""}`}>
-              <div className="space-y-4">
-                <h2 className="text-blue-500 font-medium text-xs uppercase tracking-wide mb-2">AI GENERATED MUSIC</h2>
-                <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
-                  Outside of work, I make the AI compose music
-                </p>
-                <p className="text-lg text-gray-600 max-w-lg">
-                  I enjoy experimenting with AI music using Suno. Sometimes I write the lyrics myself, sometimes I get help from LLMs. I give it direction, then let it do its thing. Here's what we've made together!
-                </p>
-              </div>
-              <div className={`flex ${isMobile ? "justify-center" : "flex-col sm:flex-row"} gap-4`}>
-                <NextLink href="/ai-music">
-                  <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white">
-                    <Music className="w-4 h-4 mr-2" />
-                    Listen to our latest jams
-                  </Button>
-                </NextLink>
-              </div>
-            </div>
-            <div className="relative">
-              <div className="relative z-10">
-                <img
-                  src="/images/ai-music-new-illustration.png"
-                  alt="AI Music Creation - Person with headphones and laptop"
-                  className={`${isMobile ? "w-64 mx-auto" : "w-full max-w-md mx-auto"}`}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
     </div>
   )
 }
 
-// Info Card Component
-function InfoCard({ icon, title, children, position, zIndex }: {
-  icon: React.ReactNode
-  title: string
-  children: React.ReactNode
-  position: string
-  zIndex: string
-}) {
-  const [isActive, setIsActive] = useState(false)
-
-  return (
-    <div
-      className={`absolute ${position} ${zIndex} bg-white p-3 rounded-lg shadow-md cursor-pointer transition-transform duration-300 ${isActive ? "transform -translate-y-2" : ""}`}
-      onMouseEnter={() => setIsActive(true)}
-      onMouseLeave={() => setIsActive(false)}
-    >
-      <div className="flex items-center space-x-2">
-        <div className="bg-gray-100 p-2 rounded-full">{icon}</div>
-        <div>
-          <div className="text-xs text-gray-500 font-medium">{title}</div>
-          <div className="text-sm text-gray-800">{children}</div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// Skill Tag Component
-function SkillTag({ skill, jobs, importance }: { skill: string; jobs: number[]; importance: string }) {
-  const [visibleJob, setVisibleJob] = useState(0)
-
-  const isHighlighted = visibleJob !== null && jobs.includes(visibleJob)
-
+function Experience() {
+  const [active, setActive] = useState(0)
   useEffect(() => {
-    const handleJobVisible = (e: Event) => {
-      const jobIndex = Number.parseInt((e as CustomEvent).detail)
-      setVisibleJob(jobIndex)
-    }
-
-    window.addEventListener("job-visible", handleJobVisible)
-
-    return () => {
-      window.removeEventListener("job-visible", handleJobVisible)
-    }
-  }, [])
-
-  const getTextSize = () => {
-    switch (importance) {
-      case "high":
-        return "text-lg font-semibold"
-      case "medium":
-        return "text-base font-medium"
-      case "small":
-      default:
-        return "text-sm"
-    }
-  }
-
-  return (
-    <span
-      className={`px-3 py-1 transition-colors duration-200 ${getTextSize()} ${
-        isHighlighted ? "bg-blue-700 text-white" : "text-gray-500"
-      }`}
-    >
-      {skill}
-    </span>
-  )
-}
-
-// AI Skill Tag Component
-function AISkillTag({ skill, importance }: { skill: string; importance: string }) {
-  const getTextSize = () => {
-    switch (importance) {
-      case "high":
-        return "text-lg font-semibold"
-      case "medium":
-        return "text-base font-medium"
-      case "small":
-      default:
-        return "text-sm"
-    }
-  }
-
-  return <span className={`px-3 py-1 text-gray-500 ${getTextSize()}`}>{skill}</span>
-}
-
-// Experience Card Component
-function ExperienceCard({
-  jobIndex,
-  title,
-  company,
-  period,
-  type,
-  logo,
-  color,
-  achievements,
-  skills,
-  links,
-  isMobile,
-  activeJobIndex,
-}: {
-  jobIndex: number
-  title: string
-  company: string
-  period: string
-  type: string
-  logo: string | React.ReactNode
-  color: string
-  achievements: string[]
-  skills: string[]
-  links?: { url: string; text: string; type: string }[]
-  isMobile: boolean
-  activeJobIndex: number
-}) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [isExpanded, setIsExpanded] = useState(false)
-  const [isClosing, setIsClosing] = useState(false)
-
-  const isCurrentJob = jobIndex === 0
-
-  const formatPeriod = (periodText: string) => {
-    if (isCurrentJob) return periodText
-    return periodText.replace(
-      /(January|February|March|April|May|June|July|August|September|October|November|December)/g,
-      (match) => match.substring(0, 3),
-    )
-  }
-
-  useEffect(() => {
-    if (isMobile) return
-
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            window.dispatchEvent(new CustomEvent("job-visible", { detail: jobIndex }))
-          }
-        })
+        for (const entry of entries)
+          if (entry.isIntersecting) setActive(Number(entry.target.getAttribute("data-job")))
       },
-      {
-        threshold: 0.5,
-        rootMargin: "-20% 0px -20% 0px",
-      },
+      { rootMargin: "-25% 0px -55%" },
     )
-
-    if (cardRef.current) {
-      observer.observe(cardRef.current)
-    }
-
-    return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current)
-      }
-    }
-  }, [jobIndex, isMobile])
-
-  const isActive = activeJobIndex === jobIndex
-
-  const toggleCard = () => {
-    if (!isMobile) return
-    if (isExpanded) {
-      setIsClosing(true)
-      setTimeout(() => {
-        setIsExpanded(false)
-        setIsClosing(false)
-      }, 300)
-    } else {
-      setIsExpanded(true)
-    }
-  }
-
-  const showDetails = !isMobile || isExpanded || isClosing
-
+    document.querySelectorAll("[data-job]").forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
   return (
-    <Card
-      ref={cardRef}
-      className={`hover:shadow-lg transition-shadow ${isMobile ? "cursor-pointer" : ""} ${isActive ? "ring-2 ring-blue-500" : ""}`}
-      onClick={toggleCard}
-    >
-      <CardContent className="p-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between mb-4">
-          <div className="flex items-center space-x-4 mb-4 md:mb-0">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl flex-shrink-0 overflow-hidden">
-              {typeof logo === "string" && logo.startsWith("/") ? (
-                <img src={logo || "/placeholder.svg"} alt={company} className="w-full h-full object-cover" />
-              ) : (
-                <div className={`w-full h-full ${color} flex items-center justify-center`}>{logo}</div>
-              )}
-            </div>
-            <div>
-              <h3 className="font-semibold text-gray-900 text-lg">{title}</h3>
-              <p className="text-gray-600 font-medium">{company}</p>
-              <p className="text-gray-500 text-sm">{type}</p>
-            </div>
+    <section id="experience" className="wrap band grid lg:grid-cols-[2fr_3fr] items-start gap-10">
+      <div className="lg:sticky top-24">
+        <h2>Recent roles</h2>
+        <div className="hidden lg:block mt-7">
+          <div className="flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <span key={skill.name} className="skill" data-active={skill.jobs.includes(active)}>
+                {skill.name}
+              </span>
+            ))}
           </div>
-          <div className="text-left md:text-right flex items-center">
-            {isCurrentJob ? (
-              <span className="bg-green-500 text-white text-xs px-3 py-1 rounded-md font-medium">Current</span>
-            ) : (
-              <div className="flex items-center text-gray-500 text-sm">
-                <Calendar className="w-4 h-4 mr-1" />
-                {formatPeriod(period)}
-              </div>
-            )}
-            {isMobile && (
-              <div className={`ml-2 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-gray-500"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </div>
-            )}
+          <h3 className="my-5 flex gap-2">
+            <Sparkles className="text-blue-600" /> My AI toolkit
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {aiSkills.map((skill) => (
+              <span className="skill" key={skill.name}>
+                {skill.name}
+              </span>
+            ))}
           </div>
         </div>
+      </div>
+      <div className="grid gap-5">
+        {jobExperience.map((job, index) => (
+          <Job key={job.period} job={job} index={index} active={index === active} />
+        ))}
+      </div>
+    </section>
+  )
+}
 
-        {showDetails && (
-          <div
-            className={`space-y-4 ${
-              isMobile
-                ? isClosing
-                  ? "animate-fadeOut mt-4 pt-4 border-t border-gray-100"
-                  : isExpanded
-                  ? "animate-fadeIn mt-4 pt-4 border-t border-gray-100"
-                  : ""
-                : ""
-            }`}
-          >
-            <div>
-              <h4 className="font-medium text-gray-900 mb-2 flex items-center">
-                <Trophy className="w-4 h-4 text-blue-500 mr-2" />
-                Key Achievements
-              </h4>
-              <ul className="space-y-2">
-                {achievements.map((achievement, index) => {
-                  const linkRegex = /\(link:\s*(https?:\/\/[^)]+)\)/
-                  const linkMatch = achievement.match(linkRegex)
-                  const linkUrl = linkMatch ? linkMatch[1] : null
-                  let textWithoutLink = achievement.replace(linkRegex, "").trim()
-                  let linkText: string | null = null
-                  if (linkUrl) {
-                    const prMatch = textWithoutLink.match(/PR #\d+:.*$/)
-                    if (prMatch) {
-                      linkText = prMatch[0].trim()
-                      textWithoutLink = textWithoutLink.replace(prMatch[0], "").trim()
-                    }
-                  }
-                  let prNumber: string | null = null
-                  let prTitle: string | null = null
-                  if (linkText) {
-                    const numberMatch = linkText.match(/PR #(\d+)/)
-                    if (numberMatch) {
-                      prNumber = numberMatch[0]
-                      prTitle = linkText
-                        .replace(numberMatch[0], "")
-                        .replace(/^:\s*/, "")
-                        .trim()
-                    } else {
-                      prTitle = linkText
-                    }
-                  }
-                  return (
-                    <li key={index} className="text-gray-600 text-sm flex items-start">
-                      <span className="text-blue-500 mr-2 mt-1">•</span>
-                      <span className="flex flex-wrap items-center gap-2">
-                        {textWithoutLink}
-                        {linkUrl && linkText && (
-                          <a
-                            href={linkUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center bg-white shadow px-2 py-1 rounded-md border mb-2 transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
-                          >
-                            <GitHubIcon className="w-3 h-3 mr-1 inline-block align-middle" />
-                            <span>
-                              {prNumber ? (
-                                <>
-                                  <strong>{prNumber}</strong>
-                                  {prTitle && `: ${prTitle}`}
-                                </>
-                              ) : (
-                                linkText
-                              )}
-                            </span>
-                          </a>
-                        )}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            {isMobile && (isExpanded || isClosing) && (
-              <div>
-                <h4 className="font-medium text-gray-900 mb-2 flex items-center">
-                  <Wrench className="w-4 h-4 text-blue-500 mr-2" />
-                  Skills Applied
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill, index) => (
-                    <span
-                      key={index}
-                      className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {links && links.length > 0 && (
-              <div>
-                <h4 className="font-medium text-gray-900 mb-2 flex items-center">
-                  <Link className="w-4 h-4 text-blue-500 mr-2" />
-                  Links
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {links.map((link, index) => (
-                    <a
-                      key={index}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-500 hover:text-blue-600 text-sm flex items-center"
-                    >
-                      {link.type === "github" ? (
-                        <GitHubIcon className="w-3 h-3 mr-1" />
-                      ) : (
-                        <Globe className="w-3 h-3 mr-1" />
-                      )}
-                      {link.text}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+function Job({ job, index, active }: { job: JobExperience; index: number; active: boolean }) {
+  const [expanded, setExpanded] = useState(false)
+  return (
+    <article data-job={index} data-active={active} className="surface job p-5 sm:p-7">
+      <div className="flex gap-4 items-start">
+        {job.logo.startsWith("/") ? (
+          <img src={job.logo} alt={job.company} className="size-12 rounded-xl object-cover" loading="lazy" />
+        ) : (
+          <span className="text-4xl">{job.logo}</span>
         )}
-
-        {isMobile && !isExpanded && (
-          <div className="mt-4 pt-4 border-t border-gray-100">
-            <div className="flex flex-wrap gap-2">
-              {skills.slice(0, 3).map((skill, index) => (
-                <span key={index} className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
-                  {skill}
-                </span>
-              ))}
-              {skills.length > 3 && (
-                <span className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full">
-                  +{skills.length - 3} more
-                </span>
-              )}
-            </div>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+        <div>
+          <h3 className="text-lg">{job.title}</h3>
+          <p>{job.company}</p>
+          <p className="text-sm muted mt-1">
+            {job.period} · {job.type}
+          </p>
+        </div>
+      </div>
+      <button
+        className="text-link mt-5 lg:hidden"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
+        {expanded ? "Hide" : "Show"} achievements <ChevronDown className={expanded ? "rotate-180" : ""} />
+      </button>
+      <div className={expanded ? "reveal" : "hidden lg:block"}>
+        <ul className="space-y-3 muted text-[15px] leading-relaxed my-5 pl-4 list-disc marker:text-blue-500">
+          {job.achievements.map((entry) => {
+            const [text, url] = entry.split(" (link: ")
+            const [summary, pr] = text.split("PR #")
+            return (
+              <li key={entry}>
+                {summary}
+                {url && (
+                  <a className="text-link" href={url.replace(/\)$/, "")}>
+                    PR #{pr}
+                  </a>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        <div className="flex flex-wrap gap-4">
+          {job.links.map((link) => (
+            <a key={link.url} href={link.url} className="text-link">
+              {link.text}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-wrap mt-4 gap-1 lg:hidden">
+        {(expanded ? job.skills : job.skills.slice(0, 3)).map((skill) => (
+          <span className="skill" key={skill}>
+            {skill}
+          </span>
+        ))}
+      </div>
+    </article>
   )
 }

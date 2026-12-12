@@ -1,22 +1,12 @@
-import { redirect, notFound } from "next/navigation"
-import { getRawPostSource } from "@/lib/blog"
-import { EditPostClient } from "./edit-post-client"
+import { notFound } from "next/navigation"
+import { requireLocalEditor } from "@/lib/local-editor"
+import { getPostBySlug } from "@/lib/blog"
+import { MdxEditor } from "../components/mdx-editor"
 
-interface EditPostPageProps {
-  params: Promise<{ slug: string }>
-}
-
-export default async function EditPostPage({ params }: EditPostPageProps) {
-  if (process.env.NODE_ENV !== "development") {
-    redirect("/")
-  }
-
+export default async function EditPage({ params }: { params: Promise<{ slug: string }> }) {
+  await requireLocalEditor()
   const { slug } = await params
-  const source = getRawPostSource(slug)
-
-  if (!source) {
-    notFound()
-  }
-
-  return <EditPostClient initialSource={source} slug={slug} />
+  const post = getPostBySlug(slug)
+  if (!post) notFound()
+  return <MdxEditor key={slug} initial={post} />
 }

@@ -1,12 +1,9 @@
-import { redirect } from "next/navigation"
+import { requireLocalEditor } from "@/lib/local-editor"
 import { getAllPosts } from "@/lib/blog"
 import { BlogListingClient } from "./blog-listing-client"
 
-export default function DevEditorPage() {
-  if (process.env.NODE_ENV !== "development") {
-    redirect("/")
-  }
-
+export default async function DevEditorPage() {
+  await requireLocalEditor()
   const posts = getAllPosts()
 
   return <BlogListingClient posts={posts} />

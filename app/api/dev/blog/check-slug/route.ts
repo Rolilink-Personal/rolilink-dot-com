@@ -1,13 +1,10 @@
+import { editorAllowed } from "@/lib/local-editor"
 import { NextRequest, NextResponse } from "next/server"
 import { getAllSlugs } from "@/lib/blog"
 
 export async function GET(request: NextRequest) {
-  if (process.env.NODE_ENV !== "development") {
-    return NextResponse.json({ error: "Not available in production" }, { status: 403 })
-  }
-
-  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
-    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  if (!editorAllowed(request)) {
+    return NextResponse.json({ error: "Local development only" }, { status: 403 })
   }
 
   const slug = request.nextUrl.searchParams.get("slug")

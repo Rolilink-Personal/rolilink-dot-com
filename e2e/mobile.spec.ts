@@ -43,4 +43,16 @@ test.describe("mobile navigation (375x812)", () => {
     await page.goto("/")
     await expect(page.getByText("Building high quality software is my passion")).toBeVisible()
   })
+
+  test("Suno playback keeps the background player accessible", async ({ page }) => {
+    await page.goto("/ai-music")
+    await page.getByRole("searchbox").fill("The Monster Inside (RolilinkBeatz JRock Remix)")
+    await page.locator(".track button").tap()
+    const player = page.getByRole("complementary", { name: "Music player" })
+    await expect(player.getByLabel("Play background music")).toBeInViewport()
+    await expect(player.getByLabel("Seek")).toBeInViewport()
+    await player.getByLabel("Close Suno player").tap()
+    await expect(player.locator("iframe")).toHaveCount(0)
+    await expect(player.getByText("Gitgologic")).toBeInViewport()
+  })
 })

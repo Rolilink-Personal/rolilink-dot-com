@@ -1,3 +1,4 @@
+import { editorAllowed } from "@/lib/local-editor"
 import { NextRequest, NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
@@ -7,12 +8,8 @@ import { VALID_SLUG } from "@/lib/slug"
 const BLOG_DIR = path.join(process.cwd(), "content", "blog")
 
 export async function POST(request: NextRequest) {
-  if (process.env.NODE_ENV !== "development") {
-    return NextResponse.json({ error: "Not available in production" }, { status: 403 })
-  }
-
-  if (request.headers.get("x-dev-token") !== process.env.BLOG_DEV_TOKEN) {
-    return NextResponse.json({ error: "Invalid dev token" }, { status: 403 })
+  if (!editorAllowed(request)) {
+    return NextResponse.json({ error: "Local development only" }, { status: 403 })
   }
 
   try {
@@ -69,7 +66,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to toggle featured" },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

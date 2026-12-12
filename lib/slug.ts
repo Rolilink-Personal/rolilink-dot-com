@@ -1,3 +1,4 @@
+import { interests } from "./interests"
 import { z } from "zod"
 
 /**
@@ -8,7 +9,7 @@ export const VALID_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 /** Categories offered by the public blog listing. */
 export const BLOG_CATEGORIES = [
-  "AI Engineering",
+  ...interests,
   "Remote Work",
   "Insights",
   "AI Powered Coding",
@@ -24,7 +25,7 @@ export const BLOG_CATEGORIES = [
  */
 const yamlDate = z.preprocess(
   (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
-  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD")
+  z.iso.date(),
 )
 
 export const frontmatterSchema = z.object({
@@ -44,6 +45,8 @@ export const frontmatterSchema = z.object({
  */
 export function generateSlug(title: string): string {
   return title
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")

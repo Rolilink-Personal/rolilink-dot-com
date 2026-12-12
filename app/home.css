@@ -1,0 +1,310 @@
+.opening {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  min-height: clamp(550px, 45vw, 745px);
+  background: #eff6ff;
+}
+.opening::before,
+.blueprint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#2864c91a 1px, transparent 1px), linear-gradient(90deg, #2864c91a 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 65% 80% at 24% 50%, transparent 29%, black 97%);
+}
+.opening > .wrap {
+  position: relative;
+}
+.intro-copy {
+  width: 46%;
+}
+.intro-copy h1 {
+  font-size: clamp(2.85rem, 4.7vw, 4.6rem);
+  font-weight: 790;
+  line-height: 1.17;
+  letter-spacing: -0.053em;
+  animation: appear 0.7s ease-out;
+}
+.intro-copy h1 span {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.065em;
+  color: var(--accent);
+}
+.intro-copy h1 svg {
+  position: absolute;
+  bottom: -0.22em;
+  width: 100%;
+  color: #679dff;
+}
+.intro-copy h1 path {
+  stroke-dasharray: 1;
+  animation: underline-name 0.72s 0.36s both;
+}
+@keyframes underline-name {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.home .intro-copy h2 {
+  font-size: clamp(1.4rem, 2.15vw, 2rem);
+  letter-spacing: -0.036em;
+  margin-top: 1.9rem;
+  line-height: 1.32;
+  font-weight: 680;
+}
+.intro-copy p {
+  font-size: clamp(1.06rem, 1.42vw, 1.25rem);
+  color: var(--sub);
+  text-wrap: balance;
+  line-height: 1.62;
+  max-width: 44ch;
+  margin: 1rem 0 1.85rem;
+}
+.scene {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 65%;
+}
+.scene .film-frame {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  mask-image: linear-gradient(90deg, transparent, #0002 15%, black 40%);
+}
+.scene video {
+  object-position: 61% 50%;
+}
+.blueprint {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  color: #144fbe;
+}
+.blueprint::before {
+  mask-image: radial-gradient(ellipse 30% 46% at 33% 28%, black 25%, transparent 80%);
+  background-size: 22px 22px;
+}
+.workflow,
+.tool-dial {
+  position: absolute;
+  overflow: visible;
+}
+.workflow {
+  width: 35%;
+  left: 16.5%;
+  top: 4%;
+  height: 52%;
+}
+.tool-dial {
+  width: 15%;
+  height: 30%;
+  top: 8%;
+  right: 7%;
+}
+.draft {
+  opacity: 0.52;
+  stroke-width: 0.85;
+}
+.draft-labels {
+  font: 600 15px var(--mono);
+  letter-spacing: 1.5px;
+}
+.node {
+  fill: #eff7ffcc;
+  stroke-width: 1.7;
+}
+.dial {
+  transform-origin: 0 0;
+}
+.blueprint-sheet {
+  opacity: 0;
+}
+.blueprint-sheet:first-of-type {
+  opacity: 1;
+}
+.blueprint-sheet:nth-of-type(2) {
+  --phase: -10s;
+}
+.blueprint-sheet:nth-of-type(3) {
+  --phase: -5s;
+}
+.workflow {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+.blueprint .trace {
+  stroke-width: 3.5;
+  stroke-dasharray: 1;
+}
+.signal {
+  stroke: #1564ff;
+  stroke-dasharray: 11 110;
+  stroke-dashoffset: 12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Three five-second drawings share one clock with their matching tool symbols. */
+  .blueprint-sheet,
+  .blueprint .trace {
+    animation: change-sheet 15s ease-in-out var(--phase, 0s) infinite;
+  }
+  .blueprint .trace {
+    animation-name: draw-detail;
+  }
+  .dial {
+    animation: rotate-dial 32s linear infinite;
+  }
+  .signal {
+    animation: route 2s linear infinite;
+  }
+  @keyframes change-sheet {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    3%,
+    30% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    33.333%,
+    96% {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes draw-detail {
+    0%,
+    3% {
+      stroke-dashoffset: 1;
+    }
+    17%,
+    33.333% {
+      stroke-dashoffset: 0;
+    }
+    35%,
+    100% {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes rotate-dial {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes route {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .opening,
+    .interlude {
+      view-timeline-name: --scroll;
+    }
+    :is(.opening, .interlude) video,
+    .blueprint,
+    .intro-copy {
+      animation: drift linear both;
+      animation-timeline: --scroll;
+      animation-range: exit 0% exit 100%;
+    }
+    .blueprint,
+    .intro-copy {
+      animation-name: glide;
+    }
+    @keyframes drift {
+      to {
+        transform: translateY(17%) scale(1.19);
+      }
+    }
+    @keyframes glide {
+      to {
+        transform: translateY(-16vh);
+        opacity: 0;
+      }
+    }
+  }
+}
+@media (min-width: 1920px) {
+  .scene {
+    width: calc(50% + 288px);
+  }
+  .scene video {
+    object-position: 61% 15%;
+  }
+}
+@media (min-width: 768px) and (max-width: 990px) {
+  .intro-copy .action {
+    padding-inline: 0.9rem;
+    font-size: 0.91rem;
+  }
+  .draft-labels {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 990px) {
+  .intro-copy h1 {
+    font-size: 4.75vw;
+  }
+  .home .intro-copy h2 {
+    font-size: 2.3vw;
+  }
+}
+@media (max-width: 767px) {
+  .opening {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .scene {
+    position: relative;
+    aspect-ratio: 1.32;
+    width: 100%;
+  }
+  .scene .film-frame {
+    mask-image: linear-gradient(transparent, black 8%);
+  }
+  .intro-copy {
+    text-align: center;
+    width: 100%;
+    padding-block: 2.6rem 1rem;
+  }
+  .intro-copy .actions {
+    justify-content: center;
+  }
+  .intro-copy h1 {
+    font-size: clamp(2rem, 9.6vw, 3.6rem);
+  }
+  .home .intro-copy h2 {
+    font-size: clamp(1.1rem, 5vw, 1.7rem);
+    margin-top: 1.3rem;
+  }
+  .intro-copy p {
+    font-size: 1rem;
+    margin: 0.95rem auto 1.4rem;
+  }
+  .workflow {
+    left: 5%;
+    width: 43%;
+    height: 54%;
+  }
+  .draft-labels {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+  .tool-dial {
+    right: 3%;
+    width: 18%;
+  }
+}

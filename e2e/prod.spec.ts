@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test"
 import { watchConsoleErrors } from "./helpers"
+import { songs } from "../content/songs"
 
 /** Header nav entries every page must expose (components/header.tsx desktop nav). */
 const NAV_LINKS = [
@@ -50,9 +51,7 @@ test.describe("public pages (prod build)", () => {
     await expect(page.getByRole("button", { name: "AI Engineering", exact: true })).toBeVisible()
 
     // Featured/regular card markup duplicates titles per breakpoint; only one copy is visible.
-    await expect(
-      page.locator('a[href="/blog/hello-world"]').filter({ visible: true }).first(),
-    ).toBeVisible()
+    await expect(page.locator('a[href="/blog/hello-world"]').filter({ visible: true }).first()).toBeVisible()
 
     await expectHeaderNav(page)
     await expectFooter(page)
@@ -80,14 +79,20 @@ test.describe("public pages (prod build)", () => {
     await page.goto("/talks")
 
     await expect(page.getByRole("heading", { level: 1, name: "Talks & Decks", exact: true })).toBeVisible()
-    await expect(page.getByPlaceholder("Search talks and decks...")).toBeVisible()
+    await expect(
+      page.locator(".collection-intro").getByPlaceholder("Search talks and decks..."),
+    ).toBeVisible()
+    await expect(page.locator(".page-film video")).toHaveAttribute("poster", "/images/meetup.webp")
 
     // Featured card ships mobile+desktop copies; filter to the visible one.
     await expect(
       page.getByRole("heading", { name: "Vibe Coding" }).filter({ visible: true }).first(),
     ).toBeVisible()
     await expect(
-      page.getByRole("heading", { name: "Demistificando la AI Generativa" }).filter({ visible: true }).first(),
+      page
+        .getByRole("heading", { name: "Demistificando la AI Generativa" })
+        .filter({ visible: true })
+        .first(),
     ).toBeVisible()
 
     await expectHeaderNav(page)
@@ -95,21 +100,43 @@ test.describe("public pages (prod build)", () => {
     expect(errors).toEqual([])
   })
 
-  test("ai-music: heading, search, ~30 song cards, genre filter", async ({ page }) => {
+  test("ai-music: published catalog, featured original and Suno playback", async ({ page }) => {
     await page.goto("/ai-music")
 
     await expect(page.getByRole("heading", { level: 1, name: "AI Music", exact: true })).toBeVisible()
     await expect(page.getByPlaceholder("Search songs...")).toBeVisible()
     await expect(page.getByRole("button", { name: "All", exact: true })).toBeVisible()
     await expect(page.getByRole("button", { name: "edm", exact: true })).toBeVisible()
-    await expect(
-      page.getByRole("heading", { name: "Gitgologic" }).filter({ visible: true }).first(),
-    ).toBeVisible()
-
-    // Each desktop song card carries exactly one Play button (mobile copy has none).
-    const playButtons = await page.getByRole("button", { name: "Play", exact: true }).count()
-    expect(playButtons).toBeGreaterThanOrEqual(25)
-    expect(playButtons).toBeLessThanOrEqual(40)
+    const tracks = page.locator(".track")
+    await expect(tracks).toHaveCount(songs.length)
+    await expect(tracks.first().getByRole("heading")).toHaveText("Gitgologic")
+    await expect(tracks.first().getByText("Featured")).toBeVisible()
+    await expect(page.locator(".track-link strong")).toHaveText("Gitgologic")
+    await page.getByRole("searchbox").fill("Gitgologic")
+    await expect(tracks).toHaveCount(3)
+    await expect(tracks.first().getByRole("heading")).toHaveText("Gitgologic")
+    await page.getByRole("searchbox").fill("Chimbombó (Trap Remix)")
+    await tracks.getByRole("button").click()
+    await expect(page.locator(".track-link strong")).toHaveText("Chimbombó (Trap Remix)")
+    await expect(page.locator("audio")).toHaveAttribute(
+      "src",
+      "/music/1b6be42f-cb12-4f4b-bd0c-4f4c22df58d8.mp3",
+    )
+    await expect(page.locator("audio")).toHaveJSProperty("paused", false)
+    await expect(page.locator(".suno-track iframe")).toHaveCount(0)
+    await page.getByRole("searchbox").fill("The Monster Inside (RolilinkBeatz JRock Remix)")
+    await expect(tracks).toHaveCount(1)
+    await tracks.getByRole("button").click()
+    await expect(page.locator(".suno-track iframe")).toHaveAttribute(
+      "src",
+      "https://suno.com/embed/661f7b1a-330d-433d-87af-993ea2026f2c",
+    )
+    await expect(page.locator("audio")).toHaveJSProperty("paused", true)
+    await expect(page.getByLabel("Next track")).toBeInViewport()
+    await page.getByLabel("Play background music").click()
+    await expect(page.locator(".suno-track iframe")).toHaveCount(0)
+    await expect(page.locator("audio")).toHaveJSProperty("paused", false)
+    await expect(page.locator(".track-link strong")).toHaveText("Chimbombó (Trap Remix)")
 
     await expectHeaderNav(page)
     await expectFooter(page)
@@ -128,4 +155,68 @@ test.describe("public pages (prod build)", () => {
     expect(rss.status()).toBe(200)
     expect(await rss.text()).toContain("<rss")
   })
+})
+
+test("collection headers have searchable, pausable, motion-aware videos", async ({ page }) => {
+  for (const path of ["/blog", "/talks", "/ai-music"]) {
+    await page.goto(path)
+    const hero = page.locator(".collection-intro")
+    await expect(hero.getByRole("searchbox")).toBeVisible()
+    const video = hero.locator("video")
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0)
+    await expect(video).toHaveJSProperty("videoWidth", 1920)
+    await expect(video).toHaveJSProperty("videoHeight", 1080)
+    await expect(video).toHaveJSProperty("loop", true)
+    await expect(video).toHaveJSProperty("muted", true)
+    await hero.getByRole("button", { name: "Pause animation" }).click()
+    await expect(video).toHaveJSProperty("paused", true)
+    if (path !== "/talks") {
+      const lines = hero.locator(path === "/blog" ? ".article-lines path" : ".music-wave path").first()
+      await expect(lines).toHaveCSS("animation-play-state", "paused")
+      await hero.getByRole("button", { name: "Play animation" }).click()
+      await expect(lines).toHaveCSS("animation-play-state", "running")
+    }
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/blog")
+  await expect(page.locator(".article-lines path").first()).toHaveCSS("animation-name", "none")
+  await expect(page.locator(".article-code")).toHaveCSS("opacity", "1")
+  await page.goto("/ai-music")
+  await expect(page.locator(".music-wave path").first()).toHaveCSS("animation-name", "none")
+  await page.goto("/talks")
+  await expect(page.locator(".page-film video")).not.toHaveAttribute("src")
+  await expect(page.getByRole("button", { name: "Play animation" })).toBeVisible()
+})
+
+test("background music keeps playing across search and genre changes", async ({ page }) => {
+  await page.goto("/ai-music")
+  const audio = page.locator("audio")
+  const player = page.getByRole("complementary", { name: "Music player" })
+  await expect(player).toBeVisible()
+  await expect(player.getByLabel("Seek")).toBeEnabled()
+  if (await audio.evaluate((a: HTMLAudioElement) => a.paused))
+    await player.getByLabel("Play background music").click()
+  await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0)
+  await page.getByLabel("Browse genres").click()
+  const genres = page.getByRole("dialog", { name: "Choose a music genre" })
+  await genres.getByRole("button", { name: "trance", exact: true }).click()
+  await expect(page.locator(".track")).toHaveCount(1)
+  await page.getByRole("searchbox").fill("zzznothing")
+  await expect(page.getByText("No matches found.")).toBeVisible()
+  await expect(audio).toHaveJSProperty("paused", false)
+  await page.getByRole("button", { name: "Clear filters" }).click()
+  await player.getByLabel("Mute", { exact: true }).click()
+  await expect(audio).toHaveJSProperty("muted", true)
+  await player.getByLabel("Pause background music").click()
+  await expect(audio).toHaveJSProperty("paused", true)
+  await player.getByLabel("Seek").press("Home")
+  await player.getByLabel("Seek").press("ArrowRight")
+  await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0)
+  await player.getByLabel("Next track").click()
+  await expect(player.getByText("Chimbombó (Trap Remix)")).toBeVisible()
+  await expect(audio).toHaveJSProperty("paused", false)
+  await player.getByLabel("Previous track").click()
+  await expect(player.getByText("Gitgologic")).toBeVisible()
+  await page.getByRole("navigation").getByText("Articles").click()
+  await expect(player).toHaveCount(0)
 })

@@ -34,7 +34,7 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
           if (p.slug === slug) return { ...p, featured: data.featured }
           if (data.unfeaturedSlug && p.slug === data.unfeaturedSlug) return { ...p, featured: false }
           return p
-        })
+        }),
       )
     } catch {
       // ignore
@@ -43,14 +43,14 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
     }
   }
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
+    <div className="min-h-screen bg-[#08090c] text-white">
       {/* Header */}
-      <div className="border-b border-gray-700 bg-gray-800">
+      <div className="border-b border-white/15 bg-[#111319]">
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <FileText className="w-5 h-5 text-blue-400" />
-            <h1 className="text-lg font-semibold">Blog Posts</h1>
-            <span className="text-gray-400 text-xs">Dev Only</span>
+            <h1 className="text-xl font-semibold">Blog Posts</h1>
+            <span className="text-gray-400 text-xs hidden sm:inline">Local only</span>
           </div>
           <Link href="/dev/editor/new">
             <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
@@ -62,7 +62,10 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
       </div>
 
       {/* Post list */}
-      <div className="max-w-4xl mx-auto px-6 py-6">
+      <div className="max-w-4xl mx-auto px-6 py-9">
+        <Link className="text-link mb-6" href="/blog">
+          ← Back to articles
+        </Link>
         {posts.length === 0 ? (
           <div className="text-center py-16">
             <FileText className="w-12 h-12 text-gray-600 mx-auto mb-4" />
@@ -75,18 +78,16 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
             </Link>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-3">
             {posts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/dev/editor/${post.slug}`}
-                className="flex items-center justify-between px-4 py-3 rounded-lg hover:bg-gray-800 transition-colors group"
+                className="flex items-center justify-between p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors group"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-white font-medium truncate">
-                      {post.title}
-                    </span>
+                    <span className="text-white font-medium truncate">{post.title}</span>
                     {post.draft && (
                       <span className="bg-yellow-900/50 text-yellow-400 px-2 py-0.5 rounded-full text-xs shrink-0">
                         Draft
@@ -98,17 +99,16 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-3 mt-1 text-xs text-gray-500">
-                    <span className="font-mono">{post.slug}</span>
+                  <div className="flex items-center gap-3 mt-1 text-xs text-gray-400 flex-wrap">
+                    <span className="font-mono truncate max-w-full">{post.slug}</span>
                     <span>{post.date}</span>
-                    <span className="bg-gray-700 px-2 py-0.5 rounded text-gray-400">
-                      {post.category}
-                    </span>
+                    <span className="bg-gray-700 px-2 py-0.5 rounded text-gray-400">{post.category}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0 ml-4">
                   <Edit className="w-4 h-4 text-gray-600 group-hover:text-gray-400 transition-colors" />
                   <button
+                    aria-label={"Toggle featured for " + post.title}
                     onClick={(e) => {
                       e.preventDefault()
                       e.stopPropagation()
@@ -124,12 +124,13 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
                         className={`w-4 h-4 transition-colors ${
                           post.featured
                             ? "text-yellow-400 fill-yellow-400"
-                            : "text-gray-600 hover:text-yellow-400"
+                            : "text-gray-400 hover:text-yellow-400"
                         }`}
                       />
                     )}
                   </button>
                   <button
+                    aria-label={"Delete " + post.title}
                     onClick={(e) => {
                       e.preventDefault()
                       e.stopPropagation()
@@ -137,7 +138,7 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
                     }}
                     className="p-1 rounded hover:bg-red-900/30 transition-colors"
                   >
-                    <Trash2 className="w-4 h-4 text-gray-600 hover:text-red-400 transition-colors" />
+                    <Trash2 className="w-4 h-4 text-gray-400 hover:text-red-400 transition-colors" />
                   </button>
                 </div>
               </Link>
@@ -148,7 +149,9 @@ export function BlogListingClient({ posts: initialPosts }: BlogListingClientProp
 
       <DeletePostDialog
         open={!!deleteTarget}
-        onOpenChange={(open) => { if (!open) setDeleteTarget(null) }}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null)
+        }}
         postTitle={deleteTarget?.title ?? ""}
         postSlug={deleteTarget?.slug ?? ""}
         onDeleted={(slug) => {

@@ -1,0 +1,175 @@
+.editor {
+  --sub: #adbace;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 580px;
+  background: #101218;
+  color: #f6f7ff;
+  color-scheme: dark;
+  font-size: 14px;
+}
+.editor-bar,
+.toolbar,
+.details,
+.tools,
+.modes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.editor-bar,
+.details,
+.toolbar {
+  padding: 12px 2%;
+  border-bottom: 1px solid #fff2;
+}
+.editor-bar h1 {
+  font-size: 1rem;
+  margin-inline: 8px;
+}
+:is(.editor-bar,.toolbar,.details) :is(button, a) {
+  padding: 8px 11px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.editor button:hover,
+.editor [aria-pressed="true"] {
+  background: #fff2;
+}
+.editor button:disabled {
+  opacity: 0.45;
+}
+.editor .publish,
+.editor .publish:hover {
+  background: #245aea;
+}
+:is(.editor-bar,.toolbar,.details) svg {
+  width: 17px;
+  height: 17px;
+}
+.details {
+  max-height: 37dvh;
+  overflow: auto;
+}
+.post-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 650;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  letter-spacing: -0.035em;
+}
+.fields {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  color: #c5cbd7;
+}
+.fields :is(input, textarea, select) {
+  background: #1c202a;
+  border: 1px solid #ffffff21;
+  border-radius: 8px;
+  display: block;
+  width: 100%;
+  padding: 0.48rem 0.7rem;
+  margin-top: 4px;
+  color: white;
+}
+.fields button {
+  border: 1px solid #ffffff29;
+}
+.toolbar {
+  justify-content: space-between;
+  padding-block: 8px;
+}
+.modes {
+  background: #07090f;
+  padding: 3px;
+  border-radius: 10px;
+}
+.tools {
+  order: -1;
+  gap: 0;
+}
+.panes {
+  flex: 1;
+  min-height: 260px;
+  overflow: hidden;
+}
+.editor .cm-editor {
+  background: #12151d;
+  font: 15px/1.75 var(--mono, monospace);
+}
+.editor .cm-content {
+  padding: 25px 5%;
+  min-height: 100%;
+}
+.editor .cm-editor.cm-focused {
+  outline: none;
+}
+@media (max-width: 800px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: start;
+  }
+  .tools {
+    order: 1;
+  }
+  .editor button {
+    padding: 7px;
+  }
+  .editor-bar h1 {
+    display: none;
+  }
+  .editor-bar span {
+    width: 100%;
+    order: 1;
+    padding-left: 8px;
+  }
+  .details {
+    max-height: none;
+  }
+  .editor-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #101218;
+  }
+  .editor-bar button[title="Download MDX"] {
+    margin-right: auto;
+  }
+  .editor-bar a {
+    padding-inline: 4px;
+  }
+  .editor-bar svg {
+    width: 15px;
+  }
+  .fields :is(input,select,textarea) {
+    font-size: 16px;
+  }
+  .editor {
+    font-size: 13px;
+    height: auto;
+    min-height: 100svh;
+  }
+  .panes {
+    height: 65svh;
+    flex: none;
+  }
+  .editor .modes button:nth-child(2) {
+    display: none;
+  }
+}
+
+.editor .reading svg:not([class]) { max-width: 100%; height: auto }
+.editor article {
+  --sub: #4b5e7a;
+}

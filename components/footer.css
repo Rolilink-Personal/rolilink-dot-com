@@ -1,0 +1,114 @@
+.foot-main {
+  padding-block: clamp(3rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: 2.4fr 1fr 1fr 1fr;
+  gap: 2rem;
+}
+.signature .brand {
+  display: inline-block;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  margin-bottom: 0.85rem;
+}
+.signature p {
+  font-size: 1rem;
+  color: #d3e4ff;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+.foot-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: 1rem;
+}
+.foot-links h3 {
+  font: 500 0.76rem var(--mono);
+  color: #94baff;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  margin-bottom: 0.35rem;
+}
+.foot-links a,
+.foot-base a,
+.foot-base p {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+.foot-links a,
+.foot-base a {
+  transition: color 0.2s;
+}
+.foot-links a:hover,
+.foot-base a:hover {
+  color: #9ac0ff;
+}
+.foot-contact > div {
+  margin-top: 0.45rem;
+}
+.foot-base {
+  border-top: 1px solid #c3dbff30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 0;
+  color: #c4d6ef;
+  font-size: 0.9rem;
+}
+.foot-base p svg,
+.foot-contact > a svg {
+  color: #92baff;
+}
+.foot-base a {
+  color: white;
+  white-space: nowrap;
+}
+@media (max-width: 920px) {
+  .foot-main {
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2.4rem 1rem;
+  }
+  .foot-contact {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .foot-contact h3,
+  .foot-contact > div {
+    margin: 0;
+  }
+}
+@media (max-width: 680px) {
+  .foot-main {
+    grid-template-columns: 1fr 1fr;
+    padding-block: 2.8rem 2.2rem;
+  }
+  .signature {
+    grid-column: 1/-1;
+  }
+  .foot-links {
+    font-size: 0.95rem;
+  }
+  .foot-contact {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+  .foot-contact h3 {
+    grid-column: 1/-1;
+  }
+  .foot-base {
+    font-size: 0.8rem;
+    gap: 0.8rem;
+  }
+  .foot-base p {
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .foot-base p svg {
+    flex-shrink: 0;
+  }
+}

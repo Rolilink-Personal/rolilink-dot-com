@@ -1,99 +1,72 @@
 "use client"
-
-import { useState, useEffect } from "react"
-import * as runtime from "react/jsx-runtime"
-import { run } from "@mdx-js/mdx"
-import type { MDXComponents } from "mdx/types"
+import { Component, useEffect, useState, type ReactNode } from "react"
+import { MDXRemote, type MDXRemoteSerializeResult } from "next-mdx-remote"
 import { mdxComponents } from "@/lib/mdx-components"
+import type { BlogPostFrontmatter } from "@/lib/blog"
 
-interface MdxPreviewProps {
-  code: string | null
-  frontmatter: Record<string, unknown> | null
-  error: string | null
+class PreviewBoundary extends Component<{ children: ReactNode }, { error: string }> {
+  state = { error: "" }
+  static getDerivedStateFromError(e: Error) {
+    return { error: e.message }
+  }
+  render() {
+    return this.state.error ? <p role="alert">{this.state.error}</p> : this.props.children
+  }
 }
 
-// MDX modules compiled with `outputFormat: "function-body"` render through the
-// `components` prop; the compiled default export takes exactly that shape.
-type MdxContentComponent = React.ComponentType<{ components?: MDXComponents }>
-
-export function MdxPreview({ code, frontmatter, error }: MdxPreviewProps) {
-  const [Content, setContent] = useState<MdxContentComponent | null>(null)
-  const [runError, setRunError] = useState<string | null>(null)
-
+export function MdxPreview({ body, meta }: { body: string; meta: BlogPostFrontmatter }) {
+  const [preview, setPreview] = useState<MDXRemoteSerializeResult>()
+  const [error, setError] = useState("")
   useEffect(() => {
-    if (!code) {
-      setContent(null)
-      setRunError(null)
-      return
-    }
-
-    let cancelled = false
-
-    async function evaluate() {
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
       try {
-        const mod = await run(code!, {
-          ...runtime,
-          baseUrl: window.location.origin,
+        const res = await fetch("/api/dev/preview-mdx", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "" },
+          body: JSON.stringify({ source: "---\n---\n" + body }),
+          signal: controller.signal,
         })
-        if (!cancelled) {
-          setContent(() => mod.default)
-          setRunError(null)
-        }
+        const data = await res.json()
+        if (controller.signal.aborted) return
+        if (!res.ok) throw Error(data.error)
+        setPreview(data)
+        setError("")
       } catch (err) {
-        if (!cancelled) {
-          setRunError(err instanceof Error ? err.message : "Failed to render MDX")
-          setContent(null)
-        }
+        if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Preview unavailable")
       }
+    }, 280)
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
     }
-
-    evaluate()
-    return () => { cancelled = true }
-  }, [code])
-
-  const displayError = error || runError
-
+  }, [body])
   return (
-    <div className="h-full overflow-y-auto bg-white">
-      {/* Frontmatter display */}
-      {frontmatter && Object.keys(frontmatter).length > 0 && (
-        <div className="px-8 pt-8 pb-4 border-b border-gray-200">
-          <div className="space-y-2">
-            {Boolean(frontmatter.title) && (
-              <h1 className="text-3xl font-bold text-gray-900">{String(frontmatter.title)}</h1>
-            )}
-            <div className="flex flex-wrap gap-2 text-sm text-gray-500">
-              {Boolean(frontmatter.date) && <span>{String(frontmatter.date)}</span>}
-              {Boolean(frontmatter.category) && (
-                <span className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full text-xs">
-                  {String(frontmatter.category)}
-                </span>
-              )}
-              {Boolean(frontmatter.draft) && (
-                <span className="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full text-xs">
-                  Draft
-                </span>
-              )}
+    <article
+      className="h-full overflow-y-auto p-6 md:p-9 bg-white text-[#102044] break-words"
+      aria-label="Article preview"
+    >
+      <div className="mx-auto max-w-[740px]">
+        <small className="media-label">
+          {meta.category} / {meta.date}
+        </small>
+        <h1 className="text-4xl mt-4 mb-3">{meta.title || "Untitled post"}</h1>
+        <p className="lead mb-6">{meta.excerpt}</p>
+        {meta.image && <img src={meta.image} alt="Cover preview" className="rounded-xl mb-7" />}
+        {error ? (
+          <p className="text-red-700" role="alert">
+            {error}
+          </p>
+        ) : body && preview ? (
+          <PreviewBoundary key={preview.compiledSource}>
+            <div className="reading">
+              <MDXRemote {...preview} components={mdxComponents} />
             </div>
-            {Boolean(frontmatter.excerpt) && (
-              <p className="text-gray-600 italic">{String(frontmatter.excerpt)}</p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Content preview */}
-      <div className="px-8 py-6 prose prose-lg max-w-none">
-        {displayError ? (
-          <div className="p-4 bg-red-50 rounded-lg border border-red-200">
-            <p className="text-red-600 text-sm">{displayError}</p>
-          </div>
-        ) : Content ? (
-          <Content components={mdxComponents} />
+          </PreviewBoundary>
         ) : (
-          <p className="text-gray-400">Start typing to see preview...</p>
+          <p className="muted">Your article will appear here as you write.</p>
         )}
       </div>
-    </div>
+    </article>
   )
 }

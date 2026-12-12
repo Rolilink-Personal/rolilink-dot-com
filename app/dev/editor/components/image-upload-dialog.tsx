@@ -1,13 +1,7 @@
 "use client"
 
 import { useState, useCallback, useRef } from "react"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Upload, ImagePlus, Loader2, CheckCircle } from "lucide-react"
 
@@ -79,16 +73,20 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
     if (file) uploadFile(file)
   }
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault()
-    setDragOver(false)
-    const file = e.dataTransfer.files[0]
-    if (file) uploadFile(file)
-  }, [uploadFile])
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault()
+      setDragOver(false)
+      const file = e.dataTransfer.files[0]
+      if (file) uploadFile(file)
+    },
+    [uploadFile],
+  )
 
   const handleInsert = () => {
     if (!result) return
-    const md = `![${altText}](${result.path})`
+    const safeAlt = altText.replace(/[\\[\]{}<>]/g, "\\$&")
+    const md = `![${safeAlt}](${result.path})`
     onInsert(md)
     handleOpenChange(false)
   }
@@ -114,11 +112,12 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
             {/* Drop zone */}
             <div
               className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-                dragOver
-                  ? "border-blue-500 bg-blue-500/10"
-                  : "border-gray-600 hover:border-gray-500"
+                dragOver ? "border-blue-500 bg-blue-500/10" : "border-gray-600 hover:border-gray-500"
               }`}
-              onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
+              onDragOver={(e) => {
+                e.preventDefault()
+                setDragOver(true)
+              }}
               onDragLeave={() => setDragOver(false)}
               onDrop={handleDrop}
             >
@@ -130,9 +129,7 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
               ) : (
                 <div className="flex flex-col items-center gap-2">
                   <ImagePlus className="w-8 h-8 text-gray-500" />
-                  <span className="text-sm text-gray-400">
-                    Drag and drop an image, or click to browse
-                  </span>
+                  <span className="text-sm text-gray-400">Drag and drop an image, or click to browse</span>
                   <Button
                     size="sm"
                     variant="ghost"
@@ -179,9 +176,12 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
 
             {/* Alt text */}
             <div>
-              <label className="text-xs text-gray-400 font-medium block mb-1">Alt text</label>
+              <label htmlFor="alt-text" className="text-xs text-gray-400 font-medium block mb-1">
+                Alt text
+              </label>
               <input
                 type="text"
+                id="alt-text"
                 value={altText}
                 onChange={(e) => setAltText(e.target.value)}
                 className="w-full bg-gray-700 text-white text-sm px-3 py-2 rounded border border-gray-600 focus:border-blue-500 focus:outline-none"
@@ -194,10 +194,7 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
               ![{altText}]({result.path})
             </div>
 
-            <Button
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-              onClick={handleInsert}
-            >
+            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white" onClick={handleInsert}>
               Insert Image
             </Button>
           </div>

@@ -47,20 +47,46 @@ use Play in the bottom bar.
 
 ## Local blog editor
 
-1. Run `yarn dev` and open [Blog Posts](http://127.0.0.1:3000/dev/editor).
-2. Choose **New Post**, add a title and excerpt, and check the generated slug.
-   Use **Details** to set the date, category, tags, and optional cover.
-3. Write Markdown or MDX in the editor. Insert a table, a fenced code block
-   (edit the language after the opening fence), a Mermaid diagram or an
-   image with the toolbar. Use **Split** on desktop or **Preview** on mobile.
-4. **Save draft** writes a local file that production ignores. **Publish**
-   writes `draft: false` for the next site build. **MDX** downloads a copy.
-   Neither action deploys the site.
+1. Run `yarn dev` and open [Blog posts](http://127.0.0.1:3000/dev/editor).
+   Choose **New post** or open an existing article.
+2. Enter a title, an excerpt and the body. **Details** lets you change the
+   generated slug before the first save, date, category and tags. **Add cover**
+   sets the cover image.
+3. **Write** is the visual editor. Select text to format it or add a link.
+   Use the toolbar for headings, quotes, lists, images, code, tables, Mermaid
+   diagrams and dividers. On desktop, click **+** on an empty paragraph to
+   insert a block. Markdown shortcuts such as `## ` and `- ` work as you type.
+4. **Preview** renders the post with the site's MDX components. **Source**
+   edits the MDX directly. **Split** shows source and preview together on
+   desktop. Use Source for custom JSX and module statements. Visual edits may
+   normalize Markdown spacing and punctuation. Unsupported syntax opens in Source.
+5. **Save draft** writes a local file that production ignores. **Publish**
+   writes `draft: false` for the next site build. Neither action deploys the
+   site. Cmd/Ctrl+S saves with the current draft status. **Download MDX**
+   exports a copy with frontmatter. Images remain separate files.
+6. Unsaved changes are backed up in this browser on this local origin.
+   Reopen the same post or **New post** to restore them. There is one recovery
+   slot per post and one for a new post. Save a draft before starting another.
 
 Posts live in `content/blog/`. Images are optimized to WebP and written to
 `public/images/blog/` when uploaded. Include the relevant files in the
 deployment. Images in the public folder are public if deployed, even for
 drafts. Deleting a post leaves the images in place.
+
+### Visual Mermaid diagrams
+
+In **Write**, click **Diagram** to insert an editable flowchart. Click a node
+to rename it or change its shape. **Add step** connects a new node to the
+selection. **Add node** creates a separate node. Drag between nodes or use
+**Connect** to link them. Select a line to label, restyle or remove it.
+Mermaid automatically arranges nodes in the chosen direction.
+
+The **Mermaid source** button switches between the canvas and the generated
+code. Flowcharts export as ordinary fenced Mermaid blocks in MDX. Diagrams
+with advanced syntax such as subgraphs, custom styles, or other diagram types
+stay in source mode with a live preview.
+
+### Local access
 
 The dev server binds to loopback. Editor pages check development mode and
 the local host. The APIs also check the origin when present and an

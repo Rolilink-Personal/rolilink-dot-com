@@ -1,8 +1,17 @@
 import Link from "next/link"
-import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react"
+import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { SocialLinks } from "./social-links"
 import { contact } from "./header"
 import "./footer.css"
+
+// Simplified from the Panama boundary in johan/world.geo.json (Natural Earth).
+function PanamaIcon() {
+  return (
+    <svg width="36" height="16" viewBox="0 0 116 51" fill="currentColor" aria-hidden>
+      <path d="M2 4 9 2l7 7-1 5 7 1 3-3 6 5 9-1 9-5 12-4 7-6 11 1-1 2 11 1 9 4 7 6 8 5-3 4 5 11-4 6-6-1-3 10-7-6-4-11 5-5-6-2-3-6-10-6-9 1-4 7-8 5-5 1-2 4 10 11-6 3-3 3-9 1-4-12-3 4-6-2-4-8-8-1-5-2H4l-1 5-3-3 3-9-1-3 4-3-4-3Z" />
+    </svg>
+  )
+}
 
 export function Footer() {
   return (
@@ -37,7 +46,7 @@ export function Footer() {
         </div>
         <div className="foot-base">
           <p>
-            <MapPin size={15} aria-hidden />
+            <PanamaIcon />
             Built in Panama by Rolando Perez
           </p>
           <a href="#top">

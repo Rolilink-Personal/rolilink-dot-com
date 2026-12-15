@@ -1,5 +1,6 @@
 "use client"
 
+import { uploadImage, formatBytes } from "./upload"
 import { useState, useCallback, useRef } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
@@ -8,20 +9,14 @@ import { Upload, ImagePlus, Loader2, CheckCircle } from "lucide-react"
 interface ImageUploadDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onInsert: (markdown: string) => void
-}
-
-interface UploadResult {
-  path: string
-  originalSize: number
-  optimizedSize: number
+  onInsert: (path: string, alt: string) => void
 }
 
 export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadDialogProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [altText, setAltText] = useState("")
   const [uploading, setUploading] = useState(false)
-  const [result, setResult] = useState<UploadResult | null>(null)
+  const [result, setResult] = useState<Awaited<ReturnType<typeof uploadImage>> | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [dragOver, setDragOver] = useState(false)
 
@@ -44,25 +39,9 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
     setResult(null)
 
     try {
-      const formData = new FormData()
-      formData.append("image", file)
-
-      const res = await fetch("/api/dev/blog/upload-image", {
-        method: "POST",
-        headers: { "x-dev-token": process.env.BLOG_DEV_TOKEN ?? "" },
-        body: formData,
-      })
-
-      if (!res.ok) {
-        const data = await res.json()
-        setError(data.error || "Upload failed")
-        return
-      }
-
-      const data: UploadResult = await res.json()
-      setResult(data)
-    } catch {
-      setError("Failed to upload image")
+      setResult(await uploadImage(file))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to upload image")
     } finally {
       setUploading(false)
     }
@@ -85,24 +64,16 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
 
   const handleInsert = () => {
     if (!result) return
-    const safeAlt = altText.replace(/[\\[\]{}<>]/g, "\\$&")
-    const md = `![${safeAlt}](${result.path})`
-    onInsert(md)
+    onInsert(result.path, altText)
     handleOpenChange(false)
-  }
-
-  const formatBytes = (bytes: number) => {
-    if (bytes < 1024) return `${bytes} B`
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
   }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="bg-gray-900 border-gray-700 text-white">
+      <DialogContent className="bg-white border-blue-100 text-[#102044] max-h-[90dvh] overflow-auto">
         <DialogHeader>
-          <DialogTitle className="text-white">Upload Image</DialogTitle>
-          <DialogDescription className="text-gray-400">
+          <DialogTitle>Upload Image</DialogTitle>
+          <DialogDescription className="text-slate-600">
             Upload an image to optimize and insert into your post.
           </DialogDescription>
         </DialogHeader>
@@ -112,7 +83,7 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
             {/* Drop zone */}
             <div
               className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-                dragOver ? "border-blue-500 bg-blue-500/10" : "border-gray-600 hover:border-gray-500"
+                dragOver ? "border-blue-500 bg-blue-500/10" : "border-blue-200 hover:border-blue-500"
               }`}
               onDragOver={(e) => {
                 e.preventDefault()
@@ -124,16 +95,16 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
               {uploading ? (
                 <div className="flex flex-col items-center gap-2">
                   <Loader2 className="w-8 h-8 text-blue-400 animate-spin" />
-                  <span className="text-sm text-gray-400">Uploading and optimizing...</span>
+                  <span className="text-sm text-slate-600">Uploading and optimizing...</span>
                 </div>
               ) : (
                 <div className="flex flex-col items-center gap-2">
-                  <ImagePlus className="w-8 h-8 text-gray-500" />
-                  <span className="text-sm text-gray-400">Drag and drop an image, or click to browse</span>
+                  <ImagePlus className="w-8 h-8 text-slate-600" />
+                  <span className="text-sm text-slate-600">Drag and drop an image, or click to browse</span>
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="text-gray-300 hover:text-white hover:bg-gray-700 mt-2"
+                    className="text-blue-700 hover:bg-blue-50 mt-2"
                     onClick={() => fileInputRef.current?.click()}
                   >
                     <Upload className="w-4 h-4 mr-1" />
@@ -152,31 +123,31 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
             />
 
             {error && (
-              <div className="p-3 bg-red-900/30 rounded-lg border border-red-800">
-                <p className="text-red-400 text-sm">{error}</p>
+              <div className="p-3 bg-red-50 rounded-lg border border-red-800">
+                <p className="text-red-700 text-sm">{error}</p>
               </div>
             )}
           </div>
         ) : (
           <div className="space-y-4">
             {/* Success */}
-            <div className="flex items-center gap-2 text-green-400">
+            <div className="flex items-center gap-2 text-emerald-700">
               <CheckCircle className="w-5 h-5" />
               <span className="text-sm font-medium">Image uploaded and optimized</span>
             </div>
 
             {/* Stats */}
-            <div className="text-xs text-gray-400 space-y-1">
+            <div className="text-xs text-slate-600 space-y-1">
               <p>Original: {formatBytes(result.originalSize)}</p>
               <p>Optimized: {formatBytes(result.optimizedSize)}</p>
-              <p className="text-green-400">
+              <p className="text-emerald-700">
                 Saved {Math.round((1 - result.optimizedSize / result.originalSize) * 100)}%
               </p>
             </div>
 
             {/* Alt text */}
             <div>
-              <label htmlFor="alt-text" className="text-xs text-gray-400 font-medium block mb-1">
+              <label htmlFor="alt-text" className="text-xs text-slate-600 font-medium block mb-1">
                 Alt text
               </label>
               <input
@@ -184,13 +155,13 @@ export function ImageUploadDialog({ open, onOpenChange, onInsert }: ImageUploadD
                 id="alt-text"
                 value={altText}
                 onChange={(e) => setAltText(e.target.value)}
-                className="w-full bg-gray-700 text-white text-sm px-3 py-2 rounded border border-gray-600 focus:border-blue-500 focus:outline-none"
+                className="w-full bg-white text-slate-800 text-sm px-3 py-2 rounded border border-blue-200 focus:border-blue-500 focus:outline-none"
                 placeholder="Describe the image..."
               />
             </div>
 
             {/* Preview of markdown */}
-            <div className="text-xs text-gray-500 font-mono bg-gray-800 rounded p-2">
+            <div className="text-xs text-slate-600 font-mono bg-blue-50 break-all rounded p-2">
               ![{altText}]({result.path})
             </div>
 

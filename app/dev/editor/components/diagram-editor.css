@@ -1,0 +1,127 @@
+.diagram {
+  margin-block: 1.5em;
+  border: 1px solid #cfdef2;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  font: 500 14px/1.4 var(--sans);
+  white-space: normal;
+  overflow: clip;
+  container-type: inline-size;
+}
+.diagram :is(.diagram-bar, .diagram-properties, .diagram-hint) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #f6f9ff;
+  color: var(--sub);
+  border-top: 1px solid var(--line);
+}
+.diagram .diagram-bar {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.diagram-bar span, .diagram button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.diagram-bar span {
+  font: 700 15px var(--title);
+  margin: 0 auto 0 5px;
+  color: var(--ink);
+}
+.diagram-bar span svg { color: var(--accent) }
+.diagram button, .diagram select, .diagram input {
+  border-radius: 7px;
+  padding: 6px 9px;
+  min-height: 33px;
+}
+.diagram select, .diagram input {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #cfdef2;
+}
+.diagram input { flex: 1; min-width: 110px }
+.diagram input::placeholder { color: var(--sub) }
+.diagram button svg, .diagram-hint svg { width: 16px; height: 16px }
+.diagram button:enabled:hover { color: var(--accent); background: #e4eeff }
+.diagram button[aria-pressed="true"] { color: white; background: var(--accent) }
+.diagram button[aria-label^="Delete"]:hover { color: #a13434; background: #ffebe6 }
+.diagram-bar button:first-of-type:not([aria-label]), .diagram-properties button:first-of-type:not([aria-label]) {
+  color: var(--accent);
+  background: #e5efff;
+}
+.diagram .diagram-canvas {
+  display: flex;
+  align-items: flex-start;
+  min-height: 184px;
+  max-height: 54dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-image: radial-gradient(#dfe8f6 .9px, transparent 1px);
+  background-size: 14px 14px;
+  user-select: none;
+}
+.editor .diagram .diagram-canvas > svg {
+  flex: none;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+  --surface: #f6f9ff;
+  --border: #819fc7;
+  --line: #5274a8;
+  --accent: #1e59df;
+}
+.diagram-canvas .node[role="button"] { touch-action: none }
+.diagram-canvas .pending-link { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; pointer-events: none }
+.diagram-properties { scroll-margin-block: 8px }
+.diagram .diagram-properties input:focus-visible { outline-width: 2px; outline-offset: 1px }
+.diagram-canvas svg text { font-family: var(--sans) }
+.diagram-canvas [data-edge], .diagram-canvas [role="button"] { cursor: pointer }
+.diagram-canvas .edge-hit { stroke: transparent; stroke-width: 18; fill: none }
+.diagram-canvas .node[role="button"]:is(:hover,:focus-visible,[aria-pressed="true"]) {
+  --_node-fill: #dbeaff;
+  --_node-stroke: #1e59df;
+}
+.diagram-canvas .node[aria-pressed="true"] > :first-child { stroke-width: 2 }
+.diagram-canvas .edge-hit:hover + .edge, .diagram-canvas .edge:is([aria-pressed="true"],[role="button"]:hover) {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.diagram .diagram-hint {
+  font-size: 13px;
+  justify-content: center;
+  min-height: 54px;
+}
+.diagram-hint button { color: var(--accent) }
+.diagram [role="alert"] { color: #a13434; width: 100% }
+.diagram textarea {
+  display: block;
+  padding: 14px;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  border-top: 1px solid var(--line);
+  font: 14px/1.7 var(--mono);
+  white-space: pre;
+  background: #f8faff;
+}
+.diagram textarea:focus-visible { outline-offset: -3px }
+@container (max-width: 580px) {
+  .diagram .diagram-bar, .diagram .diagram-properties { padding: 8px; gap: 4px }
+  .diagram .diagram-bar { display: grid; grid-template-columns: repeat(4, 1fr) }
+  .diagram-bar span { grid-column: span 2 }
+  .diagram-bar button:not([aria-label]) { grid-column: span 2 }
+  .diagram-bar button[aria-label] { justify-self: end }
+  .diagram-bar select { grid-column: 1/-1; width: 100% }
+  .diagram .diagram-hint { text-align: center; text-wrap: balance }
+  .diagram-hint svg { display: none }
+  .diagram-bar :is(button:not([aria-label]),select) { order: 1 }
+  .diagram input { flex-basis: 100%; font-size: 16px }
+  .diagram-bar button:not([aria-label]) { flex: 1; justify-content: center }
+  .diagram button, .diagram select { padding-inline: 6px }
+}

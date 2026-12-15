@@ -59,17 +59,17 @@ export function DeletePostDialog({ open, onOpenChange, postTitle, postSlug, onDe
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="bg-gray-900 border-gray-700 text-white">
+      <DialogContent className="bg-white border-blue-100 text-[#102044] max-h-[90dvh] overflow-auto">
         <DialogHeader>
-          <DialogTitle className="text-white">Delete Post</DialogTitle>
-          <DialogDescription className="text-gray-400">
+          <DialogTitle>Delete Post</DialogTitle>
+          <DialogDescription className="text-slate-600">
             Are you sure you want to delete &ldquo;{postTitle}&rdquo;? This will remove the MDX file and cannot be undone.
           </DialogDescription>
         </DialogHeader>
 
         {error && (
-          <div className="p-3 bg-red-900/30 rounded-lg border border-red-800">
-            <p className="text-red-400 text-sm">{error}</p>
+          <div className="p-3 bg-red-50 rounded-lg border border-red-800">
+            <p className="text-red-700 text-sm">{error}</p>
           </div>
         )}
 
@@ -77,7 +77,7 @@ export function DeletePostDialog({ open, onOpenChange, postTitle, postSlug, onDe
           <Button
             size="sm"
             variant="ghost"
-            className="text-gray-300 hover:text-white hover:bg-gray-700"
+            className="text-blue-700 hover:bg-blue-50"
             onClick={() => handleOpenChange(false)}
             disabled={deleting}
           >

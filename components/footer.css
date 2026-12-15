@@ -57,7 +57,9 @@
   color: #c4d6ef;
   font-size: 0.9rem;
 }
-.foot-base p svg,
+.foot-base p svg {
+  color: #eef5ff;
+}
 .foot-contact > a svg {
   color: #92baff;
 }

@@ -28,7 +28,7 @@ export function Film({ name, controls = false }: { name: keyof typeof scenes; co
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       if (entry.isIntersecting) {
-        const src = `/${name}.mp4?v=3`
+        const src = `/${name}.mp4?v=4`
         el.muted = true
         if (el.getAttribute("src") !== src) el.src = src
         el.play().catch(() => {

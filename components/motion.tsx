@@ -1,14 +1,19 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
+import { useLanguage } from "./language"
 
 const scenes = {
-  coding: "Rolando working on his laptop",
-  skyline: "Rolando working on his laptop in Panama",
-  studio: "Rolando playing the keyboard",
-  meetup: "Rolando presenting a slide about generative AI at a developer meetup",
+  coding: ["Rolando working on his laptop", "Rolando trabajando en su computadora"],
+  skyline: ["Rolando working on his laptop in Panama", "Rolando trabajando en la ciudad de Panamá"],
+  studio: ["Rolando playing the keyboard", "Rolando tocando el teclado"],
+  meetup: [
+    "Rolando presenting a slide about generative AI at a developer meetup",
+    "Rolando dando una charla sobre IA generativa en un encuentro de programadores",
+  ],
 }
 export function Film({ name, controls = false }: { name: keyof typeof scenes; controls?: boolean }) {
+  const { es, t } = useLanguage()
   const player = useRef<HTMLVideoElement>(null)
   const [paused, setPaused] = useState(true)
   useEffect(() => {
@@ -51,12 +56,12 @@ export function Film({ name, controls = false }: { name: keyof typeof scenes; co
         playsInline
         poster={"/images/" + name + ".webp"}
         ref={player}
-        aria-label={scenes[name]}
+        aria-label={scenes[name][es ? 1 : 0]}
       />
       {controls && (
         <button
           className="pause"
-          aria-label={paused ? "Play animation" : "Pause animation"}
+          aria-label={paused ? t("Play animation", "Reproducir animación") : t("Pause animation", "Pausar animación")}
           onClick={() => setPaused(!paused)}
         >
           {paused ? <Play /> : <Pause />}

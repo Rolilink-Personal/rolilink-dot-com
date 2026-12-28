@@ -1,15 +1,19 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { ArrowRight, Plus } from "lucide-react"
-import { interests } from "@/lib/interests"
+import { useLanguage } from "./language"
 
 const notes = [
   {
-    question: "Where do I start with AI-assisted development?",
-    example:
-      "I start with a bug I can reproduce. If pressing Enter runs a search twice, I ask one agent to trace the keystroke and another to write a failing test. I review both before choosing a fix.",
+    title: ["Harness engineering", "Herramientas y pruebas"],
+    question: ["How does an agent check its own work?", "¿Cómo comprueba un agente su trabajo?"],
+    example: [
+      "If a login fails when a session expires, I give the agent a test that reproduces it. The agent can run that one test after each change and see exactly where the login still breaks.",
+      "Si el inicio de sesión falla cuando vence un token, escribo una prueba que reproduce el error. El agente puede ejecutar solo esa prueba después de cada cambio y ver en qué paso sigue fallando.",
+    ],
+    link: "/talks/harness-engineering#20",
+    action: ["Follow a login fix", "Sigue la corrección de un error"],
     drawing: (
       <>
         <path d="M31 16Q31 26 16 25T4 39m27-22v22m0-22q0 8 15 8t13 14" strokeDasharray="3 4" />
@@ -19,9 +23,12 @@ const notes = [
     ),
   },
   {
-    question: "When should an AI assistant say “I don’t know”?",
-    example:
-      "I’d give a support assistant a store’s return policy and ask about the deadline in Spanish and English. Then I’d leave the deadline out and see if the assistant makes one up.",
+    title: ["Codebase gardening", "Cuidado del código"],
+    question: ["What if the same mistake keeps coming up?", "¿Qué hago si un error se repite?"],
+    example: [
+      "Agents copy the examples they find. If an old workaround keeps turning up in reviews, I remove it, simplify the code around it and add a check to keep it from creeping back in.",
+      "Los agentes copian los ejemplos que encuentran. Si al revisar el código veo que vuelven a usar un parche viejo, lo quito, simplifico esa parte del código y agrego una prueba para que el error no se repita.",
+    ],
     drawing: (
       <>
         <path d="m4 17 25-13 27 12-26 13zm0 10 26 13 26-13M4 38l26 13 26-14" />
@@ -30,9 +37,14 @@ const notes = [
     ),
   },
   {
-    question: "How do I check a fix?",
-    example:
-      "I want to see the same test fail before the change and pass afterward. For a bug in the interface, I also open the page and repeat the steps that triggered it.",
+    title: ["Verification", "Verificación"],
+    question: ["What do I check myself?", "¿Qué compruebo yo?"],
+    example: [
+      "I read the changes and try the feature myself. On this site, I leave a slide while the code is still typing, then go back. The editor should start empty and type each line once. A Playwright test repeats that check.",
+      "Reviso los cambios y pruebo la función. En este sitio, avanzo una diapositiva mientras el editor todavía está escribiendo y luego vuelvo. El editor debe empezar en blanco y escribir cada línea una sola vez. Una prueba de Playwright repite esos pasos.",
+    ],
+    link: "/talks/harness-engineering#2",
+    action: ["Try the animation", "Prueba la animación"],
     drawing: (
       <>
         <path d="M41 8Q24 0 11 13C-5 31 13 57 35 49q19-6 15-26M42 46l14 9" />
@@ -41,9 +53,14 @@ const notes = [
     ),
   },
   {
-    question: "What can I run on my own machine?",
-    example:
-      "I’ve run Qwen locally with Ollama. I’m curious how much time and memory a small model needs to write a test that catches a bug I’ve already fixed.",
+    title: ["AI in products", "IA en productos"],
+    question: ["When should an assistant say “I don’t know”?", "¿Cuándo debería decir «no sé» un asistente?"],
+    example: [
+      "For a support assistant, I’d start with questions customers actually ask. I’d test the return deadline in English and Spanish, then take the deadline out of the policy. Does the assistant ask for help or make up a date?",
+      "Para un asistente de soporte, empezaría con preguntas reales de los clientes. Le preguntaría por el plazo de devolución en español y en inglés. Luego quitaría ese dato de la política. ¿Pide ayuda o se inventa una fecha?",
+    ],
+    link: "/talks/fundamentos-de-ia#capitulo-5",
+    action: ["See the returns example", "Ver el ejemplo de la devolución"],
     drawing: (
       <>
         <path d="M9 39 11 8Q31 6 53 8l1 31M9 39h45l7 10Q40 51 2 50zm16 6h11M6 54h51" />
@@ -54,19 +71,23 @@ const notes = [
 ]
 
 export function Interests() {
+  const { es, href, t } = useLanguage()
+  const index = es ? 1 : 0
   const [open, setOpen] = useState<number | null>(null)
+  const active = open === null ? null : notes[open]
   return (
     <section className="wrap interests" aria-labelledby="interests-title">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="interests-title">How I work with AI</h2>
-        <Link href="/panama" className="text-link" lang="es">
-          Servicios de IA en Panamá <ArrowRight />
-        </Link>
-      </div>
+      <h2 id="interests-title">{t("How I work with AI", "Cómo trabajo con IA")}</h2>
+      <p className="lead">
+        {t(
+          "I plan and build features with my team. I review the code our agents write and try each feature myself. I also simplify the code and make tests faster so agents can spot mistakes sooner.",
+          "Planifico y desarrollo nuevas funciones con mi equipo. Reviso el código que escriben los agentes y pruebo cada cambio en la aplicación. También simplifico el código y acelero las pruebas para que los agentes detecten sus errores cuanto antes.",
+        )}
+      </p>
       <div className="subjects">
-        {interests.map((name, i) => (
+        {notes.map((note, i) => (
           <button
-            key={name}
+            key={note.title[0]}
             aria-expanded={open === i}
             aria-controls="field-note"
             onClick={() => setOpen(open === i ? null : i)}
@@ -80,18 +101,25 @@ export function Interests() {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              {notes[i].drawing}
+              {note.drawing}
             </svg>
-            {name}
+            {note.title[index]}
             <Plus aria-hidden size={17} />
           </button>
         ))}
       </div>
       <div hidden={open === null} id="field-note">
-        {open !== null && (
+        {active && (
           <div className="reveal" key={open}>
-            <h3>{notes[open].question}</h3>
-            <p>{notes[open].example}</p>
+            <h3>{active.question[index]}</h3>
+            <div>
+              <p>{active.example[index]}</p>
+              {active.link && (
+                <a href={href(active.link)} className="text-link mt-3">
+                  {active.action[index]} <ArrowRight />
+                </a>
+              )}
+            </div>
           </div>
         )}
       </div>

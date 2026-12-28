@@ -18,7 +18,9 @@ import { Footer } from "@/components/footer"
 import { SocialLinks } from "@/components/social-links"
 import { ThoughtCard } from "@/components/latest-thought-cards"
 import { latestThoughts } from "@/lib/latest-thoughts"
-import { jobExperience, skills, aiSkills, type JobExperience } from "@/content/work-experience"
+import { useLanguage } from "@/components/language"
+import { categoryLabel } from "@/lib/language"
+import { skills, aiSkills, type JobExperience } from "@/content/work-experience"
 import type { BlogPostMeta } from "@/lib/blog"
 
 import { HomeHero, resume } from "@/components/home-hero"
@@ -26,23 +28,24 @@ import { Interests } from "@/components/interests"
 import { Film } from "@/components/motion"
 import "./home.css"
 
-export default function HomeClient({ posts }: { posts: BlogPostMeta[] }) {
-  const items = latestThoughts(posts)
+export default function HomeClient({ posts, jobs }: { posts: BlogPostMeta[]; jobs: JobExperience[] }) {
+  const { lang, t, href } = useLanguage()
+  const items = latestThoughts(posts, lang)
   return (
     <div className="home">
       <Header home />
-      <main>
+      <main lang={lang}>
         <HomeHero />
         <Interests />
         <section id="blog" className="wrap band">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <h2>Articles and talks</h2>
+            <h2>{t("Articles and talks", "Artículos y charlas")}</h2>
             <div className="flex flex-wrap gap-5">
-              <Link href="/blog" className="text-link">
-                All articles <ArrowRight />
+              <Link href={href("/blog")} className="text-link">
+                {t("All articles", "Todos los artículos")} <ArrowRight />
               </Link>
-              <Link href="/talks" className="text-link">
-                Talks &amp; decks <ArrowRight />
+              <Link href={href("/talks")} className="text-link">
+                {t("Talks & decks", "Todas las charlas")} <ArrowRight />
               </Link>
             </div>
           </div>
@@ -56,47 +59,50 @@ export default function HomeClient({ posts }: { posts: BlogPostMeta[] }) {
           <div className="wrap duo band">
             <Film name="skyline" />
             <div className="profile">
-              <h2>About me</h2>
+              <h2>{t("About me", "Sobre mí")}</h2>
               <p className="lead">
-                I live in Panama City and have spent over 12 years building software. At WordPress.com,
-                I worked on how people find plugins. At Capital Markets Gateway, I’ve built tools that help
-                banks keep track of compliance certificates.
+                {t(
+                  "I’ve spent over 12 years building software. At WordPress.com, I worked on how people find plugins. At Capital Markets Gateway, I’ve built tools that help banks keep track of compliance certificates.",
+                  "Llevo más de 12 años desarrollando software. En WordPress.com trabajé en la búsqueda de plugins. En Capital Markets Gateway he creado herramientas para que los bancos lleven el control de sus certificados de cumplimiento.",
+                )}
               </p>
               <div className="facts">
                 <a href="https://cmgx.io/">
-                  <BriefcaseBusiness /> Senior Frontend Engineer at Capital Markets Gateway
+                  <BriefcaseBusiness /> {t("Senior Frontend Engineer at", "Ingeniero frontend sénior en")} Capital Markets Gateway
                 </a>
                 <span>
-                  <Languages /> Spanish and English
+                  <Languages /> {t("Spanish and English", "Español e inglés")}
                 </span>
                 <span>
-                  <Trophy /> FC Barcelona fan
+                  <Trophy /> {t("FC Barcelona fan", "Fan del Barça")}
                 </span>
                 <span>
-                  <Cat aria-hidden="true" /> Dad to a black cat
+                  <Cat aria-hidden="true" /> {t("Dad to a black cat", "Tengo un gato negro")}
                 </span>
               </div>
               <div className="flex gap-6 items-center">
                 <a href={resume} className="text-link" download>
-                  View resume <FileText />
+                  {t("View resume", "Ver mi CV")} <FileText />
                 </a>
                 <SocialLinks />
               </div>
             </div>
           </div>
         </section>
-        <Experience />
+        <Experience jobs={jobs} />
         <section className="interlude">
           <div className="wrap duo py-10">
             <div>
-              <h2>Making music with AI</h2>
+              <h2>{t("Making music with AI", "Hacer música con IA")}</h2>
               <p className="lead">
-                Outside of work, I experiment with Suno. Sometimes I write the lyrics myself, sometimes I get
-                help from a language model. Then I give Suno a direction and see where it takes the song.
+                {t(
+                  "Outside of work, I experiment with Suno. Sometimes I write the lyrics myself, sometimes I get help from a language model. Then I give Suno a direction and see where it takes the song.",
+                  "En mi tiempo libre experimento con Suno. A veces escribo la letra yo mismo y otras veces me ayuda un modelo de lenguaje. Luego le doy a Suno una idea del sonido que busco y escucho qué sale.",
+                )}
               </p>
-              <Link className="action primary mt-6" href="/ai-music">
+              <Link className="action primary mt-6" href={href("/ai-music")}>
                 <Music />
-                Listen to my tracks
+                {t("Listen to my tracks", "Escuchar mis canciones")}
               </Link>
             </div>
             <Film name="studio" />
@@ -108,7 +114,8 @@ export default function HomeClient({ posts }: { posts: BlogPostMeta[] }) {
   )
 }
 
-function Experience() {
+function Experience({ jobs }: { jobs: JobExperience[] }) {
+  const { lang, t } = useLanguage()
   const [active, setActive] = useState(0)
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -124,7 +131,7 @@ function Experience() {
   return (
     <section id="experience" className="wrap band grid lg:grid-cols-[2fr_3fr] items-start gap-10">
       <div className="lg:sticky top-24">
-        <h2>Recent roles</h2>
+        <h2>{t("Recent roles", "Experiencia profesional")}</h2>
         <div className="hidden lg:block mt-7">
           <div className="flex flex-wrap gap-2">
             {skills.map((skill) => (
@@ -134,19 +141,19 @@ function Experience() {
             ))}
           </div>
           <h3 className="my-5 flex gap-2">
-            <Sparkles className="text-blue-600" /> My AI toolkit
+            <Sparkles className="text-blue-600" /> {t("My AI toolkit", "Mis herramientas de IA")}
           </h3>
           <div className="flex flex-wrap gap-2">
             {aiSkills.map((skill) => (
               <span className="skill" key={skill.name}>
-                {skill.name}
+                {categoryLabel(skill.name, lang)}
               </span>
             ))}
           </div>
         </div>
       </div>
       <div className="grid gap-5">
-        {jobExperience.map((job, index) => (
+        {jobs.map((job, index) => (
           <Job key={job.period} job={job} index={index} active={index === active} />
         ))}
       </div>
@@ -155,6 +162,7 @@ function Experience() {
 }
 
 function Job({ job, index, active }: { job: JobExperience; index: number; active: boolean }) {
+  const { t } = useLanguage()
   const [expanded, setExpanded] = useState(false)
   return (
     <article data-job={index} data-active={active} className="surface job p-5 sm:p-7">
@@ -173,11 +181,11 @@ function Job({ job, index, active }: { job: JobExperience; index: number; active
         </div>
       </div>
       <button
-        className="text-link mt-5 lg:hidden"
+        className="text-link mt-5 lg:hidden!"
         aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
       >
-        {expanded ? "Hide" : "Show"} achievements <ChevronDown className={expanded ? "rotate-180" : ""} />
+        {expanded ? t("Hide achievements", "Ocultar logros") : t("Show achievements", "Ver logros")} <ChevronDown className={expanded ? "rotate-180" : ""} />
       </button>
       <div className={expanded ? "reveal" : "hidden lg:block"}>
         <ul className="space-y-3 muted text-[15px] leading-relaxed my-5 pl-4 list-disc marker:text-blue-500">

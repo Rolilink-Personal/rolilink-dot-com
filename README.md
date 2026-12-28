@@ -18,6 +18,17 @@ yarn build    # production build
 yarn start    # serve the production build
 ```
 
+## Languages
+
+English routes live in `app/(en)/` and Spanish routes in `app/panama/`.
+They use the same page components, menus and responsive layout. The switch
+preserves the page and slide number. Supply the English path to `pageMetadata`
+and pass `lang: "es"` for a Spanish page. Include any new pair in the sitemap.
+
+The Spanish work history in `content/work-experience.es.ts` uses the job order,
+links, skills and dates in `content/work-experience.ts`. The original résumé
+download is shared by both versions.
+
 ## Blog
 
 Posts are plain MDX files in `content/blog/` (one file per post, e.g.
@@ -28,7 +39,15 @@ optional `image`, `featured`, `tags`, `draft`) and rendered through
 highlighting, GFM tables, mermaid, Tweet/YouTube/LinkedIn embeds, zoomable
 images).
 
-Machine-readable feeds: `/robots.txt`, `/sitemap.xml`, `/rss.xml`.
+For a Spanish translation, add the same filename in `content/blog/es/` with a
+translated `title`, `excerpt` and MDX body. The English file supplies the rest
+of the metadata and controls publication. If the translation is missing, the
+English post is shown. The local editor manages the English file.
+
+The home page and article cards use a frame from `public/meetup.mp4` at 4.032 s
+for `hello-world.webp`. The 1024 × 576 crop starts at (896, 144).
+
+Crawlers can read `/robots.txt`, `/sitemap.xml` and `/rss.xml`.
 
 ## Homepage
 
@@ -39,18 +58,38 @@ The collection pages have individual video controls.
 ## Talks and course materials
 
 Edit `content/talks.ts` to pair a recording with its slides. The homepage draws
-from dated entries. The Spanish services page at `/panama` links to examples
-inside both local decks.
+from dated entries. Both homepages link to examples inside the local decks.
 
 - `/talks/harness-engineering#19` opens slide 19 directly. The build combines
   the player and slide HTML in `app/talks/harness-engineering/`. The fonts,
   diagrams and animation code live in `public/decks/harness-engineering/`.
   Use the arrow keys or swipe to navigate, **P** to pause, **R** to replay,
   **Z** to zoom and **F** for full screen.
-- `/talks/fundamentos-de-ia` links to six chapters in
-  `public/decks/fundamentos-de-ia.pdf`. When replacing the PDF, check the
-  chapter page numbers, download size and preview images in
-  `public/images/talks/fundamentos/`.
+- `/talks/fundamentos-de-ia#152` opens the first slide of chapter five.
+  The same viewer lives at `/panama/talks/fundamentos-de-ia`. Search in Spanish,
+  enter a page number, swipe or use the arrow keys. **Z** zooms and **F** starts
+  presentation mode. The PDF has all six chapters for offline use.
+
+### Updating the course
+
+Keep both PowerPoint originals outside the repository. They contain private
+speaker notes. Put the corresponding public print export at
+`public/decks/fundamentos-de-ia.pdf`. To rebuild the 194-slide viewer, run these
+commands from the repository root in a Python 3 environment.
+
+```bash
+python3 -m pip install pypdfium2 Pillow
+python3 scripts/prepare-course.py /path/to/slides-1-123.pptx /path/to/slides-124-194.pptx
+```
+
+The script reads visible slide text in presentation order into
+`content/course-slides.json`. It renders the print layouts into separate WebP
+files and one thumbnail sheet under `public/decks/fundamentos-de-ia/`. The site
+serves these files directly. No external slide host or Python installation is
+needed in production. When replacing slides, check the Spanish descriptions
+for image-only slides in `content/course-diagrams.ts`, the chapter breaks in
+`app/talks/fundamentos-de-ia/slides.ts` and the six chapter previews under
+`public/images/talks/fundamentos/`.
 
 ## Music page
 

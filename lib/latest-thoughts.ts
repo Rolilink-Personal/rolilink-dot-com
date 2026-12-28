@@ -1,4 +1,5 @@
-import { talks } from "@/content"
+import { talksFor } from "@/content/talks"
+import { localPath, type Language } from "./language"
 import type { BlogPostMeta } from "@/lib/blog"
 
 export interface ThoughtItem {
@@ -12,13 +13,13 @@ export interface ThoughtItem {
   image?: string
 }
 
-export function latestThoughts(posts: BlogPostMeta[]): ThoughtItem[] {
+export function latestThoughts(posts: BlogPostMeta[], lang: Language): ThoughtItem[] {
   const items: ThoughtItem[] = posts.map((post) => ({
     ...post,
     type: "post",
-    href: `/blog/${post.slug}`,
+    href: localPath(`/blog/${post.slug}`, lang),
   }))
-  for (const talk of talks) {
+  for (const talk of talksFor(lang)) {
     if (!talk.date) continue
     const href = talk.videoUrl || talk.deckUrl
     if (href)

@@ -1,4 +1,5 @@
 import { FileText, Mail } from "lucide-react"
+import { useLanguage } from "./language"
 import { Blueprint } from "./blueprint"
 import { Film } from "./motion"
 import { contact } from "./header"
@@ -6,24 +7,23 @@ import { contact } from "./header"
 export const resume = "https://drive.google.com/uc?export=download&id=1DM0vFiZBQmPtNNY9vHwnirCW4bmWEnFo"
 
 function Actions() {
+  const { t } = useLanguage()
   return (
     <div className="actions flex flex-wrap items-center gap-3">
       <a href={contact} className="action primary">
         <Mail />
-        Email me
+        {t("Email me", "Escríbeme")}
       </a>
       <a href={resume} className="action" download>
         <FileText />
-        View Resume
+        {t("View Resume", "Ver mi CV")}
       </a>
     </div>
   )
 }
 
-const bio =
-  "I build web apps with React and Node.js. I’m open to remote contracts with U.S. teams. In Panama, I help teams use coding agents and build AI-powered products."
-
 export function HomeHero() {
+  const { t } = useLanguage()
   return (
     <section className="opening">
       <div className="scene">
@@ -33,7 +33,7 @@ export function HomeHero() {
       <div className="wrap">
         <div className="intro-copy">
           <h1>
-            Hey, I'm{" "}
+            {t("Hey, I'm", "Hola, soy")}{" "}
             <span>
               Rolando
               <svg aria-hidden="true" viewBox="0 0 265 19" fill="none">
@@ -47,8 +47,13 @@ export function HomeHero() {
               </svg>
             </span>
           </h1>
-          <h2>Senior Software Engineer in Panama</h2>
-          <p>{bio}</p>
+          <h2>{t("Senior Software Engineer", "Ingeniero de software sénior")}</h2>
+          <p>
+            {t(
+              "I live in Panama City and build web apps with React and Node.js. I take on remote contracts with U.S. teams.",
+              "Trabajo con React y Node.js desde la ciudad de Panamá. Me especializo en crear productos con IA y en desarrollar software con agentes de programación.",
+            )}
+          </p>
           <Actions />
         </div>
       </div>

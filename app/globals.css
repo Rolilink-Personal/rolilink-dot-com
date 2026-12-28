@@ -136,6 +136,16 @@ html {
   font-size: 1.35rem;
   font-weight: 750;
 }
+.language-link {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 42px;
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--sub);
+}
+.language-link:hover { color: white; text-decoration: underline; text-underline-offset: 5px; }
 .site-links {
   gap: clamp(1.2rem, 3vw, 3.2rem);
   font-size: 0.96rem;

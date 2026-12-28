@@ -26,7 +26,7 @@ async function expectHeaderNav(page: Page): Promise<void> {
 
 async function expectFooter(page: Page): Promise<void> {
   const footer = page.getByRole("contentinfo")
-  await expect(footer.getByText("Tell me about your project in English or Spanish.")).toBeVisible()
+  await expect(footer.getByText("Say hi in English or Spanish.")).toBeVisible()
   await expect(footer.getByRole("link", { name: "How I work with AI" })).toHaveAttribute(
     "href",
     "/#interests-title",
@@ -39,9 +39,9 @@ test.describe("public pages (prod build)", () => {
     await page.goto("/")
 
     await expect(page.getByRole("heading", { level: 1, name: /Hey, I'm Rolando/ })).toBeVisible()
-    await expect(page.getByRole("heading", { name: "Senior Software Engineer in Panama" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Senior Software Engineer" })).toBeVisible()
     await expect(page.getByText("remote contracts with U.S. teams")).toBeVisible()
-    await expect(page.getByText("use coding agents and build AI-powered products")).toBeVisible()
+    await expect(page.getByText("I review the code our agents write and try each feature myself.")).toBeVisible()
     await expect(page.getByRole("link", { name: "Email me", exact: true })).toHaveAttribute(
       "href",
       /^mailto:me@rolilink\.com(?:\?|$)/,
@@ -76,6 +76,7 @@ test.describe("public pages (prod build)", () => {
     await expect(all).toHaveAttribute("aria-pressed", "true")
     await expect(insights).toHaveAttribute("aria-pressed", "false")
     await expect(post.getByText("Featured / Insights")).toBeVisible()
+    await expect(post.locator("img")).toHaveAttribute("src", "/images/blog/hello-world.webp")
     await expect(post.getByText("A little about me and the time I wrote code for a bowling alley.")).toBeVisible()
 
     await insights.click()

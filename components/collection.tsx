@@ -1,6 +1,8 @@
 "use client"
 import { useState, type ReactNode } from "react"
 import { Search, ArrowLeft, ArrowRight } from "lucide-react"
+import { categoryLabel, searchText } from "@/lib/language"
+import { useLanguage } from "./language"
 import { interests } from "@/lib/interests"
 import { Header } from "./header"
 import { ArticleDraft } from "./article-draft"
@@ -38,6 +40,7 @@ export function Collection<T extends Entry>({
   scene,
   tracks,
 }: CollectionProps<T>) {
+  const { lang, t } = useLanguage()
   const [query, search] = useState("")
   const [category, filter] = useState("All")
   const [page, go] = useState(0)
@@ -47,15 +50,14 @@ export function Collection<T extends Entry>({
   )
   for (const topic of topics) used.delete(topic)
   const categories = ["All", ...topics, ...Array.from(used).sort()]
+  const term = searchText(query)
   const matches = entries
-    .filter(
-      (item) =>
-        (category === "All" || item.category === category || item.tags?.includes(category)) &&
-        [item.title, item.category, item.excerpt, ...(item.tags ?? [])]
-          .join(" ")
-          .toLowerCase()
-          .includes(query.toLowerCase().trim()),
-    )
+    .filter((item) => {
+      const labels = [item.category, ...(item.tags ?? [])]
+      if (category !== "All" && !labels.includes(category)) return false
+      const text = [item.title, item.excerpt, ...labels, ...labels.map((label) => categoryLabel(label, lang))]
+      return searchText(text.join(" ")).includes(term)
+    })
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
   const size = tracks ? Math.max(1, entries.length) : 6
   const total = Math.ceil(matches.length / size)
@@ -108,7 +110,7 @@ export function Collection<T extends Entry>({
           </div>
           {matches.length === 0 && (
             <div className="py-14 text-center">
-              <p>No matches found.</p>
+              <p>{t("No matches found.", "No encontré resultados.")}</p>
               <button
                 className="chip mt-4"
                 onClick={() => {
@@ -116,17 +118,17 @@ export function Collection<T extends Entry>({
                   filter("All")
                 }}
               >
-                Clear filters
+                {t("Clear filters", "Quitar filtros")}
               </button>
             </div>
           )}
           {total > 1 && (
             <div className="flex justify-center gap-4 items-center mt-10">
-              <button disabled={!page} aria-label="Previous page" onClick={() => go(page - 1)}>
+              <button disabled={!page} aria-label={t("Previous page", "Página anterior")} onClick={() => go(page - 1)}>
                 <ArrowLeft />
               </button>
               {page + 1} / {total}
-              <button aria-label="Next page" disabled={page + 1 === total} onClick={() => go(page + 1)}>
+              <button aria-label={t("Next page", "Página siguiente")} disabled={page + 1 === total} onClick={() => go(page + 1)}>
                 <ArrowRight />
               </button>
             </div>

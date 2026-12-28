@@ -56,10 +56,10 @@ test("AI topics open one note at a time and close on a second click", async ({ p
   const section = page.getByRole("region", { name: "How I work with AI" })
   const note = section.locator("#field-note")
   const topics = [
-    ["Coding Agents", "AI-assisted development", "trace the keystroke"],
-    ["AI Engineering", "AI assistant", "return policy"],
-    ["Verification", "check a fix", "fail before the change"],
-    ["Local Models", "my own machine", "time and memory"],
+    ["Harness engineering", "How does an agent check its own work?", "run that one test"],
+    ["Codebase gardening", "What if the same mistake keeps coming up?", "Agents copy the examples"],
+    ["Verification", "What do I check myself?", "A Playwright test repeats that check"],
+    ["AI in products", "When should an assistant say", "make up a date"],
   ]
   await expect(section.getByRole("button", { expanded: false })).toHaveCount(topics.length)
   await expect(note).toBeHidden()
@@ -88,6 +88,7 @@ test("the three latest cards include the personal post and both new titles in an
   }
   const post = cards.filter({ has: page.getByRole("heading", { name: "Hello, World", exact: true }) })
   await expect(post.getByText("A little about me and the time I wrote code for a bowling alley.")).toBeVisible()
+  await expect(post.locator("img")).toHaveAttribute("src", "/images/blog/hello-world.webp")
   await post.getByRole("link", { name: "Read article" }).click()
   await expect(page).toHaveURL(/\/blog\/hello-world$/)
   await expect(page.getByRole("heading", { level: 1, name: "Hello, World", exact: true })).toBeVisible()

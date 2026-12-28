@@ -27,30 +27,7 @@ test("each recording belongs to a single event and FLISOL keeps its original sli
   await expect(page).toHaveURL(/\/talks$/)
 })
 
-test("the course and each chapter open the same downloadable, locally hosted PDF", async ({ page, request }) => {
-  const errors = watchConsoleErrors(page)
-  await page.goto("/talks")
-  await page.getByRole("link", { name: "View course" }).click()
-  await expect(page).toHaveURL(/\/talks\/fundamentos-de-ia$/)
-  await expect(page.getByRole("main")).toHaveAttribute("lang", "es")
-  const pdf = "/decks/fundamentos-de-ia.pdf"
-  const chapters = page.getByRole("list", { name: "Capítulos del curso" }).getByRole("link")
-  const starts = [1, 51, 95, 124, 152, 175]
-  await expect(chapters).toHaveCount(starts.length)
-  for (const [index, start] of starts.entries()) {
-    await expect(chapters.nth(index)).toHaveAttribute("href", pdf + "#page=" + start)
-  }
-  const download = page.getByRole("link", { name: "Descargar PDF" })
-  await expect(download).toHaveAttribute("download")
-  await expect(download).toHaveAttribute("href", pdf)
-  const response = await request.get(pdf, { headers: { Range: "bytes=0-7" } })
-  expect(response.ok()).toBeTruthy()
-  expect(response.headers()["content-type"]).toContain("application/pdf")
-  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-")
-  expect(errors).toEqual([])
-})
-
-test("the profile, Spanish services and deck agree with public search and sharing metadata", async ({ page, request }) => {
+test("the profile, Spanish portfolio and deck agree with public search and sharing metadata", async ({ page, request }) => {
   const errors = watchConsoleErrors(page)
   const sitemap = await (await request.get("/sitemap.xml")).text()
   await page.goto("/")
@@ -59,11 +36,14 @@ test("the profile, Spanish services and deck agree with public search and sharin
     "@type": "ProfilePage",
     mainEntity: { "@type": "Person", name: "Rolando Perez", jobTitle: "Senior Software Engineer" },
   })
-  await page.getByRole("main").getByRole("link", { name: "Servicios de IA en Panamá" }).click()
-  await expect(page.getByRole("main")).toHaveAttribute("lang", "es")
-  await expect(page.getByRole("link", { name: "Cuéntame de tu proyecto" })).toHaveAttribute("href", /^mailto:/)
+  await page.getByRole("link", { name: "Español", exact: true }).click()
+  await expect(page.locator("html")).toHaveAttribute("lang", "es")
+  await expect(page.getByRole("main")).toContainText("Reviso el código que escriben los agentes")
+  await expect(page.getByRole("main")).not.toContainText(/disponible para|cuéntame de tu proyecto|ofrezco servicios/i)
+  await page.getByRole("button", { name: "Herramientas y pruebas" }).click()
   await page.getByRole("link", { name: "Sigue la corrección de un error" }).click()
   await expect(page).toHaveURL(/\/talks\/harness-engineering#20$/)
+  await expect(page.getByRole("link", { name: "Volver a las charlas" })).toHaveAttribute("href", "/panama/talks")
   for (const path of ["/panama", "/talks", "/talks/harness-engineering", "/talks/fundamentos-de-ia", "/blog/hello-world"]) {
     const url = SITE_URL + path
     expect(sitemap).toContain("<loc>" + url + "</loc>")

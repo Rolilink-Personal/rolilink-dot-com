@@ -3,6 +3,7 @@
 import { Pause, Play, Star, X } from "lucide-react"
 import { useState } from "react"
 import type { Song } from "@/content/songs"
+import { useLanguage } from "@/components/language"
 import { Collection } from "@/components/collection"
 import { genreLabel } from "@/components/collection-filters"
 import { MusicPlayer } from "./player"
@@ -15,6 +16,7 @@ interface Track extends Song {
 }
 
 export default function Music({ tracks }: { tracks: Track[] }) {
+  const { t } = useLanguage()
   const playlist = tracks.filter((t) => t.local)
   const [current, setCurrent] = useState<Song>(() => playlist.find((song) => song.featured) ?? playlist[0])
   const [playing, setPlaying] = useState(false)
@@ -35,11 +37,11 @@ export default function Music({ tracks }: { tracks: Track[] }) {
     <div className="music-page">
       <Collection
         scene="studio"
-        title="AI Music"
+        title={t("AI Music", "Música con IA")}
         entries={tracks}
-        placeholder="Search songs..."
+        placeholder={t("Search songs...", "Buscar canciones...")}
         tracks
-        description="Lyrics, loops, and experiments I’ve made with Suno."
+        description={t("Lyrics, loops, and experiments I’ve made with Suno.", "Letras, ritmos y experimentos que he hecho con Suno.")}
         renderEntry={(song) => {
           const active = playing && current?.sunoId === song.sunoId
           const open = embed?.sunoId === song.sunoId
@@ -49,7 +51,7 @@ export default function Music({ tracks }: { tracks: Track[] }) {
               <div className="min-w-0">
                 {song.featured && (
                   <small className="track-featured">
-                    <Star size={12} fill="currentColor" aria-hidden /> Featured
+                    <Star size={12} fill="currentColor" aria-hidden /> {t("Featured", "Destacada")}
                   </small>
                 )}
                 <h2>{song.title}</h2>
@@ -62,8 +64,8 @@ export default function Music({ tracks }: { tracks: Track[] }) {
               <span className="tabular-nums hidden sm:block">{song.duration}</span>
               <button
                 className="stretched"
-                aria-label={active ? "Pause" : open ? "Close player" : "Play"}
-                title={(song.local ? "" : "Suno player · ") + song.title}
+                aria-label={active ? t("Pause", "Pausar") : open ? t("Close player", "Cerrar reproductor") : t("Play", "Reproducir")}
+                title={(song.local ? "" : t("Suno player · ", "Reproductor de Suno · ")) + song.title}
                 aria-description={song.title}
                 onClick={() => select(song)}
               >

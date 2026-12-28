@@ -1,3 +1,6 @@
+"use client"
+
+import { useLanguage } from "./language"
 import Link from "next/link"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { SocialLinks } from "./social-links"
@@ -23,31 +26,31 @@ function PanamaIcon() {
 }
 
 export function Footer() {
+  const { href, t } = useLanguage()
   return (
     <footer className="site-foot">
       <div className="wrap">
         <div className="foot-main">
           <div className="signature">
-            <Link className="brand" href="/" aria-label="Rolilink home">
+            <Link className="brand" href={href("/")} aria-label={t("Rolilink home", "Inicio de Rolilink")}>
               Rolilink
             </Link>
-            <p>Tell me about your project in English or Spanish.</p>
+            <p>{t("Say hi in English or Spanish.", "Escríbeme en español o en inglés.")}</p>
           </div>
           <div className="foot-links">
-            <h3>Explore</h3>
-            <Link href="/#about">About me</Link>
-            <Link href="/#interests-title">How I work with AI</Link>
-            <Link href="/#experience">Experience</Link>
-            <Link href="/panama" lang="es">Servicios de IA en Panamá</Link>
+            <h3>{t("Explore", "Explora")}</h3>
+            <Link href={href("/") + "#about"}>{t("About me", "Sobre mí")}</Link>
+            <Link href={href("/") + "#interests-title"}>{t("How I work with AI", "Cómo trabajo con IA")}</Link>
+            <Link href={href("/") + "#experience"}>{t("Experience", "Experiencia")}</Link>
           </div>
           <div className="foot-links">
-            <h3>Work</h3>
-            <Link href="/blog">Articles</Link>
-            <Link href="/talks">Talks &amp; Decks</Link>
-            <Link href="/ai-music">AI Music</Link>
+            <h3>{t("Work", "Publicaciones")}</h3>
+            <Link href={href("/blog")}>{t("Articles", "Artículos")}</Link>
+            <Link href={href("/talks")}>{t("Talks & Decks", "Charlas")}</Link>
+            <Link href={href("/ai-music")}>{t("AI Music", "Música con IA")}</Link>
           </div>
           <div className="foot-links foot-contact">
-            <h3>Get in touch</h3>
+            <h3>{t("Get in touch", "Contacto")}</h3>
             <a href={contact}>
               me@rolilink.com <ArrowUpRight size={16} aria-hidden />
             </a>
@@ -57,10 +60,10 @@ export function Footer() {
         <div className="foot-base">
           <p>
             <PanamaIcon />
-            Built in Panama by Rolando Perez
+            {t("Built in Panama by Rolando Perez", "Hecho en Panamá por Rolando Pérez")}
           </p>
           <a href="#top">
-            Back to top <ArrowUp size={16} aria-hidden />
+            {t("Back to top", "Volver arriba")} <ArrowUp size={16} aria-hidden />
           </a>
         </div>
       </div>

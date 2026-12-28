@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language"
 import { useEffect, useRef, useState } from "react"
 import { ArrowUpRight, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX, X } from "lucide-react"
 import type { Song } from "@/content/songs"
@@ -27,6 +28,7 @@ export function MusicPlayer({
   embed,
   closeEmbed,
 }: PlayerProps) {
+  const { t } = useLanguage()
   const ref = useRef<HTMLAudioElement>(null)
   const [elapsed, setElapsed] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -63,7 +65,7 @@ export function MusicPlayer({
     )
   }
   return (
-    <aside className="music-widget" aria-label="Music player">
+    <aside className="music-widget" aria-label={t("Music player", "Reproductor de música")}>
       <audio
         ref={ref}
         src={"/music/" + current.sunoId + ".mp3"}
@@ -94,9 +96,9 @@ export function MusicPlayer({
           <div className="flex items-center gap-3">
             <strong className="truncate mr-auto">{embed.title}</strong>
             <a href={"https://suno.com/song/" + embed.sunoId} target="_blank" rel="noopener noreferrer">
-              Open on Suno <ArrowUpRight size={15} />
+              {t("Open on Suno", "Abrir en Suno")} <ArrowUpRight size={15} />
             </a>
-            <button aria-label="Close Suno player" onClick={closeEmbed}>
+            <button aria-label={t("Close Suno player", "Cerrar reproductor de Suno")} onClick={closeEmbed}>
               <X size={20} />
             </button>
           </div>
@@ -123,19 +125,19 @@ export function MusicPlayer({
                 </span>
               )}
               {failed
-                ? "Audio unavailable"
+                ? t("Audio unavailable", "Audio no disponible")
                 : requested
-                  ? "Now playing"
+                  ? t("Now playing", "En reproducción")
                   : embed
-                    ? "Paused"
-                    : "Background music"}
+                    ? t("Paused", "En pausa")
+                    : t("Background music", "Música de fondo")}
             </div>
             <a
               className="track-link"
               href={"https://suno.com/song/" + current.sunoId}
               target="_blank"
               rel="noopener noreferrer"
-              title="Open on Suno"
+              title={t("Open on Suno", "Abrir en Suno")}
             >
               <strong className="truncate">{current.title}</strong>
               <ArrowUpRight size={14} />
@@ -143,12 +145,12 @@ export function MusicPlayer({
           </div>
         </div>
         <div className="transport">
-          <button aria-label="Previous track" onClick={() => advance(-1)}>
+          <button aria-label={t("Previous track", "Canción anterior")} onClick={() => advance(-1)}>
             <SkipBack size={18} fill="currentColor" />
           </button>
           <button
             className="listen"
-            aria-label={requested ? "Pause background music" : "Play background music"}
+            aria-label={requested ? t("Pause background music", "Pausar música de fondo") : t("Play background music", "Reproducir música de fondo")}
             onClick={() => {
               if (embed) closeEmbed()
               onRequest(!requested)
@@ -156,7 +158,7 @@ export function MusicPlayer({
           >
             {requested ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
           </button>
-          <button aria-label="Next track" onClick={() => advance(1)}>
+          <button aria-label={t("Next track", "Canción siguiente")} onClick={() => advance(1)}>
             <SkipForward size={18} fill="currentColor" />
           </button>
         </div>
@@ -164,7 +166,7 @@ export function MusicPlayer({
           <span>{clock(elapsed)}</span>
           <input
             type="range"
-            aria-label="Seek"
+            aria-label={t("Seek", "Posición")}
             min={0}
             max={duration || 1}
             step=".1"
@@ -181,7 +183,7 @@ export function MusicPlayer({
         </div>
         <div className="volume">
           <button
-            aria-label={muted || !volume ? "Unmute" : "Mute"}
+            aria-label={muted || !volume ? t("Unmute", "Activar sonido") : t("Mute", "Silenciar")}
             onClick={() => {
               if (!volume) setVolume(0.22)
               setMuted(volume > 0 && !muted)
@@ -194,7 +196,7 @@ export function MusicPlayer({
             min={0}
             max={1}
             step=".01"
-            aria-label="Volume"
+            aria-label={t("Volume", "Volumen")}
             value={muted ? 0 : volume}
             style={{ backgroundSize: (muted ? 0 : volume * 100) + "% 100%" }}
             onChange={(e) => {

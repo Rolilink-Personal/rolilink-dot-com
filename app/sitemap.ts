@@ -1,24 +1,17 @@
 import type { MetadataRoute } from "next"
+import { getAllPosts } from "@/lib/blog"
+import { languageLinks } from "@/lib/language"
+import { SITE_URL } from "@/lib/site"
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rolilink.com"
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Dynamic import so the sitemap stays fresh on revalidation at build time.
-  const { getAllPosts } = await import("@/lib/blog")
-
-  const staticRoutes: MetadataRoute.Sitemap = ["/", "/blog", "/talks", "/ai-music"].map((path) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: path === "/" ? 1 : 0.8,
-  }))
-
-  const postRoutes: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "yearly",
-    priority: 0.6,
-  }))
-
-  return [...staticRoutes, ...postRoutes]
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages = [
+    "/", "/blog", "/talks", "/talks/fundamentos-de-ia", "/ai-music",
+    ...getAllPosts().map(({ slug }) => "/blog/" + slug),
+  ]
+  const bilingual = pages.flatMap((path) => {
+    const links = languageLinks(path)
+    const languages = Object.fromEntries(Object.entries(links).map(([key, value]) => [key, SITE_URL + value]))
+    return [languages.en, languages["es-PA"]].map((url) => ({ url, alternates: { languages } }))
+  })
+  return [...bilingual, { url: SITE_URL + "/talks/harness-engineering" }]
 }

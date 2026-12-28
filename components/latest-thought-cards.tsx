@@ -3,21 +3,20 @@ import { ArrowUpRight, ArrowRight, Presentation, FileText, Mic } from "lucide-re
 import Link from "next/link"
 import type { ThoughtItem } from "@/lib/latest-thoughts"
 
-export function formatDate(date: string) {
-  return new Date(date + "T00:00:00").toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
-}
+import { formatDate } from "@/lib/language"
+import { useLanguage } from "./language"
 
-const media = {
-  post: { label: "Article", icon: FileText, cta: "Read article" },
-  video: { label: "Talk", icon: Mic, cta: "Watch talk" },
-  deck: { label: "Deck", icon: Presentation, cta: "View slides" },
+function externalProps(url: string) {
+  return url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" }
 }
 
 export function ThoughtCard({ item }: { item: ThoughtItem }) {
+  const { lang, t } = useLanguage()
+  const media = {
+    post: { label: t("Article", "Artículo"), icon: FileText, cta: t("Read article", "Leer artículo") },
+    video: { label: t("Talk", "Charla"), icon: Mic, cta: t("Watch talk", "Ver charla") },
+    deck: { label: t("Deck", "Presentación"), icon: Presentation, cta: t("View slides", "Ver diapositivas") },
+  }
   const { type, href, title, excerpt, date, image, slides } = item
   const { label, icon: Icon, cta } = media[type]
   return (
@@ -29,22 +28,23 @@ export function ThoughtCard({ item }: { item: ThoughtItem }) {
             <Icon size={15} />
             {label}
           </span>
-          <time dateTime={date}>{formatDate(date)}</time>
+          <time dateTime={date}>{formatDate(date, lang)}</time>
         </div>
-        <h3 className="text-xl mt-4 mb-2">{title}</h3>
+        <h3 className="text-xl mt-4 mb-2" lang={type === "post" ? undefined : "es"}>{title}</h3>
         <p className="muted mb-6 line-clamp-3">{excerpt}</p>
         <div className="flex flex-wrap gap-5 mt-auto">
-          <Link
-            href={href}
-            className="text-link stretched"
-            target={type === "post" ? undefined : "_blank"}
-            rel="noopener noreferrer"
-          >
-            {cta} {type === "post" ? <ArrowRight /> : <ArrowUpRight />}
-          </Link>
+          {type === "post" ? (
+            <Link href={href} className="text-link stretched">
+              {cta} <ArrowRight />
+            </Link>
+          ) : (
+            <a href={href} className="text-link stretched" {...externalProps(href)}>
+              {item.deckLabel ?? cta} {href.startsWith("/") ? <ArrowRight /> : <ArrowUpRight />}
+            </a>
+          )}
           {slides && (
-            <a href={slides} className="text-link relative" target="_blank" rel="noopener noreferrer">
-              View slides <ArrowUpRight />
+            <a href={slides} className="text-link relative" {...externalProps(slides)}>
+              {t("View slides", "Ver diapositivas")} <ArrowUpRight />
             </a>
           )}
         </div>

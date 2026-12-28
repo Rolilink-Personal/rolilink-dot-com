@@ -1,6 +1,5 @@
 import { getAllPosts } from "@/lib/blog"
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rolilink.com"
+import { SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-static"
 
@@ -39,7 +38,7 @@ export async function GET() {
     `    <title>${escapeXml("Rolando Perez - Blog")}</title>`,
     `    <link>${SITE_URL}/blog</link>`,
     `    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>`,
-    "    <description>Rolando Perez on coding agents, AI engineering, verification, and local models.</description>",
+    "    <description>Rolando Perez on building software, working with AI and life in Panama City.</description>",
     `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,
     items,
     "  </channel>",

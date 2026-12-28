@@ -18,6 +18,19 @@ yarn build    # production build
 yarn start    # serve the production build
 ```
 
+## Languages
+
+English routes live in `app/(en)/` and Spanish routes in `app/es/`.
+Spanish URLs start with `/es` and keep `es-PA` in the language links.
+Older `/panama` links redirect permanently to the corresponding Spanish page.
+They use the same page components, menus and responsive layout. The switch
+preserves the page and slide number. Supply the English path to `pageMetadata`
+and pass `lang: "es"` for a Spanish page. Include any new pair in the sitemap.
+
+The Spanish work history in `content/work-experience.es.ts` uses the job order,
+links, skills and dates in `content/work-experience.ts`. The original résumé
+download is shared by both versions.
+
 ## Blog
 
 Posts are plain MDX files in `content/blog/` (one file per post, e.g.
@@ -28,13 +41,77 @@ optional `image`, `featured`, `tags`, `draft`) and rendered through
 highlighting, GFM tables, mermaid, Tweet/YouTube/LinkedIn embeds, zoomable
 images).
 
-Machine-readable feeds: `/robots.txt`, `/sitemap.xml`, `/rss.xml`.
+For a Spanish translation, add the same filename in `content/blog/es/` with a
+translated `title`, `excerpt` and MDX body. The English file supplies the rest
+of the metadata and controls publication. If the translation is missing, the
+English post is shown. The local editor manages the English file.
+
+Both languages use the same 1440 × 864 studio portrait in
+`public/images/blog/hello-world.webp` for the article cards, the “Hello, World”
+cover and the author byline.
+
+## Search and social previews
+
+`/robots.txt` points to `/sitemap.xml`, which includes both languages.
+`/llms.txt` gives agents a short guide to the portfolio, articles and talks.
+The article feed is available at `/rss.xml`.
+
+Open Graph and X Cards use `public/images/rolando-perez.jpg` as the default
+sharing image. Keep the face centered for square thumbnails. The JPEG is
+1200 × 630 and under 600 KB. New posts can supply a different cover.
+The standalone interactive deck includes the same tags in `player.html`.
 
 ## Homepage
 
 The desk scene includes an animated SVG blueprint. The home videos are muted,
 load when visible, and show WebP posters for visitors who prefer reduced motion.
 The collection pages have individual video controls.
+
+The homepage and Articles use the same 16:9 desk loop. The player accounts for
+the crop and screen density when choosing a file. To update it, export the
+same cut at 1280, 1920, 2880 and 3840 pixels wide as silent H.264 MP4s with
+fast start. Keep the matching first frames in `public/images` as WebP files.
+The basenames in `components/motion.tsx` pair each clip with its poster.
+
+Talks and Articles show one featured entry above a two-column grid. The grid
+stacks on phones and shows six regular entries per page. Search and category
+filters show only matching cards.
+
+## Talks and course materials
+
+Edit `content/talks.ts` to pair a recording with its slides. The homepage draws
+from dated entries. Both homepages link to examples inside the local decks.
+
+- `/talks/harness-engineering#19` opens slide 19 directly. The build combines
+  the player and slide HTML in `app/talks/harness-engineering/`. The fonts,
+  diagrams and animation code live in `public/decks/harness-engineering/`.
+  Use the arrow keys or swipe to navigate, **P** to pause, **R** to replay,
+  **Z** to zoom and **F** for full screen.
+- `/talks/fundamentos-de-ia#152` opens the first slide of chapter five.
+  The same viewer lives at `/es/talks/fundamentos-de-ia`. Search in Spanish,
+  enter a page number, swipe or use the arrow keys. **Z** zooms and **F** starts
+  presentation mode. The PDF has all six chapters for offline use.
+
+### Updating the course
+
+Keep both PowerPoint originals outside the repository. They contain private
+speaker notes. Put the corresponding public print export at
+`public/decks/fundamentos-de-ia.pdf`. To rebuild the 194-slide viewer, run these
+commands from the repository root in a Python 3 environment.
+
+```bash
+python3 -m pip install pypdfium2 Pillow
+python3 scripts/prepare-course.py /path/to/slides-1-123.pptx /path/to/slides-124-194.pptx
+```
+
+The script reads visible slide text in presentation order into
+`content/course-slides.json`. It renders the print layouts into separate WebP
+files and one thumbnail sheet under `public/decks/fundamentos-de-ia/`. The site
+serves these files directly. No external slide host or Python installation is
+needed in production. When replacing slides, check the Spanish descriptions
+for image-only slides in `content/course-diagrams.ts`, the chapter breaks in
+`app/talks/fundamentos-de-ia/slides.ts` and the six chapter previews under
+`public/images/talks/fundamentos/`.
 
 ## Music page
 
@@ -102,7 +179,6 @@ shell before running `E2E_MODE=dev PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 yar
 
 ## Deployment
 
-Vercel (see `vercel.json`; install command is `yarn install`). Set
-`NEXT_PUBLIC_SITE_URL` to the canonical origin (e.g. `https://rolilink.com`)
-for correct sitemap/RSS/robots URLs; local builds fall back to
-`https://rolilink.com`.
+Vercel runs `yarn install` as configured in `vercel.json`. The canonical site,
+sharing metadata, sitemap, RSS feed and robots file default to
+`https://www.rolilink.com`. Set `NEXT_PUBLIC_SITE_URL` to use a different origin.

@@ -80,7 +80,7 @@
   aspect-ratio: auto;
   mask-image: linear-gradient(90deg, transparent, #0002 15%, black 40%);
 }
-.scene video {
+.scene :is(video, .desk-poster) {
   object-position: 61% 50%;
 }
 .blueprint {
@@ -212,7 +212,7 @@
     .interlude {
       view-timeline-name: --scroll;
     }
-    :is(.opening, .interlude) video,
+    :is(.opening, .interlude) :is(video, .desk-poster),
     .blueprint,
     .intro-copy {
       animation: drift linear both;
@@ -240,7 +240,7 @@
   .scene {
     width: calc(50% + 288px);
   }
-  .scene video {
+  .scene :is(video, .desk-poster) {
     object-position: 61% 15%;
   }
 }

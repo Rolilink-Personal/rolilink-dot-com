@@ -1,14 +1,21 @@
 "use client"
 
 import { useState } from "react"
-import { Plus } from "lucide-react"
-import { interests } from "@/lib/interests"
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react"
+import { talkLinks } from "@/content/talks"
+import { useLanguage } from "./language"
 
 const notes = [
   {
-    question: "What can I hand off to an agent?",
-    example:
-      "For a bug fix, I like to split the work. One agent can trace the failure while another looks for a way to reproduce it. I use both findings to decide what to change.",
+    id: "harness",
+    title: ["Harness engineering", "Harness engineering"],
+    heading: ["What the agent sees and when", "Qué ve el agente y en qué momento"],
+    body: [
+      "I turn recurring tasks into scripts and write custom skills that tell agents when to run them. I build or reuse MCP servers so an agent can pull up a ticket or a log as needed. That keeps the main context window focused. If the agent follows a bad lead, I steer it back.",
+      "Automatizo tareas repetitivas con scripts y escribo skills que le indican al agente cuándo usarlos. Creo o reutilizo servidores MCP para que pueda consultar un ticket o un log cuando haga falta. Así mantengo limpia la ventana de contexto principal. Si el agente se desvía, lo vuelvo a orientar.",
+    ],
+    link: talkLinks.harness + "#25",
+    action: ["See skills and MCP in my Harness Engineering talk", "Ver cómo uso skills y MCP en mi charla de Harness Engineering"],
     drawing: (
       <>
         <path d="M31 16Q31 26 16 25T4 39m27-22v22m0-22q0 8 15 8t13 14" strokeDasharray="3 4" />
@@ -18,9 +25,15 @@ const notes = [
     ),
   },
   {
-    question: "What does the model need to know?",
-    example:
-      "A small example can say more than a long prompt. I’m interested in how the right context, a few well-defined tools, and examples of good results change what a model can do.",
+    id: "gardening",
+    title: ["Codebase gardening", "Cuidado del código"],
+    heading: ["When a workaround takes root", "Cuando un parche echa raíces"],
+    body: [
+      "A workaround in one file can become an agent’s template for the next ten. I use linters and AST checks to find those patterns, then send agents to weed them out. With domain-driven design and deep modules, I keep complex business rules behind small, well-defined interfaces.",
+      "Un agente puede tomar un parche como ejemplo y repetirlo por todo el proyecto. Uso linters y reglas sobre el árbol de sintaxis abstracta (AST) para detectar esas copias y les pido a los agentes que las eliminen de raíz. Con diseño guiado por el dominio y módulos profundos, mantengo la lógica de negocio detrás de interfaces bien definidas.",
+    ],
+    link: talkLinks.aimug + "&t=829s",
+    action: ["Conflicting patterns in older codebases · AIMUG, 13:49", "Patrones en conflicto en proyectos antiguos · AIMUG, 13:49"],
     drawing: (
       <>
         <path d="m4 17 25-13 27 12-26 13zm0 10 26 13 26-13M4 38l26 13 26-14" />
@@ -29,9 +42,15 @@ const notes = [
     ),
   },
   {
-    question: "How do I know a fix works?",
-    example:
-      "I want to see the test fail on the original code and pass after the change. For a UI fix, I also open the page and try the exact interaction that broke.",
+    id: "verification",
+    title: ["Verification", "Verificación"],
+    heading: ["How I check an agent’s work", "Cómo verifico el trabajo de un agente"],
+    body: [
+      "I ask a second agent to critique the first agent’s work and send the findings back for another pass. That feedback can vary, so I pair it with deterministic checks. Integration tests cover business rules and end-to-end tests cover user flows. When fuzzing or property-based testing turns up a bug, I add a regression test.",
+      "Un agente revisa los cambios de otro y le pide correcciones. Yo reviso el resultado. Como el criterio de los agentes puede variar, también uso pruebas deterministas. Las de integración comprueban las reglas de negocio y las de extremo a extremo cubren el recorrido del usuario. Con fuzzing y pruebas basadas en propiedades encuentro casos límite y los convierto en pruebas de regresión.",
+    ],
+    link: talkLinks.aimug + "&t=310s",
+    action: ["Automated checks and manual review · AIMUG, 5:10", "Pruebas automáticas y revisión manual · AIMUG, 5:10"],
     drawing: (
       <>
         <path d="M41 8Q24 0 11 13C-5 31 13 57 35 49q19-6 15-26M42 46l14 9" />
@@ -40,9 +59,15 @@ const notes = [
     ),
   },
   {
-    question: "What can I run on my own hardware?",
-    example:
-      "I drafted my first post with Qwen running locally through Ollama. I’m curious where small models can handle everyday coding tasks, and how much memory and time they need.",
+    id: "products",
+    title: ["AI-powered products", "Productos con IA"],
+    heading: ["How I build AI-powered products", "Cómo creo productos que utilizan IA"],
+    body: [
+      "I build AI agents and the pipelines behind them. For a refund request, I’d use retrieval-augmented generation (RAG) to find the right policy, a custom harness to look up the order and evals to check the answer. I run different models locally on two NVIDIA DGX Spark systems, each with 128 GB of unified memory.",
+      "Desarrollo agentes y flujos de trabajo con IA. Para una solicitud de reembolso, usaría RAG para buscar la política de devoluciones, un harness a medida para consultar el pedido y evaluaciones para comprobar la respuesta. Ejecuto distintos modelos localmente en dos equipos NVIDIA DGX Spark con 128 GB de memoria unificada cada uno.",
+    ],
+    link: talkLinks.fundamentals + "#190",
+    action: ["See the refund example in my AI course", "Ver el ejemplo de reembolso en mi curso de IA"],
     drawing: (
       <>
         <path d="M9 39 11 8Q31 6 53 8l1 31M9 39h45l7 10Q40 51 2 50zm16 6h11M6 54h51" />
@@ -53,16 +78,24 @@ const notes = [
 ]
 
 export function Interests() {
+  const { es, href, t } = useLanguage()
+  const index = es ? 1 : 0
   const [open, setOpen] = useState<number | null>(null)
   return (
     <section className="wrap interests" aria-labelledby="interests-title">
-      <h2 id="interests-title">What I’m exploring</h2>
+      <h2 id="interests-title">{t("How I work with AI", "Cómo trabajo con IA")}</h2>
+      <p className="lead">
+        {t(
+          "I plan features with my team and build them with coding agents. I review the code and try each feature myself. Sometimes the feature we’re building is an agent.",
+          "Planifico cada función con mi equipo y la desarrollo con ayuda de agentes de programación. Reviso el código y pruebo el resultado. A veces, lo que estamos creando es un agente.",
+        )}
+      </p>
       <div className="subjects">
-        {interests.map((name, i) => (
+        {notes.map((note, i) => (
           <button
-            key={name}
+            key={note.id}
             aria-expanded={open === i}
-            aria-controls="field-note"
+            aria-controls={"note-" + note.id}
             onClick={() => setOpen(open === i ? null : i)}
           >
             <svg
@@ -74,20 +107,33 @@ export function Interests() {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              {notes[i].drawing}
+              {note.drawing}
             </svg>
-            {name}
+            {note.title[index]}
             <Plus aria-hidden size={17} />
           </button>
         ))}
       </div>
       <div hidden={open === null} id="field-note">
-        {open !== null && (
-          <div className="reveal" key={open}>
-            <h3>{notes[open].question}</h3>
-            <p>{notes[open].example}</p>
-          </div>
-        )}
+        {notes.map((note, i) => {
+          const external = note.link.startsWith("https://")
+          return (
+            <div className="reveal" id={"note-" + note.id} key={note.id} hidden={open !== i}>
+              <h3>{note.heading[index]}</h3>
+              <div>
+                <p>{note.body[index]}</p>
+                <a
+                  className="text-link mt-3"
+                  href={href(note.link)}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  {note.action[index]} {external ? <ArrowUpRight /> : <ArrowRight />}
+                </a>
+              </div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )

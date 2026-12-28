@@ -1,5 +1,6 @@
 import { BrainCircuit, MapPin } from "lucide-react"
 import { siClaude, siReact } from "simple-icons"
+import { useLanguage } from "./language"
 
 function Agent() {
   const links = "M82 113H113L137 137M183 137L207 113H238M160 227V245"
@@ -71,16 +72,17 @@ function MobileApp() {
 }
 
 const sheets = [
-  { label: "AI AGENT", Drawing: Agent, tool: siClaude },
-  { label: "WEB APP", Drawing: WebApp, tool: siReact },
-  { label: "REACT NATIVE", Drawing: MobileApp, tool: siReact },
+  { label: "AI AGENT", spanish: "AGENTE DE IA", Drawing: Agent, tool: siClaude },
+  { label: "WEB APP", spanish: "APP WEB", Drawing: WebApp, tool: siReact },
+  { label: "REACT NATIVE", spanish: "REACT NATIVE", Drawing: MobileApp, tool: siReact },
 ]
 
 export function Blueprint() {
+  const { t } = useLanguage()
   return (
     <div className="blueprint" aria-hidden="true">
       <svg viewBox="0 0 320 320" className="workflow" fill="none" stroke="currentColor">
-        {sheets.map(({ label, Drawing }, i) => (
+        {sheets.map(({ label, spanish, Drawing }, i) => (
           <g className="blueprint-sheet" key={label}>
             <text
               className="draft-labels"
@@ -90,7 +92,7 @@ export function Blueprint() {
               stroke="none"
               textAnchor="middle"
             >
-              0{i + 1} / {label}
+              0{i + 1} / {t(label, spanish)}
             </text>
             <Drawing />
           </g>

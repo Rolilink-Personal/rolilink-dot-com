@@ -1,6 +1,8 @@
+import { useLanguage } from "./language"
 import "./article-draft.css"
 
 export function ArticleDraft() {
+  const { t } = useLanguage()
   return (
     <svg
       className="article-draft"
@@ -26,7 +28,7 @@ export function ArticleDraft() {
           fontStyle="italic"
           fontSize="25"
         >
-          Hello, World
+          {t("Hello, World", "Hola, mundo")}
         </text>
         <path d="M52 67Q118 62 185 66" strokeWidth="2" pathLength="1" />
       </g>

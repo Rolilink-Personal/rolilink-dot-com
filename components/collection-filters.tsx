@@ -1,5 +1,7 @@
 "use client"
 
+import { categoryLabel } from "@/lib/language"
+import { useLanguage } from "./language"
 import * as Popover from "@radix-ui/react-popover"
 import { useState } from "react"
 import {
@@ -89,6 +91,7 @@ export function CollectionFilters({
   count: number
   onChange: (value: string) => void
 }) {
+  const { lang, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const primary = music ? ["All", "edm", "dance", "lo-fi"].filter((c) => categories.includes(c)) : categories
   const inMenu = !primary.includes(category)
@@ -99,7 +102,7 @@ export function CollectionFilters({
       <button
         className={menu ? "genre-option" : "chip"}
         key={name}
-        aria-label={name}
+        aria-label={categoryLabel(name, lang)}
         aria-pressed={name === category}
         onClick={() => {
           onChange(name)
@@ -107,30 +110,30 @@ export function CollectionFilters({
         }}
       >
         <Icon size={17} aria-hidden />
-        {music ? genreLabel(name) : name}
+        {music && name !== "All" ? genreLabel(name) : categoryLabel(name, lang)}
         {menu && category === name && <Check size={15} className="ml-auto" />}
       </button>
     )
   }
   return (
     <div className={"collection-tools" + (music ? " music-tools" : "")}>
-      <div className="filter-row" role="group" aria-label={music ? "Genres" : "Categories"}>
+      <div className="filter-row" role="group" aria-label={music ? t("Genres", "Géneros") : t("Categories", "Categorías")}>
         {primary.map((name) => option(name))}
         {music && (
           <Popover.Root open={open} onOpenChange={setOpen}>
-            <Popover.Trigger className="chip genre-select" aria-label="Browse genres" aria-pressed={inMenu}>
+            <Popover.Trigger className="chip genre-select" aria-label={t("Browse genres", "Explorar géneros")} aria-pressed={inMenu}>
               <Selected size={16} />
-              {inMenu ? genreLabel(category) : "All genres"} <ChevronDown size={15} />
+              {inMenu ? genreLabel(category) : t("All genres", "Todos los géneros")} <ChevronDown size={15} />
             </Popover.Trigger>
             <Popover.Portal>
               <Popover.Content
                 sideOffset={10}
                 collisionPadding={12}
                 align="start"
-                aria-label="Choose a music genre"
+                aria-label={t("Choose a music genre", "Elige un género musical")}
                 className="genre-panel"
               >
-                <h3>Browse genres</h3>
+                <h3>{t("Browse genres", "Explorar géneros")}</h3>
                 <div>{categories.map((name) => option(name, true))}</div>
               </Popover.Content>
             </Popover.Portal>
@@ -139,7 +142,7 @@ export function CollectionFilters({
       </div>
       {music && (
         <span className="muted" aria-live="polite">
-          {count} {count === 1 ? "track" : "tracks"}
+          {count} {count === 1 ? t("track", "canción") : t("tracks", "canciones")}
         </span>
       )}
     </div>

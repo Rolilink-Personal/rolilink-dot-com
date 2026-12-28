@@ -10,7 +10,7 @@ function Actions() {
     <div className="actions flex flex-wrap items-center gap-3">
       <a href={contact} className="action primary">
         <Mail />
-        Say Hello
+        Email me
       </a>
       <a href={resume} className="action" download>
         <FileText />
@@ -21,7 +21,7 @@ function Actions() {
 }
 
 const bio =
-  "I build high-quality software by orchestrating coding agents. I define the problem, review the code, and verify the result."
+  "I build web apps with React and Node.js. I’m open to remote contracts with U.S. teams. In Panama, I help teams use coding agents and build AI-powered products."
 
 export function HomeHero() {
   return (
@@ -47,7 +47,7 @@ export function HomeHero() {
               </svg>
             </span>
           </h1>
-          <h2>Full Stack Engineer in Panama</h2>
+          <h2>Senior Software Engineer in Panama</h2>
           <p>{bio}</p>
           <Actions />
         </div>

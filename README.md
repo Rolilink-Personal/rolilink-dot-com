@@ -36,6 +36,22 @@ The desk scene includes an animated SVG blueprint. The home videos are muted,
 load when visible, and show WebP posters for visitors who prefer reduced motion.
 The collection pages have individual video controls.
 
+## Talks and course materials
+
+Edit `content/talks.ts` to pair a recording with its slides. The homepage draws
+from dated entries. The Spanish services page at `/panama` links to examples
+inside both local decks.
+
+- `/talks/harness-engineering#19` opens slide 19 directly. The build combines
+  the player and slide HTML in `app/talks/harness-engineering/`. The fonts,
+  diagrams and animation code live in `public/decks/harness-engineering/`.
+  Use the arrow keys or swipe to navigate, **P** to pause, **R** to replay,
+  **Z** to zoom and **F** for full screen.
+- `/talks/fundamentos-de-ia` links to six chapters in
+  `public/decks/fundamentos-de-ia.pdf`. When replacing the PDF, check the
+  chapter page numbers, download size and preview images in
+  `public/images/talks/fundamentos/`.
+
 ## Music page
 
 The music library reads the track list from `content/songs.ts`. Place an authorized MP3
@@ -102,7 +118,6 @@ shell before running `E2E_MODE=dev PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 yar
 
 ## Deployment
 
-Vercel (see `vercel.json`; install command is `yarn install`). Set
-`NEXT_PUBLIC_SITE_URL` to the canonical origin (e.g. `https://rolilink.com`)
-for correct sitemap/RSS/robots URLs; local builds fall back to
-`https://rolilink.com`.
+Vercel runs `yarn install` as configured in `vercel.json`. The canonical site,
+sharing metadata, sitemap, RSS feed and robots file default to
+`https://www.rolilink.com`. Set `NEXT_PUBLIC_SITE_URL` to use a different origin.

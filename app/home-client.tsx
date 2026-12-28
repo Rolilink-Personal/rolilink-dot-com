@@ -35,11 +35,16 @@ export default function HomeClient({ posts }: { posts: BlogPostMeta[] }) {
         <HomeHero />
         <Interests />
         <section id="blog" className="wrap band">
-          <div className="flex items-center justify-between gap-2 mb-8">
-            <h2>Latest thoughts</h2>
-            <Link href="/blog" className="text-link">
-              All articles <ArrowRight />
-            </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <h2>Articles and talks</h2>
+            <div className="flex flex-wrap gap-5">
+              <Link href="/blog" className="text-link">
+                All articles <ArrowRight />
+              </Link>
+              <Link href="/talks" className="text-link">
+                Talks &amp; decks <ArrowRight />
+              </Link>
+            </div>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {items.map((item) => (
@@ -53,9 +58,9 @@ export default function HomeClient({ posts }: { posts: BlogPostMeta[] }) {
             <div className="profile">
               <h2>About me</h2>
               <p className="lead">
-                I’m based in Panama City. I’ve spent over 12 years building web apps with TypeScript, React,
-                and Node.js, from early prototypes to products used by thousands of people. Today I’m
-                especially interested in how teams can trust the code their agents write.
+                I live in Panama City and have spent over 12 years building software. At WordPress.com,
+                I worked on how people find plugins. At Capital Markets Gateway, I’ve built tools that help
+                banks keep track of compliance certificates.
               </p>
               <div className="facts">
                 <a href="https://cmgx.io/">

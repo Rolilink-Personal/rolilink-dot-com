@@ -31,13 +31,14 @@ export function Footer() {
             <Link className="brand" href="/" aria-label="Rolilink home">
               Rolilink
             </Link>
-            <p>Building high quality software is my passion</p>
+            <p>Tell me about your project in English or Spanish.</p>
           </div>
           <div className="foot-links">
             <h3>Explore</h3>
             <Link href="/#about">About me</Link>
-            <Link href="/#interests-title">Interests</Link>
+            <Link href="/#interests-title">How I work with AI</Link>
             <Link href="/#experience">Experience</Link>
+            <Link href="/panama" lang="es">Servicios de IA en Panamá</Link>
           </div>
           <div className="foot-links">
             <h3>Work</h3>

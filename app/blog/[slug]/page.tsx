@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import { MDXRemote } from "next-mdx-remote/rsc"
 import remarkGfm from "remark-gfm"
 import { getPostBySlug, getAllSlugs } from "@/lib/blog"
+import { pageMetadata } from "@/lib/site"
 import { mdxComponents } from "@/lib/mdx-components"
 import BlogPostClient from "./blog-post-client"
 import type { Metadata } from "next"
@@ -23,17 +24,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Post Not Found" }
   }
 
-  return {
-    title: `${post.title} - Rolando Perez`,
+  return pageMetadata({
+    path: `/blog/${post.slug}`,
+    title: `${post.title} | Rolando Perez`,
     description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
-      publishedTime: post.date,
-      ...(post.image && { images: [post.image] }),
-    },
-  }
+    image: post.image || "/images/skyline.webp",
+    publishedTime: post.date,
+  })
 }
 
 export default async function ArticlePage({ params }: PageProps) {

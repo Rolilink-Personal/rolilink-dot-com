@@ -4,13 +4,14 @@ import "@fontsource-variable/plus-jakarta-sans"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { AUTHOR, SITE_URL } from "@/lib/site"
 import "./globals.css"
 import "./notebook.css"
 
 export const metadata: Metadata = {
-  title: "Rolando Perez | Full Stack Engineer in Panama",
-  description:
-    "I orchestrate coding agents to build high-quality software. Notes from Panama on AI engineering, verification, and local models.",
+  metadataBase: new URL(SITE_URL),
+  title: AUTHOR,
+  authors: [{ name: AUTHOR, url: SITE_URL }],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

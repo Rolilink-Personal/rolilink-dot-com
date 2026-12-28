@@ -13,7 +13,7 @@ export default function BlogListingClient({ posts }: { posts: BlogPostMeta[] }) 
       title="Articles"
       entries={posts}
       placeholder="Search articles..."
-      description="How I orchestrate coding agents, verify their work, and run models locally."
+      description="I write about building software, working with AI, and life in Panama City."
       accessory={
         process.env.NODE_ENV === "development" && (
           <Link href="/dev/editor" className="chip">

@@ -8,6 +8,7 @@ export interface ThoughtItem {
   type: "post" | "video" | "deck"
   href: string
   slides?: string
+  deckLabel?: string
   image?: string
 }
 
@@ -18,10 +19,13 @@ export function latestThoughts(posts: BlogPostMeta[]): ThoughtItem[] {
     href: `/blog/${post.slug}`,
   }))
   for (const talk of talks) {
+    if (!talk.date) continue
     const href = talk.videoUrl || talk.deckUrl
     if (href)
       items.push({
         ...talk,
+        date: talk.date,
+        image: talk.thumbnail,
         type: talk.videoUrl ? "video" : "deck",
         href,
         slides: talk.videoUrl ? talk.deckUrl : undefined,

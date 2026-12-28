@@ -8,7 +8,10 @@ test("home always uses the desk scene and the footer links back to the top", asy
   await expect(page.locator(".opening .coding-frame")).toBeVisible()
   await expect(page.getByText("Compare designs")).toHaveCount(0)
   const footer = page.getByRole("contentinfo")
-  await expect(footer.getByText("me@rolilink.com")).toHaveAttribute("href", /^mailto:me@rolilink.com/)
+  await expect(footer.getByRole("link", { name: "me@rolilink.com" })).toHaveAttribute(
+    "href",
+    /^mailto:me@rolilink\.com(?:\?|$)/,
+  )
   await footer.getByRole("link", { name: "Back to top" }).click()
   await expect(page.locator(".opening h1")).toBeInViewport()
   expect(errors).toEqual([])
@@ -48,20 +51,44 @@ test("homepage films and blueprint animate without controls and respect reduced 
   await expect(page.locator(".film-frame video[src]")).toHaveCount(0)
 })
 
-test("the four topics link to article filters", async ({ page }) => {
+test("AI topics open one note at a time and close on a second click", async ({ page }) => {
   await page.goto("/")
-  const topics = ["Coding Agents", "AI Engineering", "Verification", "Local Models"]
-  for (const name of topics) {
-    const subject = page.getByRole("button", { name, exact: true })
+  const section = page.getByRole("region", { name: "How I work with AI" })
+  const note = section.locator("#field-note")
+  const topics = [
+    ["Coding Agents", "AI-assisted development", "trace the keystroke"],
+    ["AI Engineering", "AI assistant", "return policy"],
+    ["Verification", "check a fix", "fail before the change"],
+    ["Local Models", "my own machine", "time and memory"],
+  ]
+  await expect(section.getByRole("button", { expanded: false })).toHaveCount(topics.length)
+  await expect(note).toBeHidden()
+  for (const [name, question, example] of topics) {
+    const subject = section.getByRole("button", { name, exact: true })
+    await expect(subject).toHaveAttribute("aria-controls", "field-note")
     await subject.click()
     await expect(subject).toHaveAttribute("aria-expanded", "true")
-    await expect(page.locator("#field-note")).toBeVisible()
+    await expect(section.getByRole("button", { expanded: true })).toHaveCount(1)
+    await expect(note.getByRole("heading", { name: question })).toBeVisible()
+    await expect(note.getByText(example)).toBeVisible()
   }
-  await page.goto("/blog")
-  for (const name of topics) {
-    await page.getByRole("button", { name, exact: true }).click()
-    await expect(page.getByRole("heading", { name: "Hello, World" })).toBeVisible()
+  await section.getByRole("button", { expanded: true }).click()
+  await expect(note).toBeHidden()
+  await expect(section.getByRole("button", { expanded: false })).toHaveCount(topics.length)
+})
+
+test("the three latest cards include the personal post and both new titles in any order", async ({ page }) => {
+  await page.goto("/")
+  const latest = page.locator("#blog")
+  await expect(latest.getByRole("heading", { level: 2, name: "Articles and talks" })).toBeVisible()
+  const cards = latest.getByRole("article")
+  await expect(cards).toHaveCount(3)
+  for (const name of [/^Hello, World$/, /^Cómo programar con agentes de IA\b/i, /^Harness Engineering\b/i]) {
+    await expect(cards.getByRole("heading", { level: 3, name })).toBeVisible()
   }
-  await page.getByPlaceholder("Search articles...").fill("Local Models")
-  await expect(page.getByRole("heading", { name: "Hello, World" })).toBeVisible()
+  const post = cards.filter({ has: page.getByRole("heading", { name: "Hello, World", exact: true }) })
+  await expect(post.getByText("A little about me and the time I wrote code for a bowling alley.")).toBeVisible()
+  await post.getByRole("link", { name: "Read article" }).click()
+  await expect(page).toHaveURL(/\/blog\/hello-world$/)
+  await expect(page.getByRole("heading", { level: 1, name: "Hello, World", exact: true })).toBeVisible()
 })

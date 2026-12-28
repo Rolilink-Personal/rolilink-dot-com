@@ -1,14 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { Plus } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Plus } from "lucide-react"
 import { interests } from "@/lib/interests"
 
 const notes = [
   {
-    question: "What can I hand off to an agent?",
+    question: "Where do I start with AI-assisted development?",
     example:
-      "For a bug fix, I like to split the work. One agent can trace the failure while another looks for a way to reproduce it. I use both findings to decide what to change.",
+      "I start with a bug I can reproduce. If pressing Enter runs a search twice, I ask one agent to trace the keystroke and another to write a failing test. I review both before choosing a fix.",
     drawing: (
       <>
         <path d="M31 16Q31 26 16 25T4 39m27-22v22m0-22q0 8 15 8t13 14" strokeDasharray="3 4" />
@@ -18,9 +19,9 @@ const notes = [
     ),
   },
   {
-    question: "What does the model need to know?",
+    question: "When should an AI assistant say “I don’t know”?",
     example:
-      "A small example can say more than a long prompt. I’m interested in how the right context, a few well-defined tools, and examples of good results change what a model can do.",
+      "I’d give a support assistant a store’s return policy and ask about the deadline in Spanish and English. Then I’d leave the deadline out and see if the assistant makes one up.",
     drawing: (
       <>
         <path d="m4 17 25-13 27 12-26 13zm0 10 26 13 26-13M4 38l26 13 26-14" />
@@ -29,9 +30,9 @@ const notes = [
     ),
   },
   {
-    question: "How do I know a fix works?",
+    question: "How do I check a fix?",
     example:
-      "I want to see the test fail on the original code and pass after the change. For a UI fix, I also open the page and try the exact interaction that broke.",
+      "I want to see the same test fail before the change and pass afterward. For a bug in the interface, I also open the page and repeat the steps that triggered it.",
     drawing: (
       <>
         <path d="M41 8Q24 0 11 13C-5 31 13 57 35 49q19-6 15-26M42 46l14 9" />
@@ -40,9 +41,9 @@ const notes = [
     ),
   },
   {
-    question: "What can I run on my own hardware?",
+    question: "What can I run on my own machine?",
     example:
-      "I drafted my first post with Qwen running locally through Ollama. I’m curious where small models can handle everyday coding tasks, and how much memory and time they need.",
+      "I’ve run Qwen locally with Ollama. I’m curious how much time and memory a small model needs to write a test that catches a bug I’ve already fixed.",
     drawing: (
       <>
         <path d="M9 39 11 8Q31 6 53 8l1 31M9 39h45l7 10Q40 51 2 50zm16 6h11M6 54h51" />
@@ -56,7 +57,12 @@ export function Interests() {
   const [open, setOpen] = useState<number | null>(null)
   return (
     <section className="wrap interests" aria-labelledby="interests-title">
-      <h2 id="interests-title">What I’m exploring</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="interests-title">How I work with AI</h2>
+        <Link href="/panama" className="text-link" lang="es">
+          Servicios de IA en Panamá <ArrowRight />
+        </Link>
+      </div>
       <div className="subjects">
         {interests.map((name, i) => (
           <button

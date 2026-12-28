@@ -1,47 +1,60 @@
 import { test, expect, type Page } from "@playwright/test"
 
-/**
- * Opens the header Sheet menu at 375px.
- *
- * The header ships SSR'd desktop chrome ("Get in Touch" button); React swaps it
- * for the hamburger (Menu-icon Button, no accessible name) once the
- * innerWidth < 768 effect runs post-hydration. Wait for that swap, then click
- * the only button left inside the header <nav>. Returns the Sheet dialog.
- */
 async function openMobileMenu(page: Page) {
-  await expect(page.getByRole("button", { name: /get in touch/i })).toBeHidden()
-
-  const hamburger = page.locator("nav button")
-  await expect(hamburger).toBeVisible()
-  await hamburger.click()
-
-  const sheet = page.getByRole("dialog")
+  const nav = page.getByRole("navigation", { name: "Main" })
+  await expect(nav.getByRole("link", { name: "Get in Touch" })).toBeHidden()
+  await nav.getByRole("button", { name: "Open menu" }).tap()
+  const sheet = page.getByRole("dialog", { name: "Rolilink" })
   await expect(sheet).toBeVisible()
   return sheet
 }
 
 test.describe("mobile navigation (375x812)", () => {
-  test("header hamburger opens the Sheet with all four nav items", async ({ page }) => {
+  test("the menu shows navigation and contact links and can be dismissed", async ({ page }) => {
     await page.goto("/")
     const sheet = await openMobileMenu(page)
 
     for (const name of ["About Me", "Articles", "Talks & Decks", "AI Music"]) {
       await expect(sheet.getByRole("link", { name, exact: true })).toBeVisible()
     }
+    await expect(sheet.getByRole("link", { name: "Get in Touch" })).toHaveAttribute(
+      "href",
+      /^mailto:me@rolilink\.com(?:\?|$)/,
+    )
+    await sheet.getByRole("button", { name: "Close", exact: true }).tap()
+    await expect(sheet).toBeHidden()
+    await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false")
   })
 
-  test("Sheet navigation reaches /blog", async ({ page }) => {
+  test("navigate through Articles to the personal post and back to Rolando’s profile", async ({ page }) => {
     await page.goto("/")
     const sheet = await openMobileMenu(page)
 
-    await sheet.getByRole("link", { name: "Articles", exact: true }).click()
+    await sheet.getByRole("link", { name: "Articles", exact: true }).tap()
     await expect(page).toHaveURL(/\/blog$/)
+    await expect(sheet).toBeHidden()
     await expect(page.getByRole("heading", { level: 1, name: "Articles", exact: true })).toBeVisible()
+    const filters = page.getByRole("group", { name: "Categories" })
+    await filters.getByRole("button", { name: "Insights" }).tap()
+    await expect(filters.getByRole("button", { pressed: true })).toHaveText("Insights")
+    await filters.getByRole("button", { name: "All", exact: true }).tap()
+    await expect(filters.getByRole("button", { pressed: true })).toHaveText("All")
+    await page.getByRole("article").getByRole("link", { name: "Read article" }).tap()
+    await expect(page).toHaveURL(/\/blog\/hello-world$/)
+    await expect(page.getByRole("heading", { level: 1, name: "Hello, World" })).toBeVisible()
+    await expect(page.getByRole("article").getByText(/bowling alley/)).toBeVisible()
+    await page.getByRole("main").getByRole("link", { name: /Rolando Perez/ }).tap()
+    await expect(page).toHaveURL(/\/#about$/)
+    await expect(page.getByRole("heading", { name: "About me", exact: true })).toBeInViewport()
   })
 
-  test("footer is visible on home at mobile viewport", async ({ page }) => {
+  test("the footer invites bilingual contact and links to the AI topics", async ({ page }) => {
     await page.goto("/")
-    await expect(page.getByText("Building high quality software is my passion")).toBeVisible()
+    const footer = page.getByRole("contentinfo")
+    await expect(footer.getByText("Tell me about your project in English or Spanish.")).toBeVisible()
+    await footer.getByRole("link", { name: "How I work with AI" }).tap()
+    await expect(page).toHaveURL(/\/#interests-title$/)
+    await expect(page.getByRole("heading", { name: "How I work with AI" })).toBeInViewport()
   })
 
   test("Suno playback keeps the background player accessible", async ({ page }) => {
@@ -55,4 +68,20 @@ test.describe("mobile navigation (375x812)", () => {
     await expect(player.locator("iframe")).toHaveCount(0)
     await expect(player.getByText("Gitgologic")).toBeInViewport()
   })
+})
+
+test("mobile slides have Spanish notes, touch navigation and an adjustable diagram", async ({ page }) => {
+  await page.goto("/talks/harness-engineering#19")
+  await expect(page.getByRole("complementary")).toContainText("Las tools básicas")
+  await page.getByRole("button", { name: "Siguiente" }).tap()
+  await expect(page).toHaveURL(/#20$/)
+  await expect(page.getByRole("complementary")).toContainText("El modelo planea")
+  const viewport = page.locator("#viewport")
+  await page.getByRole("button", { name: "Ampliar" }).tap()
+  expect(await viewport.evaluate((node) => node.scrollWidth > node.clientWidth)).toBe(true)
+  await page.getByRole("button", { name: "Ajustar a pantalla" }).tap()
+  await expect(page.getByRole("complementary")).toBeVisible()
+  await page.getByRole("button", { name: "Anterior" }).tap()
+  await expect(page).toHaveURL(/#19$/)
+  expect(await page.evaluate(() => document.body.scrollWidth <= window.innerWidth)).toBe(true)
 })

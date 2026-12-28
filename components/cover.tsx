@@ -4,7 +4,7 @@ export function Cover({ type, image, title }: Pick<ThoughtItem, "type" | "image"
   return (
     <div className={"art cover-" + type} aria-hidden>
       {image ? (
-        <img className="object" src={image} alt="" />
+        <img className="object" src={image} loading="lazy" alt="" />
       ) : (
         <svg
           viewBox="0 0 400 240"
@@ -23,7 +23,7 @@ export function Cover({ type, image, title }: Pick<ThoughtItem, "type" | "image"
                   <circle key={x} cx={x} cy="69" r="3" fill="#7aabff" />
                 ))}
                 <text x="95" y="122" fontSize="15" fontFamily="monospace" fill="#87d9ff">
-                  {title === "Hello, World" ? "$ ollama run qwen3:8b" : "$ ls articles/"}
+                  {title === "Hello, World" ? "$ echo 'Hello, World'" : "$ ls articles/"}
                 </text>
                 <text x="95" y="156" fontSize="21" fontFamily="monospace" fill="white">
                   {title === "Hello, World" ? "Hello, World" : "notes.mdx"}

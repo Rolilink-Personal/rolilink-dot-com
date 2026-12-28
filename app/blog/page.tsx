@@ -1,13 +1,15 @@
 import { getAllPosts } from "@/lib/blog"
+import { pageMetadata } from "@/lib/site"
 import BlogListingClient from "./blog-listing-client"
-import type { Metadata } from "next"
 
-export const metadata: Metadata = {
-  title: "Articles - Rolando Perez",
-  description: "Notes on coding agents, AI engineering, verification, and local models.",
-}
+export const metadata = pageMetadata({
+  path: "/blog",
+  title: "Articles by Rolando Perez | Software engineering in Panama",
+  description:
+    "A personal blog from Panama City. I'm Rolando Perez, a software engineer who writes about building web apps and working with AI.",
+  image: "/images/coding.webp",
+})
 
 export default function BlogPage() {
-  const posts = getAllPosts()
-  return <BlogListingClient posts={posts} />
+  return <BlogListingClient posts={getAllPosts()} />
 }

@@ -4,6 +4,7 @@ import Link from "next/link"
 import type { ThoughtItem } from "@/lib/latest-thoughts"
 
 export function formatDate(date: string) {
+  if (/^\d{4}$/.test(date)) return date
   return new Date(date + "T00:00:00").toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -15,6 +16,10 @@ const media = {
   post: { label: "Article", icon: FileText, cta: "Read article" },
   video: { label: "Talk", icon: Mic, cta: "Watch talk" },
   deck: { label: "Deck", icon: Presentation, cta: "View slides" },
+}
+
+function externalProps(url: string) {
+  return url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" }
 }
 
 export function ThoughtCard({ item }: { item: ThoughtItem }) {
@@ -31,19 +36,20 @@ export function ThoughtCard({ item }: { item: ThoughtItem }) {
           </span>
           <time dateTime={date}>{formatDate(date)}</time>
         </div>
-        <h3 className="text-xl mt-4 mb-2">{title}</h3>
+        <h3 className="text-xl mt-4 mb-2" lang={type === "post" ? undefined : "es"}>{title}</h3>
         <p className="muted mb-6 line-clamp-3">{excerpt}</p>
         <div className="flex flex-wrap gap-5 mt-auto">
-          <Link
-            href={href}
-            className="text-link stretched"
-            target={type === "post" ? undefined : "_blank"}
-            rel="noopener noreferrer"
-          >
-            {cta} {type === "post" ? <ArrowRight /> : <ArrowUpRight />}
-          </Link>
+          {type === "post" ? (
+            <Link href={href} className="text-link stretched">
+              {cta} <ArrowRight />
+            </Link>
+          ) : (
+            <a href={href} className="text-link stretched" {...externalProps(href)}>
+              {item.deckLabel ?? cta} {href.startsWith("/") ? <ArrowRight /> : <ArrowUpRight />}
+            </a>
+          )}
           {slides && (
-            <a href={slides} className="text-link relative" target="_blank" rel="noopener noreferrer">
+            <a href={slides} className="text-link relative" {...externalProps(slides)}>
               View slides <ArrowUpRight />
             </a>
           )}

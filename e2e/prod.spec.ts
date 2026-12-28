@@ -11,89 +11,159 @@ const NAV_LINKS = [
 ] as const
 
 async function expectHeaderNav(page: Page): Promise<void> {
-  const nav = page.locator("nav").first()
+  const nav = page.getByRole("navigation", { name: "Main" })
+  const { pathname } = new URL(page.url())
   for (const { name, href } of NAV_LINKS) {
-    // Desktop project only runs >=1280px, so the Sheet hamburger is never mounted
-    // and each nav name resolves to exactly one link inside the header <nav>.
-    await expect(
-      nav.getByRole("link", { name, exact: true }).first(),
-      `header nav should link to ${href}`,
-    ).toBeVisible()
+    const link = nav.getByRole("link", { name, exact: true })
+    const target = pathname === "/" && href === "/" ? "#about" : href
+    await expect(link).toBeVisible()
+    await expect(link).toHaveJSProperty("href", new URL(target, page.url()).href)
+    if (pathname === href || pathname.startsWith(href + "/")) {
+      await expect(link).toHaveAttribute("aria-current", "page")
+    }
   }
 }
 
 async function expectFooter(page: Page): Promise<void> {
-  await expect(page.getByText("Building high quality software is my passion")).toBeVisible()
+  const footer = page.getByRole("contentinfo")
+  await expect(footer.getByText("Tell me about your project in English or Spanish.")).toBeVisible()
+  await expect(footer.getByRole("link", { name: "How I work with AI" })).toHaveAttribute(
+    "href",
+    "/#interests-title",
+  )
 }
 
 test.describe("public pages (prod build)", () => {
-  test("home: hero, latest thoughts, work logos, chrome — no console errors", async ({ page }) => {
+  test("home: engineering work, article navigation and work logos — no console errors", async ({ page }) => {
     const errors = watchConsoleErrors(page)
     await page.goto("/")
 
     await expect(page.getByRole("heading", { level: 1, name: /Hey, I'm Rolando/ })).toBeVisible()
-    await expect(page.getByRole("heading", { name: "LATEST THOUGHTS" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Senior Software Engineer in Panama" })).toBeVisible()
+    await expect(page.getByText("remote contracts with U.S. teams")).toBeVisible()
+    await expect(page.getByText("use coding agents and build AI-powered products")).toBeVisible()
+    await expect(page.getByRole("link", { name: "Email me", exact: true })).toHaveAttribute(
+      "href",
+      /^mailto:me@rolilink\.com(?:\?|$)/,
+    )
     // Experience cards render company logos as <img alt={company}>
     await expect(page.getByRole("img", { name: "Capital Markets Gateway" }).first()).toBeVisible()
 
     await expectHeaderNav(page)
     await expectFooter(page)
+    await page.getByRole("link", { name: "All articles", exact: true }).click()
+    await expect(page).toHaveURL(/\/blog$/)
+    await expect(page.getByRole("heading", { level: 1, name: "Articles", exact: true })).toBeVisible()
     expect(errors).toEqual([])
   })
 
-  test("blog listing: search, category chips, seed post card — no console errors", async ({ page }) => {
+  test("blog listing: filter by Insights, search, reset and open the post", async ({ page }) => {
     const errors = watchConsoleErrors(page)
     await page.goto("/blog")
 
     await expect(page.getByRole("heading", { level: 1, name: "Articles", exact: true })).toBeVisible()
-    await expect(page.getByPlaceholder("Search articles...")).toBeVisible()
-    await expect(page.getByRole("button", { name: "All", exact: true })).toBeVisible()
-    await expect(page.getByRole("button", { name: "AI Engineering", exact: true })).toBeVisible()
+    const search = page.getByRole("searchbox", { name: "Search articles...", exact: true })
+    const filters = page.getByRole("group", { name: "Categories" })
+    const all = filters.getByRole("button", { name: "All", exact: true })
+    const insights = filters.getByRole("button", { name: "Insights", exact: true })
+    const post = page.getByRole("article").filter({
+      has: page.getByRole("heading", { level: 2, name: "Hello, World", exact: true }),
+    })
+    const empty = page.getByText("No matches found.", { exact: true })
+    await expect(search).toBeVisible()
+    await expect(search).toHaveAttribute("placeholder", "Search articles...")
+    await expect(filters.getByRole("button")).toHaveCount(2)
+    await expect(all).toHaveAttribute("aria-pressed", "true")
+    await expect(insights).toHaveAttribute("aria-pressed", "false")
+    await expect(post.getByText("Featured / Insights")).toBeVisible()
+    await expect(post.getByText("A little about me and the time I wrote code for a bowling alley.")).toBeVisible()
 
-    // Featured/regular card markup duplicates titles per breakpoint; only one copy is visible.
-    await expect(page.locator('a[href="/blog/hello-world"]').filter({ visible: true }).first()).toBeVisible()
+    await insights.click()
+    await expect(insights).toHaveAttribute("aria-pressed", "true")
+    await expect(all).toHaveAttribute("aria-pressed", "false")
+    await expect(post).toBeVisible()
+    await search.fill("Local Models")
+    await expect(empty).toBeVisible()
+    await expect(post).toHaveCount(0)
+    await search.fill("  BOWLING ALLEY  ")
+    await expect(post).toBeVisible()
+    await expect(empty).toBeHidden()
+    await expect(insights).toHaveAttribute("aria-pressed", "true")
+
+    await search.fill("Coding Agents")
+    await page.getByRole("button", { name: "Clear filters" }).click()
+    await expect(search).toHaveValue("")
+    await expect(all).toHaveAttribute("aria-pressed", "true")
+    await expect(insights).toHaveAttribute("aria-pressed", "false")
+    await expect(empty).toBeHidden()
+    const read = post.getByRole("link", { name: "Read article" })
+    await expect(read).toHaveAttribute("href", "/blog/hello-world")
 
     await expectHeaderNav(page)
     await expectFooter(page)
+    await read.click()
+    await expect(page).toHaveURL(/\/blog\/hello-world$/)
+    await expect(page.getByRole("article")).toContainText("Barça fan")
     expect(errors).toEqual([])
   })
 
-  test("blog post: title, body paragraph, code block, list — no console errors", async ({ page }) => {
+  test("blog post: personal introduction, author and return to Articles", async ({ page }) => {
     const errors = watchConsoleErrors(page)
     await page.goto("/blog/hello-world")
 
     await expect(page.getByRole("heading", { level: 1, name: "Hello, World", exact: true })).toBeVisible()
 
-    // Prism CodeBlock: <pre> with line numbers + a visible (never clicked) copy button.
-    await expect(page.locator("pre").first()).toBeVisible()
-    await expect(page.getByRole("button", { name: "Copy", exact: true })).toBeVisible()
-    await expect(page.getByRole("list").first()).toBeVisible()
+    const main = page.getByRole("main")
+    await expect(main.getByText("Insights", { exact: true })).toBeVisible()
+    await expect(main.getByText("A little about me and the time I wrote code for a bowling alley.", { exact: true })).toBeVisible()
+    const author = main.getByRole("link", { name: /Rolando Perez/ })
+    await expect(author).toHaveAttribute("href", "/#about")
+    await expect(author).toContainText("Sep 10, 2026")
+    const body = main.getByRole("article")
+    await expect(body).toBeVisible()
+    await expect(body.locator("p")).toHaveText([
+      /Rolando Perez.*Barça fan.*Panama City/,
+      /bowling alley.*reset the pins.*mobile app/,
+      /say hi in English or Spanish/,
+    ])
+    await expect(body.getByRole("link", { name: /say hi/ })).toHaveAttribute("href", "mailto:me@rolilink.com")
+    await expect(main.getByRole("button", { name: "Copy link", exact: true })).toBeVisible()
 
     await expectHeaderNav(page)
     await expectFooter(page)
+    await main.getByRole("link", { name: "Articles", exact: true }).click()
+    await expect(page).toHaveURL(/\/blog$/)
+    await expect(page.getByRole("heading", { level: 1, name: "Articles", exact: true })).toBeVisible()
     expect(errors).toEqual([])
   })
 
-  test("talks: heading, search, both talk cards — no console errors", async ({ page }) => {
+  test("talks: category and search narrow the results together", async ({ page }) => {
     const errors = watchConsoleErrors(page)
     await page.goto("/talks")
 
     await expect(page.getByRole("heading", { level: 1, name: "Talks & Decks", exact: true })).toBeVisible()
-    await expect(
-      page.locator(".collection-intro").getByPlaceholder("Search talks and decks..."),
-    ).toBeVisible()
+    const search = page.getByRole("searchbox", { name: "Search talks and decks...", exact: true })
+    await expect(search).toBeVisible()
+    await expect(search).toHaveAttribute("placeholder", "Search talks and decks...")
     await expect(page.locator(".page-film video")).toHaveAttribute("poster", "/images/meetup.webp")
 
-    // Featured card ships mobile+desktop copies; filter to the visible one.
-    await expect(
-      page.getByRole("heading", { name: "Vibe Coding" }).filter({ visible: true }).first(),
-    ).toBeVisible()
-    await expect(
-      page
-        .getByRole("heading", { name: "Demistificando la AI Generativa" })
-        .filter({ visible: true })
-        .first(),
-    ).toBeVisible()
+    const vibe = page.getByRole("heading", { name: /^Vibe Coding\b/i })
+    const generative = page.getByRole("heading", { name: /Demistificando la AI Generativa/i })
+    await expect(vibe).toBeVisible()
+    await expect(generative).toBeVisible()
+    const filters = page.getByRole("group", { name: "Categories" })
+    await filters.getByRole("button", { name: "Technology Trends", exact: true }).click()
+    await expect(vibe).toBeVisible()
+    await expect(generative).toHaveCount(0)
+    await search.fill("Demistificando")
+    await expect(page.getByText("No matches found.")).toBeVisible()
+    await filters.getByRole("button", { name: "All", exact: true }).click()
+    await expect(search).toHaveValue("Demistificando")
+    await expect(generative).toBeVisible()
+    await expect(vibe).toHaveCount(0)
+    await search.clear()
+    await expect(vibe).toBeVisible()
+    await expect(generative).toBeVisible()
 
     await expectHeaderNav(page)
     await expectFooter(page)

@@ -44,8 +44,9 @@ translated `title`, `excerpt` and MDX body. The English file supplies the rest
 of the metadata and controls publication. If the translation is missing, the
 English post is shown. The local editor manages the English file.
 
-The home page and article cards use a frame from `public/meetup.mp4` at 4.032 s
-for `hello-world.webp`. The 1024 × 576 crop starts at (896, 144).
+Both languages use the same 1440 × 864 studio portrait in
+`public/images/blog/hello-world.webp` for the article cards, the “Hello, World”
+cover and the author byline.
 
 Crawlers can read `/robots.txt`, `/sitemap.xml` and `/rss.xml`.
 

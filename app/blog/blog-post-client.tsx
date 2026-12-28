@@ -12,6 +12,8 @@ import Link from "next/link"
 import { useState, type ReactNode, useCallback } from "react"
 import type { BlogPostMeta } from "@/lib/blog"
 
+const authorPortrait = "/images/blog/hello-world.webp"
+
 function XIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -50,6 +52,7 @@ export default function BlogPostClient({ metadata, children }: BlogPostClientPro
   const [copySuccess, setCopySuccess] = useState(false)
 
   const { lang, href, t } = useLanguage()
+  const isPortrait = metadata.image === authorPortrait
   const shareUrl = typeof window === "undefined" ? "" : window.location.origin + href("/blog/" + metadata.slug)
 
   const copyToClipboard = async () => {
@@ -106,7 +109,7 @@ export default function BlogPostClient({ metadata, children }: BlogPostClientPro
         <p className="lead">{metadata.excerpt}</p>
         <div className="post-meta">
           <Link href={href("/") + "#about"} className="post-author">
-            <img src="/images/blog/hello-world.webp" className="size-12 shrink-0 object-cover" width={48} height={48} alt="" />
+            <img src={authorPortrait} className="size-12 shrink-0 object-cover" width={48} height={48} alt="" />
             <span>
               <strong>{t("Rolando Perez", "Rolando Pérez")}</strong>
               {formatDate(metadata.date, lang)} · {metadata.readTime}
@@ -159,7 +162,9 @@ export default function BlogPostClient({ metadata, children }: BlogPostClientPro
           <img
             className="w-full rounded-xl mb-9"
             src={metadata.image}
-            alt={metadata.slug === "hello-world" ? t("Rolando Perez at a meetup", "Rolando Pérez en una charla") : metadata.title}
+            width={isPortrait ? 1440 : undefined}
+            height={isPortrait ? 864 : undefined}
+            alt={isPortrait ? t("Studio portrait of Rolando Perez", "Retrato de estudio de Rolando Pérez") : metadata.title}
           />
         )}
         <article

@@ -62,6 +62,7 @@ test("Spanish collections, topic filters, article and author link stay in Spanis
   await page.getByRole("link", { name: "Leer artículo" }).click()
   await expect(page.getByRole("heading", { name: "Hola, mundo" })).toBeVisible()
   await expect(page.getByRole("article")).toContainText("bolera")
+  await expect(page.getByRole("img", { name: "Retrato de estudio de Rolando Pérez" })).toBeVisible()
   await expect(page.locator(".post-author")).toHaveAttribute("href", "/panama#about")
   const avatar = await page.locator(".post-author img").boundingBox()
   expect(avatar?.width).toEqual(avatar?.height)

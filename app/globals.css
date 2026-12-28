@@ -409,6 +409,10 @@ html {
   height: 100%;
   aspect-ratio: auto;
 }
+.art img[src="/images/blog/hello-world.webp"] {
+  object-position: center 20%;
+  transform-origin: center 20%;
+}
 .art img[src*="/talks/"] {
   object-fit: contain;
   background: white;

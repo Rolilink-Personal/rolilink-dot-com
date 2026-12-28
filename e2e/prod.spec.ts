@@ -40,7 +40,10 @@ test.describe("public pages (prod build)", () => {
 
     await expect(page.getByRole("heading", { level: 1, name: /Hey, I'm Rolando/ })).toBeVisible()
     await expect(page.getByRole("heading", { name: "Senior Software Engineer" })).toBeVisible()
-    await expect(page.getByText("remote contracts with U.S. teams")).toBeVisible()
+    const intro = page.locator(".opening")
+    await expect(intro.getByText("more than a decade working remotely with U.S. teams")).toBeVisible()
+    await expect(intro.getByText("contractor based in Panama City")).toBeVisible()
+    await expect(intro.getByText("web apps and AI features with React, TypeScript and Node.")).toBeVisible()
     await expect(page.getByText("I review the code our agents write and try each feature myself.")).toBeVisible()
     await expect(page.getByRole("link", { name: "Email me", exact: true })).toHaveAttribute(
       "href",
@@ -120,6 +123,10 @@ test.describe("public pages (prod build)", () => {
     const author = main.getByRole("link", { name: /Rolando Perez/ })
     await expect(author).toHaveAttribute("href", "/#about")
     await expect(author).toContainText("Sep 10, 2026")
+    const portrait = main.getByRole("img", { name: "Studio portrait of Rolando Perez" })
+    await expect(portrait).toHaveAttribute("src", "/images/blog/hello-world.webp")
+    await expect(portrait).toHaveJSProperty("naturalWidth", 1440)
+    await expect(portrait).toHaveJSProperty("naturalHeight", 864)
     const body = main.getByRole("article")
     await expect(body).toBeVisible()
     await expect(body.locator("p")).toHaveText([

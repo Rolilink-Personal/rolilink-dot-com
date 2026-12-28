@@ -50,7 +50,7 @@ export function HomeHero() {
           <h2>{t("Senior Software Engineer", "Ingeniero de software sénior")}</h2>
           <p>
             {t(
-              "I live in Panama City and build web apps with React and Node.js. I take on remote contracts with U.S. teams.",
+              "I’ve spent more than a decade working remotely with U.S. teams. I’m a contractor based in Panama City, building web apps and AI features with React, TypeScript and Node.",
               "Trabajo con React y Node.js desde la ciudad de Panamá. Me especializo en crear productos con IA y en desarrollar software con agentes de programación.",
             )}
           </p>

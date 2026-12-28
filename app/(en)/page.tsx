@@ -5,7 +5,7 @@ export const metadata = pageMetadata({
   path: "/",
   title: "Rolando Perez | Senior Software Engineer for U.S. Teams",
   description:
-    "I build React and Node.js features on contract with U.S. teams. I plan the work, review code from AI agents and build tests that catch mistakes early.",
+    "I’ve worked remotely with U.S. teams for more than a decade. I build web apps and AI features on contract using React, TypeScript and Node.",
   image: "/images/blog/hello-world.webp",
 })
 

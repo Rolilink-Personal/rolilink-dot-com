@@ -26,7 +26,7 @@ async function expectHeaderNav(page: Page): Promise<void> {
 
 async function expectFooter(page: Page): Promise<void> {
   const footer = page.getByRole("contentinfo")
-  await expect(footer.getByText("Say hi in English or Spanish.")).toBeVisible()
+  await expect(footer.getByText("Building high quality software is my passion")).toBeVisible()
   await expect(footer.getByRole("link", { name: "How I work with AI" })).toHaveAttribute(
     "href",
     "/#interests-title",
@@ -44,7 +44,7 @@ test.describe("public pages (prod build)", () => {
     await expect(intro.getByText("more than a decade working remotely with U.S. teams")).toBeVisible()
     await expect(intro.getByText("contractor based in Panama City")).toBeVisible()
     await expect(intro.getByText("web apps and AI features with React, TypeScript and Node.")).toBeVisible()
-    await expect(page.getByText("I review the code our agents write and try each feature myself.")).toBeVisible()
+    await expect(page.getByText("I review the code and try each feature myself.")).toBeVisible()
     await expect(page.getByRole("link", { name: "Email me", exact: true })).toHaveAttribute(
       "href",
       /^mailto:me@rolilink\.com(?:\?|$)/,
@@ -129,12 +129,16 @@ test.describe("public pages (prod build)", () => {
     await expect(portrait).toHaveJSProperty("naturalHeight", 864)
     const body = main.getByRole("article")
     await expect(body).toBeVisible()
-    await expect(body.locator("p")).toHaveText([
-      /Rolando Perez.*Barça fan.*Panama City/,
-      /bowling alley.*reset the pins.*mobile app/,
-      /say hi in English or Spanish/,
-    ])
-    await expect(body.getByRole("link", { name: /say hi/ })).toHaveAttribute("href", "mailto:me@rolilink.com")
+    await expect(body).toContainText("black cat dad")
+    await expect(body).toContainText("reset the pins")
+    await expect(body).toContainText(/Revelry Labs[\s\S]*Nimbus9[\s\S]*Automattic[\s\S]*Capital Markets Gateway/)
+    await expect(body.getByRole("link", { name: /press.*Enter/ })).toHaveAttribute(
+      "href",
+      "https://github.com/Automattic/wp-calypso/pull/62573",
+    )
+    await expect(body.getByRole("link", { name: /talks/ })).toHaveAttribute("href", "/talks")
+    await expect(body.getByRole("link", { name: /music/ })).toHaveAttribute("href", "/ai-music")
+    await expect(body.getByRole("link", { name: "Tell me about it" })).toHaveAttribute("href", "mailto:me@rolilink.com")
     await expect(main.getByRole("button", { name: "Copy link", exact: true })).toBeVisible()
 
     await expectHeaderNav(page)
@@ -242,8 +246,8 @@ test("collection headers have searchable, pausable, motion-aware videos", async 
     await expect(hero.getByRole("searchbox")).toBeVisible()
     const video = hero.locator("video")
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0)
-    await expect(video).toHaveJSProperty("videoWidth", 1920)
-    await expect(video).toHaveJSProperty("videoHeight", 1080)
+    await expect(video).toHaveJSProperty("videoWidth", path === "/blog" ? 1280 : 1920)
+    await expect(video).toHaveJSProperty("videoHeight", path === "/blog" ? 720 : 1080)
     await expect(video).toHaveJSProperty("loop", true)
     await expect(video).toHaveJSProperty("muted", true)
     await hero.getByRole("button", { name: "Pause animation" }).click()

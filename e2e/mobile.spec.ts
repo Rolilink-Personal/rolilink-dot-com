@@ -48,10 +48,22 @@ test.describe("mobile navigation (375x812)", () => {
     await expect(page.getByRole("heading", { name: "About me", exact: true })).toBeInViewport()
   })
 
-  test("the footer invites bilingual contact and links to the AI topics", async ({ page }) => {
+  test("the collection video controls accept taps above the full-width mobile layout", async ({ page }) => {
+    for (const path of ["/blog", "/talks", "/ai-music"]) {
+      await page.goto(path)
+      const film = page.locator(".page-film video")
+      await expect(film).toHaveJSProperty("paused", false)
+      await page.getByRole("button", { name: "Pause animation" }).tap()
+      await expect(film).toHaveJSProperty("paused", true)
+      await page.getByRole("button", { name: "Play animation" }).tap()
+      await expect(film).toHaveJSProperty("paused", false)
+    }
+  })
+
+  test("the footer keeps the original tagline and links to the AI topics", async ({ page }) => {
     await page.goto("/")
     const footer = page.getByRole("contentinfo")
-    await expect(footer.getByText("Say hi in English or Spanish.")).toBeVisible()
+    await expect(footer.getByText("Building high quality software is my passion")).toBeVisible()
     await footer.getByRole("link", { name: "How I work with AI" }).tap()
     await expect(page).toHaveURL(/\/#interests-title$/)
     await expect(page.getByRole("heading", { name: "How I work with AI" })).toBeInViewport()

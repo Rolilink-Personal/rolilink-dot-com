@@ -24,7 +24,7 @@ interface CollectionProps<T extends Entry> {
   description: string
   placeholder: string
   entries: T[]
-  renderEntry: (item: T) => ReactNode
+  renderEntry: (item: T, featured: boolean) => ReactNode
   accessory?: ReactNode
   scene: "coding" | "meetup" | "studio"
   tracks?: boolean
@@ -59,8 +59,10 @@ export function Collection<T extends Entry>({
       return searchText(text.join(" ")).includes(term)
     })
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+  const featured = !tracks && category === "All" && !term ? matches.find((item) => item.featured) : undefined
+  const regular = featured ? matches.filter((item) => item !== featured) : matches
   const size = tracks ? Math.max(1, entries.length) : 6
-  const total = Math.ceil(matches.length / size)
+  const total = Math.ceil(regular.length / size)
   return (
     <>
       <Header />
@@ -106,7 +108,8 @@ export function Collection<T extends Entry>({
             }}
           />
           <div className={tracks ? "tracks" : "features"}>
-            {matches.slice(page * size, (page + 1) * size).map(renderEntry)}
+            {page === 0 && featured && renderEntry(featured, true)}
+            {regular.slice(page * size, (page + 1) * size).map((item) => renderEntry(item, false))}
           </div>
           {matches.length === 0 && (
             <div className="py-14 text-center">

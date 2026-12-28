@@ -15,6 +15,12 @@ interface Talk {
   thumbnail: string
 }
 
+export const talkLinks = {
+  harness: "/talks/harness-engineering",
+  aimug: "https://www.youtube.com/watch?v=waAkY4AgHhQ",
+  fundamentals: "/talks/fundamentos-de-ia",
+}
+
 export const talks: Talk[] = [
   {
     id: 4,
@@ -26,7 +32,7 @@ export const talks: Talk[] = [
     date: "2026",
     category: "Coding Agents",
     featured: true,
-    deckUrl: "/talks/harness-engineering",
+    deckUrl: talkLinks.harness,
     deckLabel: "Open interactive deck",
     deckLabelEs: "Abrir presentación interactiva",
     thumbnail: "/images/talks/harness-engineering.webp",
@@ -40,7 +46,7 @@ export const talks: Talk[] = [
       "En Panama AIMUG mostré cómo limitar el contexto de un agente a lo que necesita y cómo darle resultados rápidos con pruebas automáticas.",
     date: "2026-01-21",
     category: "Coding Agents",
-    videoUrl: "https://www.youtube.com/watch?v=waAkY4AgHhQ",
+    videoUrl: talkLinks.aimug,
     thumbnail: "/images/talks/panama-aimug.webp",
   },
   {
@@ -51,7 +57,7 @@ export const talks: Talk[] = [
     excerptEs:
       "¿Cómo aprende un modelo a predecir la siguiente palabra? En seis capítulos pasamos de la receta de un sándwich a los agentes que consultan otras fuentes. Explora las 194 diapositivas.",
     category: "AI Engineering",
-    deckUrl: "/talks/fundamentos-de-ia",
+    deckUrl: talkLinks.fundamentals,
     deckLabel: "View course",
     deckLabelEs: "Ver curso",
     thumbnail: "/images/talks/fundamentos/module-2.webp",

@@ -51,27 +51,61 @@ test("homepage films and blueprint animate without controls and respect reduced 
   await expect(page.locator(".film-frame video[src]")).toHaveCount(0)
 })
 
+test.describe("responsive desk film", () => {
+  test.use({ deviceScaleFactor: 2 })
+
+  test("uses the crop and screen density, keeps user pauses and avoids video for reduced motion", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto("/")
+    const film = page.locator(".coding-frame video")
+    await expect(film).toHaveJSProperty("videoWidth", 2880)
+    await expect(film).toHaveJSProperty("paused", false)
+    await page.goto("/blog")
+    await expect(film).toHaveJSProperty("videoWidth", 1920)
+    await page.getByRole("button", { name: "Pause animation" }).click()
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(film).toHaveJSProperty("paused", true)
+    await page.getByRole("button", { name: "Play animation" }).click()
+    await expect(film).toHaveJSProperty("videoWidth", 1280)
+    await expect(film).toHaveJSProperty("paused", false)
+    await page.setViewportSize({ width: 2560, height: 1440 })
+    await expect(film).toHaveJSProperty("videoWidth", 3840)
+    await expect(film).toHaveJSProperty("paused", false)
+
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto("/es")
+    await expect(film).not.toHaveAttribute("src")
+    await expect(page.locator(".desk-poster")).toBeVisible()
+    await expect.poll(() => page.locator(".desk-poster").evaluate((img: HTMLImageElement) => img.currentSrc))
+      .toContain("coding-2160p.webp")
+  })
+})
+
 test("AI topics open one note at a time and close on a second click", async ({ page }) => {
   await page.goto("/")
   const section = page.getByRole("region", { name: "How I work with AI" })
   const note = section.locator("#field-note")
   const topics = [
-    ["Harness engineering", "How does an agent check its own work?", "run that one test"],
-    ["Codebase gardening", "What if the same mistake keeps coming up?", "Agents copy the examples"],
-    ["Verification", "What do I check myself?", "A Playwright test repeats that check"],
-    ["AI in products", "When should an assistant say", "make up a date"],
+    ["Harness engineering", "MCP servers", "/talks/harness-engineering#25"],
+    ["Codebase gardening", "deep modules", "https://www.youtube.com/watch?v=waAkY4AgHhQ&t=829s"],
+    ["Verification", "property-based testing", "https://www.youtube.com/watch?v=waAkY4AgHhQ&t=310s"],
+    ["AI-powered products", "NVIDIA DGX Spark", "/talks/fundamentos-de-ia#190"],
   ]
   await expect(section.getByRole("button", { expanded: false })).toHaveCount(topics.length)
   await expect(note).toBeHidden()
-  for (const [name, question, example] of topics) {
+  for (const [name, example, destination] of topics) {
     const subject = section.getByRole("button", { name, exact: true })
-    await expect(subject).toHaveAttribute("aria-controls", "field-note")
+    const panel = section.locator("#" + (await subject.getAttribute("aria-controls")))
+    await expect(panel).toBeHidden()
     await subject.click()
     await expect(subject).toHaveAttribute("aria-expanded", "true")
     await expect(section.getByRole("button", { expanded: true })).toHaveCount(1)
-    await expect(note.getByRole("heading", { name: question })).toBeVisible()
-    await expect(note.getByText(example)).toBeVisible()
+    await expect(note.getByRole("heading")).toHaveCount(1)
+    await expect(panel).toBeVisible()
+    await expect(panel).toContainText(example)
+    await expect(note.getByRole("link")).toHaveAttribute("href", destination)
   }
+  await expect(note.getByRole("heading")).toHaveText("How I build AI-powered products")
   await section.getByRole("button", { expanded: true }).click()
   await expect(note).toBeHidden()
   await expect(section.getByRole("button", { expanded: false })).toHaveCount(topics.length)

@@ -3,6 +3,34 @@ import sharp from "sharp"
 import { SITE_URL } from "../lib/site"
 import { watchConsoleErrors } from "./helpers"
 
+test("one featured talk leads a two-column grid and filters return regular cards", async ({ page }) => {
+  await page.goto("/es/talks")
+  const talks = page.getByRole("article")
+  const featured = talks.filter({ hasText: "Destacada /" })
+  await expect(featured).toHaveCount(1)
+  await expect(talks.first()).toContainText("Harness Engineering")
+  const [lead, left, right] = await talks.evaluateAll((items) =>
+    items.map((item) => {
+      const { x, y, width } = item.getBoundingClientRect()
+      return { x, y, width }
+    }),
+  )
+  expect(lead.width).toBeGreaterThan(left.width * 2)
+  expect(lead.y).toBeLessThan(left.y)
+  expect(right.y).toEqual(left.y)
+  expect(right.x).toBeGreaterThan(left.x)
+  await page.getByRole("button", { name: "Agentes de programación" }).click()
+  await expect(featured).toHaveCount(0)
+  await expect(talks).toHaveCount(2)
+  await page.getByRole("button", { name: "Todo", exact: true }).click()
+  const search = page.getByRole("searchbox")
+  await search.fill("Harness Engineering")
+  await expect(featured).toHaveCount(0)
+  await expect(talks).toHaveCount(1)
+  await search.clear()
+  await expect(featured).toHaveCount(1)
+})
+
 test("each recording belongs to a single event and FLISOL keeps its original slides", async ({ page }) => {
   await page.goto("/talks")
   const recordings = page.getByRole("link", { name: "Watch talk" })
@@ -43,11 +71,12 @@ test("the Spanish profile links to the deck and back to the Spanish talks page",
   })
   await page.getByRole("link", { name: "Español", exact: true }).click()
   await expect(page.locator("html")).toHaveAttribute("lang", "es")
-  await expect(page.getByRole("main")).toContainText("Reviso el código que escriben los agentes")
+  await expect(page.getByRole("main")).toContainText("Reviso el código y pruebo el resultado.")
   await expect(page.getByRole("main")).not.toContainText(/disponible para|cuéntame de tu proyecto|ofrezco servicios/i)
-  await page.getByRole("button", { name: "Herramientas y pruebas" }).click()
-  await page.getByRole("link", { name: "Sigue la corrección de un error" }).click()
-  await expect(page).toHaveURL(/\/talks\/harness-engineering#20$/)
+  await page.getByRole("button", { name: "Harness engineering" }).click()
+  await page.getByRole("link", { name: "Ver cómo uso skills y MCP" }).click()
+  await expect(page).toHaveURL(/\/talks\/harness-engineering#25$/)
+  await expect(page.locator("#counter")).toHaveText("25 / 33")
   await expect(page.getByRole("link", { name: "Volver a las charlas" })).toHaveAttribute("href", "/es/talks")
   expect(errors).toEqual([])
 })

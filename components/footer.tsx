@@ -35,7 +35,7 @@ export function Footer() {
             <Link className="brand" href={href("/")} aria-label={t("Rolilink home", "Inicio de Rolilink")}>
               Rolilink
             </Link>
-            <p>{t("Say hi in English or Spanish.", "Escríbeme en español o en inglés.")}</p>
+            <p>{t("Building high quality software is my passion", "Crear software de calidad es mi pasión")}</p>
           </div>
           <div className="foot-links">
             <h3>{t("Explore", "Explora")}</h3>

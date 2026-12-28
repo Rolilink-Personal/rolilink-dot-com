@@ -9,12 +9,14 @@ export function GET() {
 
 > Senior software engineer based in Panama City, Panama. Rolando has worked remotely with U.S. teams for more than a decade. He builds web apps and AI features with React, TypeScript and Node.
 
-Rolando plans features, reviews code written by AI agents and improves the tests and tools those agents use. He speaks English and Spanish. His public contact address is me@rolilink.com.
+Rolando plans features with his team and reviews the code that agents write. He builds custom skills and MCP servers, improves codebases and verifies changes with automated tests and human review. He also builds AI agents and retrieval-augmented generation (RAG) pipelines.
+
+He speaks English and Spanish. His public contact address is me@rolilink.com.
 
 ## English
 
 - [Contract work with U.S. teams](${SITE_URL}/)
-- [How Rolando works with AI](${SITE_URL}/#interests-title)
+- [Coding agents and AI-powered products](${SITE_URL}/#interests-title)
 - [Professional experience](${SITE_URL}/#experience)
 - [Hello, World](${SITE_URL}/blog/hello-world)
 - [Talks and slide decks](${SITE_URL}/talks)

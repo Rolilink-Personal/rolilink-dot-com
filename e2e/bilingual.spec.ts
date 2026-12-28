@@ -61,13 +61,23 @@ test("translated work history keeps all jobs, achievements, links and the origin
   expect(await history()).toEqual(english)
   await expect(page.getByText("Experiencia profesional")).toBeVisible()
   await expect(page.locator("[data-job]").first()).toContainText("noviembre de 2022 – actualidad")
+  await expect(page.locator(".intro-copy")).toContainText("React, TypeScript y Node.")
   await expect(page.locator(".intro-copy")).toContainText("agentes de programación")
   await expect(page.locator(".draft-labels").first()).toContainText("AGENTE DE IA")
   await expect(page.locator("[data-job] button").first()).toBeHidden()
-  await page.getByRole("button", { name: "IA en productos" }).click()
-  await page.getByRole("link", { name: "Ver el ejemplo de la devolución" }).click()
-  await expect(page).toHaveURL(/\/es\/talks\/fundamentos-de-ia#capitulo-5$/)
-  await expect(page.locator(".course-number input")).toHaveValue("152")
+  await expect(page.getByRole("contentinfo")).toContainText("Crear software de calidad es mi pasión")
+  for (const [topic, time] of [["Cuidado del código", "829"], ["Verificación", "310"]]) {
+    await page.getByRole("button", { name: topic }).click()
+    await expect(page.locator("#field-note").getByRole("link")).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/watch?v=waAkY4AgHhQ&t=" + time + "s",
+    )
+  }
+  await page.getByRole("button", { name: "Productos con IA" }).click()
+  await expect(page.locator("#field-note").getByRole("heading")).toHaveText("Cómo creo productos que utilizan IA")
+  await page.getByRole("link", { name: "Ver el ejemplo de reembolso" }).click()
+  await expect(page).toHaveURL(/\/es\/talks\/fundamentos-de-ia#190$/)
+  await expect(page.locator(".course-number input")).toHaveValue("190")
 })
 
 test("Spanish collections, topic filters, article and author link stay in Spanish", async ({ page }) => {
@@ -77,7 +87,12 @@ test("Spanish collections, topic filters, article and author link stay in Spanis
   await expect(page.locator("article img")).toHaveAttribute("src", "/images/blog/hello-world.webp")
   await page.getByRole("link", { name: "Leer artículo" }).click()
   await expect(page.getByRole("heading", { name: "Hola, mundo" })).toBeVisible()
-  await expect(page.getByRole("article")).toContainText("bolera")
+  const story = page.getByRole("article")
+  await expect(story).toContainText("bolera")
+  await expect(story).toContainText("papá de un gato negro")
+  await expect(story).toContainText(/Revelry Labs[\s\S]*Nimbus9[\s\S]*Automattic[\s\S]*Capital Markets Gateway/)
+  await expect(story.getByRole("link", { name: /charlas/ })).toHaveAttribute("href", "/es/talks")
+  await expect(story.getByRole("link", { name: /música/ })).toHaveAttribute("href", "/es/ai-music")
   await expect(page.getByRole("img", { name: "Retrato de estudio de Rolando Pérez" })).toBeVisible()
   await expect(page.locator(".post-author")).toHaveAttribute("href", "/es#about")
   const avatar = await page.locator(".post-author img").boundingBox()

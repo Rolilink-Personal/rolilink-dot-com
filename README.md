@@ -67,6 +67,16 @@ The desk scene includes an animated SVG blueprint. The home videos are muted,
 load when visible, and show WebP posters for visitors who prefer reduced motion.
 The collection pages have individual video controls.
 
+The homepage and Articles use the same 16:9 desk loop. The player accounts for
+the crop and screen density when choosing a file. To update it, export the
+same cut at 1280, 1920, 2880 and 3840 pixels wide as silent H.264 MP4s with
+fast start. Keep the matching first frames in `public/images` as WebP files.
+The basenames in `components/motion.tsx` pair each clip with its poster.
+
+Talks and Articles show one featured entry above a two-column grid. The grid
+stacks on phones and shows six regular entries per page. Search and category
+filters show only matching cards.
+
 ## Talks and course materials
 
 Edit `content/talks.ts` to pair a recording with its slides. The homepage draws

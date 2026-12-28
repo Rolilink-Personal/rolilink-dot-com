@@ -265,7 +265,7 @@ html {
   transition: transform 0.8s cubic-bezier(0.2, 0.76, 0.32, 1);
 }
 .thought:hover .object,
-.feature:hover .object {
+.features .surface:hover .cover-post .object {
   transform: scale(1.09);
 }
 .media-label {
@@ -397,17 +397,20 @@ html {
 }
 .features {
   display: grid;
-  gap: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 .feature {
   display: grid;
-  grid-template-columns: 2fr 3fr;
+  grid-column: 1 / -1;
+  grid-template-columns: 45% 1fr;
   align-items: center;
   overflow: hidden;
 }
 .feature .art {
   height: 100%;
   aspect-ratio: auto;
+  min-width: 0;
 }
 .art img[src="/images/blog/hello-world.webp"] {
   object-position: center 20%;
@@ -418,7 +421,7 @@ html {
   background: white;
 }
 .feature-copy {
-  padding: clamp(1.4rem, 3.5vw, 4rem);
+  padding: clamp(1.4rem, 3vw, 3.25rem);
   min-width: 0;
 }
 .feature h2 {
@@ -429,6 +432,34 @@ html {
   color: var(--sub);
   font-size: 1.1rem;
   margin-bottom: 2rem;
+}
+.collection-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.collection-card .art {
+  aspect-ratio: 16 / 9;
+}
+.collection-card .feature-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+.collection-card h2 {
+  margin: 0.65rem 0 0.9rem;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1.23;
+}
+.collection-card p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+.collection-card .feature-copy > :last-child {
+  width: 100%;
+  margin-top: auto;
 }
 .tracks {
   display: grid;
@@ -479,8 +510,9 @@ html {
   .track span {
     display: none;
   }
+  .features,
   .feature {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .feature .art {
     aspect-ratio: 16/9;
@@ -598,9 +630,6 @@ html {
   border-radius: 20px;
   background: white;
 }
-.feature .art {
-  min-width: 0;
-}
 .wrap {
   width: min(88%, 1240px);
 }
@@ -629,7 +658,13 @@ html {
   aspect-ratio: 16/9;
   isolation: isolate;
 }
-.film-frame video {
+.desk-poster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.film-frame video,
+.desk-poster {
   display: block;
   width: 100%;
   height: 100%;

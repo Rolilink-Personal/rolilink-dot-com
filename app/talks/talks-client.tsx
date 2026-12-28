@@ -35,12 +35,12 @@ export default function TalksClient() {
         "I give talks in Spanish about AI and software development. Watch a recording, step through a coding agent’s decisions, or start with the basics.",
         "Comparto lo que aprendo sobre IA y desarrollo de software. Mira una charla, sigue las decisiones de un agente o empieza por los fundamentos.",
       )}
-      renderEntry={(talk) => (
-        <article className="feature surface" key={talk.id}>
+      renderEntry={(talk, featured) => (
+        <article className={featured ? "feature surface" : "collection-card surface"} key={talk.id}>
           <Cover type={talk.videoUrl ? "video" : "deck"} title={talk.title} image={talk.thumbnail} />
           <div className="feature-copy">
             <div className="media-label">
-              {talk.featured && t("Featured / ", "Destacada / ")}
+              {featured && t("Featured / ", "Destacada / ")}
               {categoryLabel(talk.category, lang)}
             </div>
             <h2 lang="es">{talk.title}</h2>

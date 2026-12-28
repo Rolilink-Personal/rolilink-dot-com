@@ -18,7 +18,10 @@ const profile = {
     jobTitle: "Senior Software Engineer",
     homeLocation: { "@type": "City", name: "Panama City, Panama" },
     knowsLanguage: ["en", "es"],
-    knowsAbout: ["TypeScript", "React", "Node.js", "AI-assisted software development", "Harness engineering", "Software testing", "AI product development"],
+    knowsAbout: [
+      "TypeScript", "React", "Node.js", "AI-assisted software development", "Harness engineering",
+      "Codebase gardening", "Software testing", "AI product development", "Retrieval-augmented generation",
+    ],
     sameAs: ["https://github.com/rolilink", "https://linkedin.com/in/rolilink"],
   },
 }

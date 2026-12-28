@@ -23,12 +23,12 @@ export default function BlogListingClient({ posts }: { posts: BlogPostMeta[] }) 
           </Link>
         )
       }
-      renderEntry={(post) => (
-        <article className="feature surface" key={post.slug}>
+      renderEntry={(post, featured) => (
+        <article className={featured ? "feature surface" : "collection-card surface"} key={post.slug}>
           <Cover type="post" title={post.title} image={post.image} />
           <div className="feature-copy">
             <div className="media-label">
-              {post.draft ? t("Draft / ", "Borrador / ") : post.featured ? t("Featured / ", "Destacado / ") : ""}
+              {post.draft ? t("Draft / ", "Borrador / ") : featured ? t("Featured / ", "Destacado / ") : ""}
               {categoryLabel(post.category, lang)}
             </div>
             <h2>{post.title}</h2>

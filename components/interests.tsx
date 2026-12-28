@@ -1,19 +1,21 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight, Plus } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react"
+import { talkLinks } from "@/content/talks"
 import { useLanguage } from "./language"
 
 const notes = [
   {
-    title: ["Harness engineering", "Herramientas y pruebas"],
-    question: ["How does an agent check its own work?", "¿Cómo comprueba un agente su trabajo?"],
-    example: [
-      "If a login fails when a session expires, I give the agent a test that reproduces it. The agent can run that one test after each change and see exactly where the login still breaks.",
-      "Si el inicio de sesión falla cuando vence un token, escribo una prueba que reproduce el error. El agente puede ejecutar solo esa prueba después de cada cambio y ver en qué paso sigue fallando.",
+    id: "harness",
+    title: ["Harness engineering", "Harness engineering"],
+    heading: ["What the agent sees and when", "Qué ve el agente y en qué momento"],
+    body: [
+      "I turn recurring tasks into scripts and write custom skills that tell agents when to run them. I build or reuse MCP servers so an agent can pull up a ticket or a log as needed. That keeps the main context window focused. If the agent follows a bad lead, I steer it back.",
+      "Automatizo tareas repetitivas con scripts y escribo skills que le indican al agente cuándo usarlos. Creo o reutilizo servidores MCP para que pueda consultar un ticket o un log cuando haga falta. Así mantengo limpia la ventana de contexto principal. Si el agente se desvía, lo vuelvo a orientar.",
     ],
-    link: "/talks/harness-engineering#20",
-    action: ["Follow a login fix", "Sigue la corrección de un error"],
+    link: talkLinks.harness + "#25",
+    action: ["See skills and MCP in my Harness Engineering talk", "Ver cómo uso skills y MCP en mi charla de Harness Engineering"],
     drawing: (
       <>
         <path d="M31 16Q31 26 16 25T4 39m27-22v22m0-22q0 8 15 8t13 14" strokeDasharray="3 4" />
@@ -23,12 +25,15 @@ const notes = [
     ),
   },
   {
+    id: "gardening",
     title: ["Codebase gardening", "Cuidado del código"],
-    question: ["What if the same mistake keeps coming up?", "¿Qué hago si un error se repite?"],
-    example: [
-      "Agents copy the examples they find. If an old workaround keeps turning up in reviews, I remove it, simplify the code around it and add a check to keep it from creeping back in.",
-      "Los agentes copian los ejemplos que encuentran. Si al revisar el código veo que vuelven a usar un parche viejo, lo quito, simplifico esa parte del código y agrego una prueba para que el error no se repita.",
+    heading: ["When a workaround takes root", "Cuando un parche echa raíces"],
+    body: [
+      "A workaround in one file can become an agent’s template for the next ten. I use linters and AST checks to find those patterns, then send agents to weed them out. With domain-driven design and deep modules, I keep complex business rules behind small, well-defined interfaces.",
+      "Un agente puede tomar un parche como ejemplo y repetirlo por todo el proyecto. Uso linters y reglas sobre el árbol de sintaxis abstracta (AST) para detectar esas copias y les pido a los agentes que las eliminen de raíz. Con diseño guiado por el dominio y módulos profundos, mantengo la lógica de negocio detrás de interfaces bien definidas.",
     ],
+    link: talkLinks.aimug + "&t=829s",
+    action: ["Conflicting patterns in older codebases · AIMUG, 13:49", "Patrones en conflicto en proyectos antiguos · AIMUG, 13:49"],
     drawing: (
       <>
         <path d="m4 17 25-13 27 12-26 13zm0 10 26 13 26-13M4 38l26 13 26-14" />
@@ -37,14 +42,15 @@ const notes = [
     ),
   },
   {
+    id: "verification",
     title: ["Verification", "Verificación"],
-    question: ["What do I check myself?", "¿Qué compruebo yo?"],
-    example: [
-      "I read the changes and try the feature myself. On this site, I leave a slide while the code is still typing, then go back. The editor should start empty and type each line once. A Playwright test repeats that check.",
-      "Reviso los cambios y pruebo la función. En este sitio, avanzo una diapositiva mientras el editor todavía está escribiendo y luego vuelvo. El editor debe empezar en blanco y escribir cada línea una sola vez. Una prueba de Playwright repite esos pasos.",
+    heading: ["How I check an agent’s work", "Cómo verifico el trabajo de un agente"],
+    body: [
+      "I ask a second agent to critique the first agent’s work and send the findings back for another pass. That feedback can vary, so I pair it with deterministic checks. Integration tests cover business rules and end-to-end tests cover user flows. When fuzzing or property-based testing turns up a bug, I add a regression test.",
+      "Un agente revisa los cambios de otro y le pide correcciones. Yo reviso el resultado. Como el criterio de los agentes puede variar, también uso pruebas deterministas. Las de integración comprueban las reglas de negocio y las de extremo a extremo cubren el recorrido del usuario. Con fuzzing y pruebas basadas en propiedades encuentro casos límite y los convierto en pruebas de regresión.",
     ],
-    link: "/talks/harness-engineering#2",
-    action: ["Try the animation", "Prueba la animación"],
+    link: talkLinks.aimug + "&t=310s",
+    action: ["Automated checks and manual review · AIMUG, 5:10", "Pruebas automáticas y revisión manual · AIMUG, 5:10"],
     drawing: (
       <>
         <path d="M41 8Q24 0 11 13C-5 31 13 57 35 49q19-6 15-26M42 46l14 9" />
@@ -53,14 +59,15 @@ const notes = [
     ),
   },
   {
-    title: ["AI in products", "IA en productos"],
-    question: ["When should an assistant say “I don’t know”?", "¿Cuándo debería decir «no sé» un asistente?"],
-    example: [
-      "For a support assistant, I’d start with questions customers actually ask. I’d test the return deadline in English and Spanish, then take the deadline out of the policy. Does the assistant ask for help or make up a date?",
-      "Para un asistente de soporte, empezaría con preguntas reales de los clientes. Le preguntaría por el plazo de devolución en español y en inglés. Luego quitaría ese dato de la política. ¿Pide ayuda o se inventa una fecha?",
+    id: "products",
+    title: ["AI-powered products", "Productos con IA"],
+    heading: ["How I build AI-powered products", "Cómo creo productos que utilizan IA"],
+    body: [
+      "I build AI agents and the pipelines behind them. For a refund request, I’d use retrieval-augmented generation (RAG) to find the right policy, a custom harness to look up the order and evals to check the answer. I run different models locally on two NVIDIA DGX Spark systems, each with 128 GB of unified memory.",
+      "Desarrollo agentes y flujos de trabajo con IA. Para una solicitud de reembolso, usaría RAG para buscar la política de devoluciones, un harness a medida para consultar el pedido y evaluaciones para comprobar la respuesta. Ejecuto distintos modelos localmente en dos equipos NVIDIA DGX Spark con 128 GB de memoria unificada cada uno.",
     ],
-    link: "/talks/fundamentos-de-ia#capitulo-5",
-    action: ["See the returns example", "Ver el ejemplo de la devolución"],
+    link: talkLinks.fundamentals + "#190",
+    action: ["See the refund example in my AI course", "Ver el ejemplo de reembolso en mi curso de IA"],
     drawing: (
       <>
         <path d="M9 39 11 8Q31 6 53 8l1 31M9 39h45l7 10Q40 51 2 50zm16 6h11M6 54h51" />
@@ -74,22 +81,21 @@ export function Interests() {
   const { es, href, t } = useLanguage()
   const index = es ? 1 : 0
   const [open, setOpen] = useState<number | null>(null)
-  const active = open === null ? null : notes[open]
   return (
     <section className="wrap interests" aria-labelledby="interests-title">
       <h2 id="interests-title">{t("How I work with AI", "Cómo trabajo con IA")}</h2>
       <p className="lead">
         {t(
-          "I plan and build features with my team. I review the code our agents write and try each feature myself. I also simplify the code and make tests faster so agents can spot mistakes sooner.",
-          "Planifico y desarrollo nuevas funciones con mi equipo. Reviso el código que escriben los agentes y pruebo cada cambio en la aplicación. También simplifico el código y acelero las pruebas para que los agentes detecten sus errores cuanto antes.",
+          "I plan features with my team and build them with coding agents. I review the code and try each feature myself. Sometimes the feature we’re building is an agent.",
+          "Planifico cada función con mi equipo y la desarrollo con ayuda de agentes de programación. Reviso el código y pruebo el resultado. A veces, lo que estamos creando es un agente.",
         )}
       </p>
       <div className="subjects">
         {notes.map((note, i) => (
           <button
-            key={note.title[0]}
+            key={note.id}
             aria-expanded={open === i}
-            aria-controls="field-note"
+            aria-controls={"note-" + note.id}
             onClick={() => setOpen(open === i ? null : i)}
           >
             <svg
@@ -109,19 +115,25 @@ export function Interests() {
         ))}
       </div>
       <div hidden={open === null} id="field-note">
-        {active && (
-          <div className="reveal" key={open}>
-            <h3>{active.question[index]}</h3>
-            <div>
-              <p>{active.example[index]}</p>
-              {active.link && (
-                <a href={href(active.link)} className="text-link mt-3">
-                  {active.action[index]} <ArrowRight />
+        {notes.map((note, i) => {
+          const external = note.link.startsWith("https://")
+          return (
+            <div className="reveal" id={"note-" + note.id} key={note.id} hidden={open !== i}>
+              <h3>{note.heading[index]}</h3>
+              <div>
+                <p>{note.body[index]}</p>
+                <a
+                  className="text-link mt-3"
+                  href={href(note.link)}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  {note.action[index]} {external ? <ArrowUpRight /> : <ArrowRight />}
                 </a>
-              )}
+              </div>
             </div>
-          </div>
-        )}
+          )
+        })}
       </div>
     </section>
   )

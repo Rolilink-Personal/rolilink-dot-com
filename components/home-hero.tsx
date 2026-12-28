@@ -51,7 +51,7 @@ export function HomeHero() {
           <p>
             {t(
               "I’ve spent more than a decade working remotely with U.S. teams. I’m a contractor based in Panama City, building web apps and AI features with React, TypeScript and Node.",
-              "Trabajo con React y Node.js desde la ciudad de Panamá. Me especializo en crear productos con IA y en desarrollar software con agentes de programación.",
+              "Desde la ciudad de Panamá desarrollo aplicaciones web con React, TypeScript y Node. Me especializo en crear productos con IA y en desarrollar software con agentes de programación.",
             )}
           </p>
           <Actions />

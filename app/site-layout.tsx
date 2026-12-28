@@ -19,6 +19,9 @@ export const metadata: Metadata = {
 export default function SiteLayout({ lang, children }: { lang: Language; children: React.ReactNode }) {
   return (
     <html lang={lang} data-scroll-behavior="smooth">
+      <head>
+        <link rel="describedby" href="/llms.txt" type="text/plain" />
+      </head>
       <body id="top">
         <SiteLanguage value={lang}>{children}</SiteLanguage>
         {process.env.NODE_ENV === "production" && (

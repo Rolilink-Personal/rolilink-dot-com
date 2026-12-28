@@ -6,7 +6,6 @@ export const metadata = pageMetadata({
   lang: "es",
   title: "Charlas y presentaciones sobre IA en Panamá | Rolando Pérez",
   description: "Mira mis charlas en Panama AIMUG y FLISOL, sigue paso a paso a un agente de programación o explora mi curso de inteligencia artificial.",
-  image: "/images/meetup.webp",
 })
 
 export default function TalksPage() {

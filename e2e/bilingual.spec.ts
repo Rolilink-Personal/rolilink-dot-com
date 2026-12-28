@@ -2,9 +2,11 @@ import { expect, test, type Page } from "@playwright/test"
 import { SITE_URL } from "../lib/site"
 import { watchConsoleErrors } from "./helpers"
 
+const pages = ["/", "/blog", "/blog/hello-world", "/talks", "/talks/fundamentos-de-ia", "/ai-music"]
+
 async function structure(page: Page) {
   return page.evaluate(() => ({
-    header: Array.from(document.querySelectorAll(".site-links a"), (a) => a.getAttribute("href")?.replace(/^\/panama/, "") || "/"),
+    header: Array.from(document.querySelectorAll(".site-links a"), (a) => a.getAttribute("href")?.replace(/^\/es(?=\/|$)/, "") || "/"),
     sections: Array.from(document.querySelectorAll("main > section"), (el) => el.id || el.className),
     content: Array.from(document.querySelectorAll("main h1, main h2, main h3, main article"), (el) => el.tagName),
     footer: document.querySelectorAll("footer a").length,
@@ -14,8 +16,9 @@ async function structure(page: Page) {
 test("every locale switch preserves the page structure, language, canonical and return URL", async ({ page, request }) => {
   const errors = watchConsoleErrors(page)
   const sitemap = await (await request.get("/sitemap.xml")).text()
-  for (const path of ["/", "/blog", "/blog/hello-world", "/talks", "/talks/fundamentos-de-ia", "/ai-music"]) {
-    const esPath = path === "/" ? "/panama" : "/panama" + path
+  expect(sitemap).not.toContain(SITE_URL + "/panama")
+  for (const path of pages) {
+    const esPath = path === "/" ? "/es" : "/es" + path
     await page.goto(path)
     const en = await structure(page)
     await expect(page.locator("html")).toHaveAttribute("lang", "en")
@@ -32,6 +35,19 @@ test("every locale switch preserves the page structure, language, canonical and 
   expect(errors).toEqual([])
 })
 
+test("old Spanish URLs redirect permanently and preserve queries and slide numbers", async ({ page, request }) => {
+  for (const path of pages) {
+    const suffix = (path === "/" ? "" : path) + "?from=shared"
+    const response = await request.get("/panama" + suffix, { maxRedirects: 0 })
+    expect(response.status(), path).toBe(308)
+    expect(response.headers().location).toBe("/es" + suffix)
+  }
+
+  await page.goto("/panama/talks/fundamentos-de-ia#152")
+  await expect(page).toHaveURL(/\/es\/talks\/fundamentos-de-ia#152$/)
+  await expect(page.getByRole("textbox", { name: "Ir a la diapositiva" })).toHaveValue("152")
+})
+
 test("translated work history keeps all jobs, achievements, links and the original résumé", async ({ page }) => {
   async function history() {
     await expect(page.locator("[data-job]")).toHaveCount(6)
@@ -41,7 +57,7 @@ test("translated work history keeps all jobs, achievements, links and the origin
   }
   await page.goto("/")
   const english = await history()
-  await page.goto("/panama")
+  await page.goto("/es")
   expect(await history()).toEqual(english)
   await expect(page.getByText("Experiencia profesional")).toBeVisible()
   await expect(page.locator("[data-job]").first()).toContainText("noviembre de 2022 – actualidad")
@@ -50,12 +66,12 @@ test("translated work history keeps all jobs, achievements, links and the origin
   await expect(page.locator("[data-job] button").first()).toBeHidden()
   await page.getByRole("button", { name: "IA en productos" }).click()
   await page.getByRole("link", { name: "Ver el ejemplo de la devolución" }).click()
-  await expect(page).toHaveURL(/\/panama\/talks\/fundamentos-de-ia#capitulo-5$/)
+  await expect(page).toHaveURL(/\/es\/talks\/fundamentos-de-ia#capitulo-5$/)
   await expect(page.locator(".course-number input")).toHaveValue("152")
 })
 
 test("Spanish collections, topic filters, article and author link stay in Spanish", async ({ page }) => {
-  await page.goto("/panama/blog")
+  await page.goto("/es/blog")
   await expect(page.locator(".article-heading text")).toHaveText("Hola, mundo")
   await page.getByRole("searchbox").fill("reflexiones")
   await expect(page.locator("article img")).toHaveAttribute("src", "/images/blog/hello-world.webp")
@@ -63,7 +79,7 @@ test("Spanish collections, topic filters, article and author link stay in Spanis
   await expect(page.getByRole("heading", { name: "Hola, mundo" })).toBeVisible()
   await expect(page.getByRole("article")).toContainText("bolera")
   await expect(page.getByRole("img", { name: "Retrato de estudio de Rolando Pérez" })).toBeVisible()
-  await expect(page.locator(".post-author")).toHaveAttribute("href", "/panama#about")
+  await expect(page.locator(".post-author")).toHaveAttribute("href", "/es#about")
   const avatar = await page.locator(".post-author img").boundingBox()
   expect(avatar?.width).toEqual(avatar?.height)
   await page.getByRole("navigation").getByText("Charlas").click()

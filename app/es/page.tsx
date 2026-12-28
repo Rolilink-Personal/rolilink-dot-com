@@ -7,7 +7,6 @@ export const metadata = pageMetadata({
   title: "Rolando Pérez | Ingeniería de software e IA en Panamá",
   description:
     "Soy ingeniero de software en Panamá. Comparto cómo uso agentes de programación, reviso sus cambios y desarrollo productos con IA. Mira mis charlas y mi curso.",
-  image: "/images/blog/hello-world.webp",
 })
 
 export default function Page() {

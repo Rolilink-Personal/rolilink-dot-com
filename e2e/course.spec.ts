@@ -65,7 +65,7 @@ test("the outline searches diagrams and PowerPoint text, including accents, acro
   await page.getByRole("button", { name: /Qué es un Algoritmo/ }).click()
   await expect(position).toHaveValue("4")
   await page.getByRole("link", { name: "Español" }).click()
-  await expect(page).toHaveURL(/\/panama\/talks\/fundamentos-de-ia#4$/)
+  await expect(page).toHaveURL(/\/es\/talks\/fundamentos-de-ia#4$/)
   await expect(page.getByRole("textbox", { name: "Ir a la diapositiva" })).toHaveValue("4")
   await page.getByRole("button", { name: "Diapositiva siguiente" }).click()
   await page.reload()
@@ -105,7 +105,7 @@ test("keyboard, number entry, zoom and full-screen presentation retain the curre
 test("the PDF chapter directory remains available without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
   try {
-    await page.goto("/panama" + course)
+    await page.goto("/es" + course)
     const urls = await page.locator("main ol a").evaluateAll((links) => links.map((link) => link.getAttribute("href")))
     expect(urls).toEqual([1, 51, 95, 124, 152, 175].map((n) => pdf + "#page=" + n))
     await expect(page.getByRole("link", { name: "Descargar PDF" })).toHaveAttribute("href", pdf)

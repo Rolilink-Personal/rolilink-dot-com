@@ -1,9 +1,11 @@
 export type Language = "en" | "es"
 
-// Keep the original English URLs and the existing Spanish homepage.
+export const spanishPrefix = "/es"
+
+// The interactive deck has one shared URL in both languages.
 export function localPath(path: string, lang: Language) {
   if (lang === "en" || !path.startsWith("/") || path.startsWith("/talks/harness-engineering")) return path
-  return "/panama" + (path === "/" ? "" : path)
+  return spanishPrefix + (path === "/" ? "" : path)
 }
 
 export function languageLinks(path: string) {

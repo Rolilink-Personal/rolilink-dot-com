@@ -6,7 +6,6 @@ export const metadata = pageMetadata({
   title: "Rolando Perez | Senior Software Engineer for U.S. Teams",
   description:
     "I’ve worked remotely with U.S. teams for more than a decade. I build web apps and AI features on contract using React, TypeScript and Node.",
-  image: "/images/blog/hello-world.webp",
 })
 
 export default function Page() {

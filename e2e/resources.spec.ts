@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test"
+import sharp from "sharp"
 import { SITE_URL } from "../lib/site"
 import { watchConsoleErrors } from "./helpers"
 
@@ -27,14 +28,18 @@ test("each recording belongs to a single event and FLISOL keeps its original sli
   await expect(page).toHaveURL(/\/talks$/)
 })
 
-test("the profile, Spanish portfolio and deck agree with public search and sharing metadata", async ({ page, request }) => {
+test("the Spanish profile links to the deck and back to the Spanish talks page", async ({ page }) => {
   const errors = watchConsoleErrors(page)
-  const sitemap = await (await request.get("/sitemap.xml")).text()
   await page.goto("/")
   const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
   expect(schema).toMatchObject({
     "@type": "ProfilePage",
-    mainEntity: { "@type": "Person", name: "Rolando Perez", jobTitle: "Senior Software Engineer" },
+    mainEntity: {
+      "@type": "Person",
+      name: "Rolando Perez",
+      jobTitle: "Senior Software Engineer",
+      image: SITE_URL + "/images/rolando-perez.jpg",
+    },
   })
   await page.getByRole("link", { name: "Español", exact: true }).click()
   await expect(page.locator("html")).toHaveAttribute("lang", "es")
@@ -43,14 +48,67 @@ test("the profile, Spanish portfolio and deck agree with public search and shari
   await page.getByRole("button", { name: "Herramientas y pruebas" }).click()
   await page.getByRole("link", { name: "Sigue la corrección de un error" }).click()
   await expect(page).toHaveURL(/\/talks\/harness-engineering#20$/)
-  await expect(page.getByRole("link", { name: "Volver a las charlas" })).toHaveAttribute("href", "/panama/talks")
-  for (const path of ["/panama", "/talks", "/talks/harness-engineering", "/talks/fundamentos-de-ia", "/blog/hello-world"]) {
+  await expect(page.getByRole("link", { name: "Volver a las charlas" })).toHaveAttribute("href", "/es/talks")
+  expect(errors).toEqual([])
+})
+
+test("social previews are readable without JavaScript and use the studio portrait", async ({ page, request }) => {
+  const image = "/images/rolando-perez.jpg"
+  const headers = { "User-Agent": "WhatsApp/2.22.20.72 A" }
+  const photo = await request.get(image, { headers })
+  expect(photo.headers()["content-type"]).toBe("image/jpeg")
+  const bytes = await photo.body()
+  expect(bytes.length).toBeLessThan(600_000)
+  expect(await sharp(bytes).metadata()).toMatchObject({ format: "jpeg", width: 1200, height: 630 })
+
+  const sitemap = await (await request.get("/sitemap.xml")).text()
+  const paths = ["/", "/blog", "/blog/hello-world", "/talks", "/talks/fundamentos-de-ia", "/ai-music"]
+  const spanish = paths.map((path) => path === "/" ? "/es" : "/es" + path)
+  for (const path of [...paths, ...spanish, "/talks/harness-engineering"]) {
     const url = SITE_URL + path
     expect(sitemap).toContain("<loc>" + url + "</loc>")
-    const html = await (await request.get(path)).text()
-    expect(html).toContain('rel="canonical" href="' + url + '"')
-    expect(html).toContain('property="og:url" content="' + url + '"')
-    expect(html).toContain('property="og:image" content="' + SITE_URL + '/images/')
+    const response = await request.get(path, { headers, maxRedirects: 0 })
+    expect(response.status(), path).toBe(200)
+    const head = (await response.text()).split("</head>")[0]
+    expect(Buffer.byteLength(head), path).toBeLessThan(300_000)
+    const { tags, canonical, guide } = await page.evaluate((markup) => {
+      const doc = new DOMParser().parseFromString(markup, "text/html")
+      const meta = Array.from(doc.querySelectorAll("meta"), (m) => [m.getAttribute("property") || m.name, m.content])
+      return {
+        tags: Object.fromEntries(meta),
+        canonical: doc.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href,
+        guide: doc.querySelector('link[rel="describedby"]')?.getAttribute("href"),
+      }
+    }, head)
+    expect(canonical).toBe(url)
+    expect(guide).toBe("/llms.txt")
+    expect(new URL(tags["og:url"]).href).toBe(url)
+    expect(tags["og:image"]).toBe(SITE_URL + image)
+    expect(tags["og:image:type"]).toBe("image/jpeg")
+    expect(tags["og:image:width"]).toBe("1200")
+    expect(tags["og:image:height"]).toBe("630")
+    expect(tags["twitter:card"]).toBe("summary_large_image")
+    for (const field of ["title", "description", "image", "image:alt"]) {
+      expect(tags["og:" + field], path).toBeTruthy()
+      expect(tags["twitter:" + field], path).toBe(tags["og:" + field])
+    }
   }
-  expect(errors).toEqual([])
+})
+
+test("the agent guide links only to public content in both languages", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text()
+  expect(robots).toContain("Sitemap: " + SITE_URL + "/sitemap.xml")
+  const sitemap = await (await request.get("/sitemap.xml")).text()
+  const response = await request.get("/llms.txt")
+  expect(response.headers()["content-type"]).toContain("text/plain")
+  const guide = await response.text()
+  expect(guide).toMatch(/^# Rolando Pérez/)
+  expect(guide).toContain(SITE_URL + "/blog/hello-world")
+  expect(guide).toContain(SITE_URL + "/es/blog/hello-world")
+  for (const [, href] of guide.matchAll(/\]\(([^)]+)\)/g)) {
+    const url = new URL(href)
+    expect(url.origin).toBe(SITE_URL)
+    if (["/rss.xml", "/sitemap.xml"].includes(url.pathname)) continue
+    expect(sitemap).toContain("<loc>" + SITE_URL + url.pathname + "</loc>")
+  }
 })

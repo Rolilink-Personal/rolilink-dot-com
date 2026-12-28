@@ -13,8 +13,8 @@ const zoom = get("zoom")
 // Both language versions point to this original Spanish presentation.
 if (document.referrer) {
   const from = new URL(document.referrer)
-  if (from.origin === location.origin && /^\/panama(\/|$)/.test(from.pathname)) {
-    document.querySelector("nav a").href = "/panama/talks"
+  if (from.origin === location.origin && /^\/es(\/|$)/.test(from.pathname)) {
+    document.querySelector("nav a").href = "/es/talks"
   }
 }
 

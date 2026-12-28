@@ -31,7 +31,7 @@ export async function articleMetadata({ params }: ArticleProps, lang: Language):
     lang,
     title: `${post.title} | ${lang === "es" ? "Rolando Pérez" : "Rolando Perez"}`,
     description: post.excerpt,
-    image: post.image || "/images/skyline.webp",
+    image: post.image,
     publishedTime: post.date,
   })
 }

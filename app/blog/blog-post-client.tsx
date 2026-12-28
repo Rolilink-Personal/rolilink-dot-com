@@ -11,8 +11,7 @@ import { siX, siFacebook } from "simple-icons"
 import Link from "next/link"
 import { useState, type ReactNode, useCallback } from "react"
 import type { BlogPostMeta } from "@/lib/blog"
-
-const authorPortrait = "/images/blog/hello-world.webp"
+import { AUTHOR_PORTRAIT } from "@/lib/site"
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -52,7 +51,7 @@ export default function BlogPostClient({ metadata, children }: BlogPostClientPro
   const [copySuccess, setCopySuccess] = useState(false)
 
   const { lang, href, t } = useLanguage()
-  const isPortrait = metadata.image === authorPortrait
+  const isPortrait = metadata.image === AUTHOR_PORTRAIT
   const shareUrl = typeof window === "undefined" ? "" : window.location.origin + href("/blog/" + metadata.slug)
 
   const copyToClipboard = async () => {
@@ -109,7 +108,7 @@ export default function BlogPostClient({ metadata, children }: BlogPostClientPro
         <p className="lead">{metadata.excerpt}</p>
         <div className="post-meta">
           <Link href={href("/") + "#about"} className="post-author">
-            <img src={authorPortrait} className="size-12 shrink-0 object-cover" width={48} height={48} alt="" />
+            <img src={AUTHOR_PORTRAIT} className="size-12 shrink-0 object-cover" width={48} height={48} alt="" />
             <span>
               <strong>{t("Rolando Perez", "Rolando Pérez")}</strong>
               {formatDate(metadata.date, lang)} · {metadata.readTime}

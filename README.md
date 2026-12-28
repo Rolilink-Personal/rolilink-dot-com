@@ -20,7 +20,9 @@ yarn start    # serve the production build
 
 ## Languages
 
-English routes live in `app/(en)/` and Spanish routes in `app/panama/`.
+English routes live in `app/(en)/` and Spanish routes in `app/es/`.
+Spanish URLs start with `/es` and keep `es-PA` in the language links.
+Older `/panama` links redirect permanently to the corresponding Spanish page.
 They use the same page components, menus and responsive layout. The switch
 preserves the page and slide number. Supply the English path to `pageMetadata`
 and pass `lang: "es"` for a Spanish page. Include any new pair in the sitemap.
@@ -48,7 +50,16 @@ Both languages use the same 1440 × 864 studio portrait in
 `public/images/blog/hello-world.webp` for the article cards, the “Hello, World”
 cover and the author byline.
 
-Crawlers can read `/robots.txt`, `/sitemap.xml` and `/rss.xml`.
+## Search and social previews
+
+`/robots.txt` points to `/sitemap.xml`, which includes both languages.
+`/llms.txt` gives agents a short guide to the portfolio, articles and talks.
+The article feed is available at `/rss.xml`.
+
+Open Graph and X Cards use `public/images/rolando-perez.jpg` as the default
+sharing image. Keep the face centered for square thumbnails. The JPEG is
+1200 × 630 and under 600 KB. New posts can supply a different cover.
+The standalone interactive deck includes the same tags in `player.html`.
 
 ## Homepage
 
@@ -67,7 +78,7 @@ from dated entries. Both homepages link to examples inside the local decks.
   Use the arrow keys or swipe to navigate, **P** to pause, **R** to replay,
   **Z** to zoom and **F** for full screen.
 - `/talks/fundamentos-de-ia#152` opens the first slide of chapter five.
-  The same viewer lives at `/panama/talks/fundamentos-de-ia`. Search in Spanish,
+  The same viewer lives at `/es/talks/fundamentos-de-ia`. Search in Spanish,
   enter a page number, swipe or use the arrow keys. **Z** zooms and **F** starts
   presentation mode. The PDF has all six chapters for offline use.
 

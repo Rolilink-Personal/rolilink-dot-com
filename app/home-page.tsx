@@ -1,5 +1,5 @@
 import { getAllPosts } from "@/lib/blog"
-import { AUTHOR, SITE_URL } from "@/lib/site"
+import { AUTHOR, SITE_URL, SOCIAL_PORTRAIT } from "@/lib/site"
 import { localPath, type Language } from "@/lib/language"
 import { jobExperience } from "@/content/work-experience"
 import { jobExperienceEs } from "@/content/work-experience.es"
@@ -14,7 +14,7 @@ const profile = {
     name: AUTHOR,
     alternateName: "Rolilink",
     url: SITE_URL + "/",
-    image: SITE_URL + "/images/blog/hello-world.webp",
+    image: SOCIAL_PORTRAIT.url,
     jobTitle: "Senior Software Engineer",
     homeLocation: { "@type": "City", name: "Panama City, Panama" },
     knowsLanguage: ["en", "es"],

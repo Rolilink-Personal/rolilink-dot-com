@@ -87,7 +87,7 @@ test("mobile slides have Spanish notes, touch navigation and an adjustable diagr
 })
 
 test("Spanish mobile navigation opens the local course and supports swipes", async ({ page }) => {
-  await page.goto("/panama")
+  await page.goto("/es")
   const first = page.locator("[data-job]").first()
   await first.getByRole("button", { name: "Ver logros" }).tap()
   await expect(first.getByRole("listitem").first()).toBeVisible()
@@ -96,7 +96,7 @@ test("Spanish mobile navigation opens the local course and supports swipes", asy
   await page.getByRole("button", { name: "Abrir menú" }).tap()
   await page.getByRole("dialog").getByRole("link", { name: "Charlas" }).tap()
   await page.getByRole("link", { name: "Ver curso" }).tap()
-  await expect(page).toHaveURL(/\/panama\/talks\/fundamentos-de-ia$/)
+  await expect(page).toHaveURL(/\/es\/talks\/fundamentos-de-ia$/)
   await page.getByRole("button", { name: /Agentes, herramientas y RAG/ }).tap()
   await expect(page.locator(".course-number input")).toHaveValue("175")
   await page.locator(".course-slide").evaluate((element) => {

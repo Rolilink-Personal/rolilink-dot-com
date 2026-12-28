@@ -7,7 +7,6 @@ export const metadata = pageMetadata({
   title: "Articles by Rolando Perez | Software engineering in Panama",
   description:
     "A personal blog from Panama City. I'm Rolando Perez, a software engineer who writes about building web apps and working with AI.",
-  image: "/images/blog/hello-world.webp",
 })
 
 export default function BlogPage() {

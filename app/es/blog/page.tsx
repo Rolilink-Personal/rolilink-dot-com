@@ -7,7 +7,6 @@ export const metadata = pageMetadata({
   lang: "es",
   title: "Artículos de Rolando Pérez | Software e IA desde Panamá",
   description: "Escribo sobre desarrollo de software, IA y la vida en la ciudad de Panamá.",
-  image: "/images/blog/hello-world.webp",
 })
 
 export default function BlogPage() {

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowUpRight, Languages, Menu } from "lucide-react"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { localPath } from "@/lib/language"
+import { localPath, spanishPrefix } from "@/lib/language"
 import { useLanguage } from "./language"
 import { SocialLinks } from "./social-links"
 
@@ -19,7 +19,7 @@ const routes = [
 export function Header({ home = false }: { home?: boolean }) {
   const { es, href, t } = useLanguage()
   const pathname = usePathname()
-  const path = es ? pathname.slice("/panama".length) || "/" : pathname
+  const path = es ? pathname.slice(spanishPrefix.length) || "/" : pathname
   const other = es ? "en" : "es"
   const links = routes.map(([url, title, spanish]) => (
     <Link

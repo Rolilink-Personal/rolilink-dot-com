@@ -44,6 +44,11 @@ const nextConfig = {
   env: {
     BLOG_DEV_TOKEN: process.env.BLOG_DEV_TOKEN,
   },
+  async redirects() {
+    return [
+      { source: '/panama/:path*', destination: '/es/:path*', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {
